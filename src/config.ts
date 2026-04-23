@@ -2,7 +2,7 @@ export const SITE = {
   website: "https://stoneyang.top/",
   author: "stone杨",
   profile: "https://stoneyang.top/",
-  desc: "超级个体 OS · stone杨 · 零到一验证手记 · 一个人 × 一群 Agent,用 meta 思维重造一人公司",
+  desc: "超级个体 OS · stone杨 · 一人公司创业实践者 · 极简创业 · AI 教育从业者",
   title: "超级个体 OS",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: true,

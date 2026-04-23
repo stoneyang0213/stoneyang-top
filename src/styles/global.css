@@ -3,43 +3,57 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* ===== Bauhaus Blueprint · Light ===== */
+/* ===== Apple · Light ===== */
 :root,
 html[data-theme="light"] {
-  --background: #faf9f7;
-  --foreground: #1a1a1a;
-  --accent: #1d4ed8;
-  --muted: #6b7280;
-  --border: rgba(26, 26, 26, 0.1);
-  --line-soft: rgba(26, 26, 26, 0.06);
-  --grid: rgba(29, 78, 216, 0.055);
+  --background: #ffffff;
+  --foreground: #1d1d1f;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --muted: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --line-soft: rgba(0, 0, 0, 0.04);
+  --bg-tinted: #f5f5f7;
+  --bg-dark: #000000;
+  --ink-inverse: #f5f5f7;
+  --muted-inverse: #86868b;
+  --line-inverse: rgba(255, 255, 255, 0.1);
 }
 
-/* ===== Bauhaus Blueprint · Dark ===== */
+/* ===== Apple · Dark(简化反色版,v1 再精修)===== */
 html[data-theme="dark"] {
-  --background: #0f111a;
-  --foreground: #e8e9ef;
-  --accent: #60a5fa;
-  --muted: #94a3b8;
-  --border: rgba(232, 233, 239, 0.12);
-  --line-soft: rgba(232, 233, 239, 0.06);
-  --grid: rgba(96, 165, 250, 0.07);
+  --background: #000000;
+  --foreground: #f5f5f7;
+  --accent: #0a84ff;
+  --accent-hover: #0a84ff;
+  --muted: #86868b;
+  --border: rgba(255, 255, 255, 0.1);
+  --line-soft: rgba(255, 255, 255, 0.04);
+  --bg-tinted: #1d1d1f;
+  --bg-dark: #000000;
+  --ink-inverse: #1d1d1f;
+  --muted-inverse: #6e6e73;
+  --line-inverse: rgba(0, 0, 0, 0.1);
 }
 
 @theme inline {
   --font-app:
-    "Noto Sans SC", "Space Grotesk", -apple-system, BlinkMacSystemFont,
-    "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-display: "Noto Serif SC", "Source Han Serif SC", serif;
-  --font-mono:
-    "Space Grotesk", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display",
+    "Helvetica Neue", "Noto Sans SC", "PingFang SC", sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display",
+    "Helvetica Neue", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-line-soft: var(--line-soft);
-  --color-grid: var(--grid);
+  --color-bg-tinted: var(--bg-tinted);
+  --color-bg-dark: var(--bg-dark);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-muted-inverse: var(--muted-inverse);
 }
 
 @layer base {
@@ -53,10 +67,13 @@ html[data-theme="dark"] {
   }
   body {
     @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 32px 32px;
+    font-feature-settings:
+      "kern" 1,
+      "ss01" 1,
+      "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
   }
   a,
   button {
@@ -77,54 +94,297 @@ html[data-theme="dark"] {
 }
 
 @utility max-w-landing {
-  max-width: 1180px;
+  max-width: 1240px;
 }
 
 @utility landing-layout {
-  @apply mx-auto w-full max-w-landing px-8;
+  @apply mx-auto w-full max-w-landing px-6 md:px-11;
 }
 
-/* Display font utility (serif, 用于大字标题) */
 @utility font-display {
   font-family: var(--font-display);
-  font-feature-settings: "kern" 1;
+  letter-spacing: -0.02em;
 }
 
-/* Mono / en serif (用于数字、英文小标) */
 @utility font-mono-en {
   font-family: var(--font-mono);
 }
 
-.nav-link {
-  position: relative;
-  padding-bottom: 6px;
-  color: var(--color-muted);
-  transition: color 0.2s;
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.2s;
-}
-.nav-link:hover {
-  color: var(--color-foreground);
-}
-.nav-link:hover::after,
-.nav-link.active-nav::after {
-  transform: scaleX(1);
-}
-.nav-link.active-nav {
-  color: var(--color-foreground);
+/* ============================================================
+ * Apple 视觉 signature components
+ * (以 previews/style-d-apple.html 为 ground truth)
+ * ============================================================ */
+
+/* Lucide icon 默认尺寸 */
+[data-lucide] {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.75;
 }
 
-/* Source: https://piccalil.li/blog/a-more-modern-css-reset/ */
+/* ----- Section shell ----- */
+.section-full {
+  min-height: 80vh;
+  padding: 120px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.section-darker {
+  background: var(--bg-dark);
+  color: var(--ink-inverse);
+}
+.section-tinted {
+  background: var(--bg-tinted);
+}
+
+/* ----- Section typography ----- */
+.section-eyebrow,
+.section-kicker {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.02em;
+}
+.section-eyebrow [data-lucide],
+.section-kicker [data-lucide] {
+  width: 18px;
+  height: 18px;
+}
+
+.section-h2 {
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  max-width: 1080px;
+  margin-bottom: 32px;
+  text-wrap: balance;
+}
+.hero-h1,
+.detail-hero-h1,
+.about-h1,
+.products-h1,
+.projects-h1,
+.posts-h1 {
+  text-wrap: balance;
+}
+.section-h2 .accent {
+  background: linear-gradient(135deg, #0071e3 0%, #bf5af2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-darker .section-h2 .accent {
+  background: linear-gradient(135deg, #5ac8fa 0%, #af52de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-lead {
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 780px;
+  margin-bottom: 64px;
+  letter-spacing: -0.005em;
+}
+.section-darker .section-lead {
+  color: var(--muted-inverse);
+}
+
+/* ----- Hero ----- */
+.hero-h1 {
+  font-size: clamp(56px, 10vw, 140px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+.hero-h1 .accent {
+  background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-eyebrow {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-eyebrow [data-lucide] {
+  width: 16px;
+  height: 16px;
+}
+.hero-sub {
+  font-size: clamp(22px, 2.5vw, 32px);
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--muted);
+  max-width: 780px;
+  margin: 0 auto 24px;
+  letter-spacing: -0.01em;
+}
+.hero-tag {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto 48px;
+  line-height: 1.5;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  animation: scrollHint 2.2s ease-in-out infinite;
+}
+.hero-scroll-hint [data-lucide] {
+  width: 16px;
+  height: 16px;
+}
+@keyframes scrollHint {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+    opacity: 1;
+  }
+}
+
+/* ----- CTA pill ----- */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 28px;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+.cta-primary {
+  background: var(--accent);
+  color: white;
+}
+.cta-primary:hover {
+  background: var(--accent-hover);
+}
+.cta-secondary {
+  color: var(--accent);
+}
+.cta-secondary:hover {
+  text-decoration: underline;
+}
+.cta [data-lucide] {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+
+/* ----- Frosted glass nav ----- */
+.nav-frost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+html[data-theme="dark"] .nav-frost {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+/* ----- iOS tile card ----- */
+.tile {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  transition: all 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+.tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+}
+html[data-theme="dark"] .tile {
+  background: #1d1d1f;
+}
+
+/* ----- Reveal animation(配合 IntersectionObserver)----- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.reveal-stagger.in-view > *:nth-child(1) {
+  transition-delay: 0ms;
+}
+.reveal-stagger.in-view > *:nth-child(2) {
+  transition-delay: 120ms;
+}
+.reveal-stagger.in-view > *:nth-child(3) {
+  transition-delay: 240ms;
+}
+.reveal-stagger.in-view > *:nth-child(4) {
+  transition-delay: 360ms;
+}
+.reveal-stagger.in-view > *:nth-child(5) {
+  transition-delay: 480ms;
+}
+.reveal-stagger.in-view > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 :target {
   scroll-margin-block: 1rem;
 }

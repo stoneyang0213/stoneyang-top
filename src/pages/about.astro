@@ -1,0 +1,356 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+
+const title = "我是谁 · stone杨";
+const description =
+  "stone杨,一个跑在一人公司模式里的创业实践者。产品经理 / 代码开发 / 自媒体创作者三顶帽子切换,把创业和 AI 教育都做到极简。";
+---
+
+<Layout title={`${title} | stone杨`} description={description}>
+  <Header />
+  <main id="main-content" class="flex-1 pb-16">
+    <!-- ========== HERO ========== -->
+    <section class="about-hero">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11 text-center">
+        <div class="reveal in-view">
+          <div class="hero-eyebrow">
+            <i data-lucide="user"></i>
+            <!-- SLOT: about-eyebrow -->
+            About · 我是谁
+          </div>
+          <!-- SLOT: about-hero-h1 -->
+          <h1 class="about-h1">
+            一人公司的<br />
+            <span class="accent">创业实践者</span>
+          </h1>
+          <!-- SLOT: about-hero-sub -->
+          <p class="hero-tag">
+            一个人 × 一群 Agent,跑在一人公司模式里。<br />
+            不追理论,不堆名词 — 只看今天有没有新的东西被交付。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 三顶帽子 (tinted) ========== -->
+    <section class="section-tinted py-20 md:py-28">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <i data-lucide="hard-hat"></i>
+            Three Hats · 三顶帽子
+          </div>
+          <!-- SLOT: about-hats-h2 -->
+          <h2 class="section-h2">
+            一个人 · 戴<span class="accent">三顶帽子</span>
+          </h2>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3 reveal-stagger">
+          <div class="tile p-8 md:p-10">
+            <div class="hat-icon hat-icon-pm">
+              <i data-lucide="layout-dashboard"></i>
+            </div>
+            <h3 class="hat-title">产品经理</h3>
+            <!-- SLOT: about-hat-pm -->
+            <p class="hat-desc">
+              受过系统化创业训练 + 互联网 PM 经验。做一人公司这件事,PM 的拆需求 / 想方案 / 做取舍能力是底层。
+            </p>
+          </div>
+          <div class="tile p-8 md:p-10">
+            <div class="hat-icon hat-icon-dev">
+              <i data-lucide="code-2"></i>
+            </div>
+            <h3 class="hat-title">代码开发</h3>
+            <!-- SLOT: about-hat-dev -->
+            <p class="hat-desc">
+              AI 协同下的"小工程师"。主力工具 Claude Code / Antigravity。不是程序员出身,但 AI 时代把代码从门槛变成了工具。
+            </p>
+          </div>
+          <div class="tile p-8 md:p-10">
+            <div class="hat-icon hat-icon-creator">
+              <i data-lucide="edit-3"></i>
+            </div>
+            <h3 class="hat-title">自媒体创作者</h3>
+            <!-- SLOT: about-hat-creator -->
+            <p class="hat-desc">
+              公众号 / 小红书 / 视频号 三平台。原则:真实感 &gt; 营销腔,弱传播 &gt; 高姿态。写作视角是"PM + 阅读爱好者 + 一人公司"。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 做什么 / 不做什么 ========== -->
+    <section class="py-20 md:py-28">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <i data-lucide="compass"></i>
+            Scope · 边界
+          </div>
+          <!-- SLOT: about-scope-h2 -->
+          <h2 class="section-h2">
+            做 <span class="accent">X</span> · 不做 Y
+          </h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 reveal-stagger">
+          <div class="tile p-8 md:p-10">
+            <div class="scope-badge scope-no">✗ 不做什么</div>
+            <ul class="scope-list">
+              <li>AI 教育专家(自封的那种)</li>
+              <li>营销培训者</li>
+              <li>知识付费大师</li>
+              <li>域(domain)专家 — 打不过真专家</li>
+            </ul>
+          </div>
+          <div class="tile p-8 md:p-10">
+            <div class="scope-badge scope-yes">✓ 做什么</div>
+            <ul class="scope-list">
+              <li>一人公司创业实践者(AI 时代的新形态)</li>
+              <li>AI 教育从业者:
+                <a href="/products/ai-reading">AI 阅读课程</a> 是我第一条产品线
+              </li>
+              <li>
+                自用的 <a href="/products/agent-os">Agent OS</a> 本身作为 demo 公开
+              </li>
+              <li>公众号 / 小红书 / 视频号 三平台输出内容</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 我相信 (darker) ========== -->
+    <section class="section-darker py-20 md:py-28">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <i data-lucide="sparkles"></i>
+            Beliefs · 我相信
+          </div>
+          <!-- SLOT: about-believe-h2 -->
+          <h2 class="section-h2">
+            几条<span class="accent">基本判断</span>
+          </h2>
+        </div>
+        <div class="beliefs reveal-stagger">
+          <div class="belief-item">
+            <div class="belief-num">01</div>
+            <!-- SLOT: about-believe-1 -->
+            <p>
+              <strong>极简创业</strong>:只做少数几个高确定性产品,其余砍掉。一人公司最稀缺的是精力,所有资源只够撬动几件大事。
+            </p>
+          </div>
+          <div class="belief-item">
+            <div class="belief-num">02</div>
+            <!-- SLOT: about-believe-2 -->
+            <p>
+              <strong>60 分就发</strong>,7 天 demo 比 6 个月"完美"更有价值。14 本书 wiki 是这个信念的第一次交付。
+            </p>
+          </div>
+          <div class="belief-item">
+            <div class="belief-num">03</div>
+            <!-- SLOT: about-believe-3 -->
+            <p>
+              <strong>修辞以立诚</strong>(《易经》)+ 弱传播(邹振东 2018)。用低姿态传播真诚、专业的东西,不靠营销腔把自己架上去。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 最大陷阱 (tinted) ========== -->
+    <section class="section-tinted py-20 md:py-28">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <i data-lucide="alert-triangle"></i>
+            The Trap · 最大陷阱
+          </div>
+          <!-- SLOT: about-trap-h2 -->
+          <h2 class="section-h2">
+            用<span class="accent">学习</span> 回避 <span class="accent">输出</span>
+          </h2>
+          <!-- SLOT: about-trap-body -->
+          <p class="section-lead">
+            对我最危险的是这个:用"再研究一下方法论 / 再装一个工具 / 再多读一本书"推迟真正的产出。本网站 v0 的 7 天硬截止,就是给这个陷阱的一次体检。
+          </p>
+          <p class="section-lead">
+            如果你也是一人公司主理人,警惕同一陷阱 — <strong style="color:var(--foreground)">学习不是产出的等价物</strong>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="py-20 md:py-28">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11 text-center">
+        <div class="reveal">
+          <div class="section-eyebrow" style="justify-content:center">
+            <i data-lucide="message-circle"></i>
+            Find Me · 找我
+          </div>
+          <h2 class="section-h2 mx-auto">
+            感兴趣可以 <span class="accent">加个微信</span> 聊
+          </h2>
+          <p class="section-lead mx-auto">
+            公众号 / 小红书 / 视频号发内容,GitHub 放代码,个人微信承接产品咨询和 1:1 交流。扫码即通。
+          </p>
+          <div class="cta-row" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+            <a href="/#find-me" class="cta cta-primary">
+              首页找二维码
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a
+              href="https://github.com/stoneyang0213"
+              target="_blank"
+              rel="noopener"
+              class="cta cta-secondary"
+            >
+              GitHub
+              <i data-lucide="external-link"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .about-hero {
+    min-height: 55vh;
+    padding: 160px 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .about-h1 {
+    font-size: clamp(44px, 7vw, 90px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin-bottom: 24px;
+  }
+  .about-h1 .accent {
+    background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ===== Three hats ===== */
+  .hat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 24px;
+  }
+  .hat-icon :global([data-lucide]) {
+    width: 28px;
+    height: 28px;
+  }
+  .hat-icon-pm {
+    background: linear-gradient(135deg, #0071e3, #5ac8fa);
+  }
+  .hat-icon-dev {
+    background: linear-gradient(135deg, #34c759, #30b350);
+  }
+  .hat-icon-creator {
+    background: linear-gradient(135deg, #ff9500, #ff2d55);
+  }
+  .hat-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    color: var(--foreground);
+  }
+  .hat-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ===== Scope ===== */
+  .scope-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .scope-no {
+    color: var(--muted);
+    background: var(--bg-tinted);
+    border: 1px solid var(--border);
+  }
+  .scope-yes {
+    color: white;
+    background: var(--accent);
+  }
+  .scope-list {
+    list-style: none;
+    padding: 0;
+  }
+  .scope-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+  .scope-list li:last-child {
+    border-bottom: none;
+  }
+  .scope-list li a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ===== Beliefs (darker bg) ===== */
+  .beliefs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .belief-item {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line-inverse);
+  }
+  .belief-item:last-child {
+    border-bottom: none;
+  }
+  .belief-num {
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+  .belief-item p {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--muted-inverse);
+  }
+  .belief-item p strong {
+    color: var(--ink-inverse);
+    font-weight: 600;
+  }
+</style>

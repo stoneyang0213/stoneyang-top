@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>方案 D · Apple 叙述滚动 · stoneyang.top 预览</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-dark: #000000;
+        --bg-tinted: #f5f5f7;
+        --ink: #1d1d1f;
+        --ink-inverse: #f5f5f7;
+        --muted: #6e6e73;
+        --muted-inverse: #86868b;
+        --accent: #0071e3;
+        --accent-hover: #0077ed;
+        --line: rgba(0, 0, 0, 0.08);
+        --line-inverse: rgba(255, 255, 255, 0.1);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          -apple-system,
+          BlinkMacSystemFont,
+          "Inter",
+          "Noto Sans SC",
+          "SF Pro Display",
+          "Helvetica Neue",
+          Helvetica,
+          Arial,
+          sans-serif;
+        font-feature-settings:
+          "kern" 1,
+          "ss01" 1,
+          "cv11" 1;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      @media (min-width: 768px) {
+        .container {
+          padding: 0 44px;
+        }
+      }
+
+      /* === Lucide icon sizing === */
+      [data-lucide] {
+        width: 24px;
+        height: 24px;
+        stroke-width: 1.75;
+      }
+
+      /* === NAV (frosted glass) === */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        background: rgba(255, 255, 255, 0.72);
+        border-bottom: 1px solid var(--line);
+        transition: background 0.3s;
+      }
+      .nav-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      @media (min-width: 768px) {
+        .nav-inner {
+          padding: 0 44px;
+        }
+      }
+      .nav-logo {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav-logo [data-lucide] {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2.2;
+        color: var(--accent);
+      }
+      .nav ul {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav a {
+        font-size: 13px;
+        color: var(--ink);
+        text-decoration: none;
+        opacity: 0.85;
+        transition: opacity 0.2s;
+      }
+      .nav a:hover {
+        opacity: 1;
+      }
+      @media (max-width: 640px) {
+        .nav ul {
+          display: none;
+        }
+      }
+
+      /* === HERO (Apple-style reveal) === */
+      .hero {
+        min-height: 100vh;
+        padding: 160px 0 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+      }
+      .hero-eyebrow {
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--accent);
+        margin-bottom: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hero-eyebrow [data-lucide] {
+        width: 16px;
+        height: 16px;
+      }
+      .hero h1 {
+        font-size: clamp(56px, 10vw, 140px);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        font-weight: 800;
+        color: var(--ink);
+        margin-bottom: 24px;
+      }
+      .hero h1 .accent {
+        background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero-sub {
+        font-size: clamp(22px, 2.5vw, 32px);
+        line-height: 1.25;
+        font-weight: 500;
+        color: var(--muted);
+        max-width: 780px;
+        margin: 0 auto 24px;
+        letter-spacing: -0.01em;
+      }
+      .hero-tag {
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 620px;
+        margin: 0 auto 48px;
+        line-height: 1.5;
+      }
+      .cta-row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 14px 28px;
+        border-radius: 980px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s;
+        letter-spacing: 0;
+        border: 1px solid transparent;
+      }
+      .cta-primary {
+        background: var(--accent);
+        color: white;
+      }
+      .cta-primary:hover {
+        background: var(--accent-hover);
+      }
+      .cta-secondary {
+        color: var(--accent);
+        border-color: transparent;
+      }
+      .cta-secondary:hover {
+        text-decoration: underline;
+      }
+      .cta [data-lucide] {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.2;
+      }
+      .hero-scroll-hint {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        animation: scrollHint 2.2s ease-in-out infinite;
+      }
+      .hero-scroll-hint [data-lucide] {
+        width: 16px;
+        height: 16px;
+      }
+      @keyframes scrollHint {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+          opacity: 0.5;
+        }
+        50% {
+          transform: translateX(-50%) translateY(8px);
+          opacity: 1;
+        }
+      }
+
+      /* === SECTION shell === */
+      section.full {
+        min-height: 80vh;
+        padding: 120px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      section.darker {
+        background: var(--bg-dark);
+        color: var(--ink-inverse);
+      }
+      section.tinted {
+        background: var(--bg-tinted);
+      }
+      .section-eyebrow {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--accent);
+        margin-bottom: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-eyebrow [data-lucide] {
+        width: 18px;
+        height: 18px;
+      }
+      .section-h2 {
+        font-size: clamp(40px, 6vw, 80px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+        max-width: 900px;
+        margin-bottom: 32px;
+      }
+      .section-h2 .accent {
+        background: linear-gradient(135deg, #0071e3 0%, #bf5af2 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      section.darker .section-h2 .accent {
+        background: linear-gradient(135deg, #5ac8fa 0%, #af52de 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .section-lead {
+        font-size: 21px;
+        line-height: 1.5;
+        color: var(--muted);
+        max-width: 780px;
+        margin-bottom: 64px;
+        letter-spacing: -0.005em;
+      }
+      section.darker .section-lead {
+        color: var(--muted-inverse);
+      }
+
+      /* === EVIDENCE === */
+      .evidence-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      @media (max-width: 768px) {
+        .evidence-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .evidence-card {
+        padding: 40px 32px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line-inverse);
+        border-radius: 24px;
+        transition: all 0.3s;
+      }
+      .evidence-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .evidence-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
+        color: white;
+        margin-bottom: 32px;
+      }
+      .evidence-icon [data-lucide] {
+        width: 24px;
+        height: 24px;
+      }
+      .evidence-num {
+        font-size: clamp(64px, 7vw, 96px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        margin-bottom: 12px;
+      }
+      .evidence-num small {
+        font-size: 0.3em;
+        color: var(--muted-inverse);
+        font-weight: 500;
+        margin-left: 6px;
+      }
+      .evidence-title {
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+      }
+      .evidence-desc {
+        font-size: 14px;
+        color: var(--muted-inverse);
+        line-height: 1.65;
+      }
+
+      /* === CHAMBERS (5 大舱室 grid, iOS-style tiles) === */
+      .chambers-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+      }
+      .chamber {
+        grid-column: span 2;
+        padding: 36px 32px;
+        background: white;
+        border-radius: 24px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
+        border: 1px solid var(--line);
+      }
+      .chamber:nth-child(4) {
+        grid-column: 2 / span 2;
+      }
+      .chamber:nth-child(5) {
+        grid-column: 4 / span 2;
+      }
+      .chamber:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+      }
+      .chamber-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        margin-bottom: 28px;
+        color: white;
+      }
+      .chamber-icon [data-lucide] {
+        width: 28px;
+        height: 28px;
+      }
+      .chamber:nth-child(1) .chamber-icon {
+        background: linear-gradient(135deg, #8e8e93, #636366);
+      }
+      .chamber:nth-child(2) .chamber-icon {
+        background: linear-gradient(135deg, #34c759, #30b350);
+      }
+      .chamber:nth-child(3) .chamber-icon {
+        background: linear-gradient(135deg, #ff9500, #ff6482);
+      }
+      .chamber:nth-child(4) .chamber-icon {
+        background: linear-gradient(135deg, #af52de, #5856d6);
+      }
+      .chamber:nth-child(5) .chamber-icon {
+        background: linear-gradient(135deg, #0071e3, #5ac8fa);
+      }
+      .chamber-id {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .chamber-h3 {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+      .chamber-h3 .en {
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 500;
+        margin-left: 6px;
+      }
+      .chamber-desc {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      @media (max-width: 768px) {
+        .chambers-grid {
+          grid-template-columns: 1fr;
+        }
+        .chamber,
+        .chamber:nth-child(4),
+        .chamber:nth-child(5) {
+          grid-column: 1;
+        }
+      }
+
+      /* === PRODUCTS (Apple product card style) === */
+      .products-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .product {
+        border-radius: 28px;
+        overflow: hidden;
+        position: relative;
+        text-decoration: none;
+        color: inherit;
+        min-height: 480px;
+        padding: 64px 56px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        transition: transform 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
+      }
+      @media (max-width: 768px) {
+        .product {
+          padding: 44px 28px;
+          min-height: 440px;
+        }
+      }
+      .product:hover {
+        transform: scale(0.995);
+      }
+      .product-os {
+        background:
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(0, 113, 227, 0.25) 0,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 15% 80%,
+            rgba(88, 86, 214, 0.2) 0,
+            transparent 50%
+          ),
+          #000;
+        color: white;
+      }
+      .product-reading {
+        background:
+          radial-gradient(
+            circle at 80% 30%,
+            rgba(255, 149, 0, 0.2) 0,
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 20% 70%,
+            rgba(255, 45, 85, 0.15) 0,
+            transparent 55%
+          ),
+          #fafafa;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .product-icon {
+        position: absolute;
+        top: 48px;
+        right: 48px;
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(20px);
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .product-reading .product-icon {
+        background: white;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        color: var(--ink);
+      }
+      .product-icon [data-lucide] {
+        width: 30px;
+        height: 30px;
+      }
+      .product-category {
+        font-size: 13px;
+        font-weight: 500;
+        opacity: 0.7;
+        margin-bottom: 12px;
+        letter-spacing: 0.01em;
+      }
+      .product-title {
+        font-size: clamp(36px, 4.5vw, 56px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 20px;
+        line-height: 1.05;
+      }
+      .product-pitch {
+        font-size: 18px;
+        line-height: 1.5;
+        max-width: 620px;
+        margin-bottom: 32px;
+        opacity: 0.85;
+      }
+      .product-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--accent);
+      }
+      .product-os .product-more {
+        color: #5ac8fa;
+      }
+      .product-more [data-lucide] {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* === QR Grid (Apple Card-like) === */
+      .qr-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      @media (max-width: 768px) {
+        .qr-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .qr-card {
+        padding: 32px 28px 36px;
+        background: white;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        text-align: center;
+        transition: all 0.3s;
+      }
+      .qr-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+      }
+      .qr-card-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        color: white;
+        margin-bottom: 24px;
+      }
+      .qr-card-icon [data-lucide] {
+        width: 22px;
+        height: 22px;
+      }
+      .qr-card:nth-child(1) .qr-card-icon {
+        background: linear-gradient(135deg, #34c759, #30b350);
+      }
+      .qr-card:nth-child(2) .qr-card-icon {
+        background: linear-gradient(135deg, #0071e3, #5ac8fa);
+      }
+      .qr-card:nth-child(3) .qr-card-icon {
+        background: linear-gradient(135deg, #ff2d55, #ff375f);
+      }
+      .qr-card img {
+        width: 100%;
+        max-width: 240px;
+        aspect-ratio: 1;
+        margin: 0 auto 20px;
+        display: block;
+        border-radius: 14px;
+      }
+      .qr-plat {
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin-bottom: 4px;
+      }
+      .qr-desc {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* === FOOTER === */
+      .footer {
+        padding: 48px 0 40px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+      .footer-mark {
+        color: var(--accent);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin-bottom: 8px;
+      }
+
+      /* === Scroll-triggered reveal === */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-stagger > * {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .reveal-stagger.in-view > *:nth-child(1) {
+        transition-delay: 0ms;
+      }
+      .reveal-stagger.in-view > *:nth-child(2) {
+        transition-delay: 120ms;
+      }
+      .reveal-stagger.in-view > *:nth-child(3) {
+        transition-delay: 240ms;
+      }
+      .reveal-stagger.in-view > *:nth-child(4) {
+        transition-delay: 360ms;
+      }
+      .reveal-stagger.in-view > *:nth-child(5) {
+        transition-delay: 480ms;
+      }
+      .reveal-stagger.in-view > * {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal,
+        .reveal-stagger > * {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <i data-lucide="cpu"></i>
+          超级个体 OS
+        </a>
+        <ul>
+          <li><a href="#hero">首页</a></li>
+          <li><a href="#evidence">证据</a></li>
+          <li><a href="#chambers">系统</a></li>
+          <li><a href="#products">产品</a></li>
+          <li><a href="#find-me">找我</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero container" id="hero">
+        <div class="reveal in-view">
+          <div class="hero-eyebrow">
+            <i data-lucide="sparkles"></i>
+            Solo · AI · Meta Validation
+          </div>
+          <h1>
+            超级个体<br />
+            <span class="accent">OS.</span>
+          </h1>
+          <p class="hero-sub">stone杨 · 零到一验证手记</p>
+          <p class="hero-tag">
+            一个人 × 一群 Agent,用 meta 思维重造一人公司。<br />
+            不做 AI 教育专家,做"普通人 + AI 追上专家"的 demo。
+          </p>
+          <div class="cta-row">
+            <a href="#products" class="cta cta-primary">
+              探索产品
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#find-me" class="cta cta-secondary">
+              加我微信
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+        </div>
+        <div class="hero-scroll-hint">
+          <span>SCROLL</span>
+          <i data-lucide="chevron-down"></i>
+        </div>
+      </section>
+
+      <!-- EVIDENCE -->
+      <section class="full darker" id="evidence">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-eyebrow">
+              <i data-lucide="check-circle-2"></i>
+              已交付的证据 · Not marketing talk
+            </div>
+            <h2 class="section-h2">用 <span class="accent">产出</span>说话。</h2>
+            <p class="section-lead">
+              不靠预告,不靠许诺,不靠"即将上线"。这些是已经可以点开看、可以下载、可以在三个平台查到的真实产出。
+            </p>
+          </div>
+          <div class="evidence-grid reveal-stagger">
+            <div class="evidence-card">
+              <div class="evidence-icon">
+                <i data-lucide="book-open"></i>
+              </div>
+              <div class="evidence-num">14<small>本</small></div>
+              <div class="evidence-title">专业阅读教学论 Wiki</div>
+              <p class="evidence-desc">
+                从 Adler(1972)→ Foster(2003)→ 王荣生(2012)三代师承。<br
+                />
+                MIT 48 小时法 × Karpathy LLM Wiki 合体,7 天 demo 三平台已发布。
+              </p>
+            </div>
+            <div class="evidence-card">
+              <div class="evidence-icon">
+                <i data-lucide="graduation-cap"></i>
+              </div>
+              <div class="evidence-num">40<small>课时</small></div>
+              <div class="evidence-title">AI 阅读系列课 · 第一期</div>
+              <p class="evidence-desc">
+                10 本书 × 4 课时,AI 流水线产出。<br />
+                小王子 / 夏洛的网 / 草房子 / 杀死一只知更鸟……
+              </p>
+            </div>
+            <div class="evidence-card">
+              <div class="evidence-icon">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div class="evidence-num">2.0</div>
+              <div class="evidence-title">Agent OS 自用中</div>
+              <p class="evidence-desc">
+                5 大舱室 × 华为 BLM / IPD / IPMS 方法论。<br />
+                30+ 天实战验证,撬动多个 meta demo 产出。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAMBERS -->
+      <section class="full tinted" id="chambers">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-eyebrow">
+              <i data-lucide="layers"></i>
+              System Architecture
+            </div>
+            <h2 class="section-h2">
+              一套 <span class="accent">操作系统</span>,五个舱室。
+            </h2>
+            <p class="section-lead">
+              一人公司最大的陷阱不是能力不够,是精力被碎片化拖垮。Agent OS 按
+              <strong>输入 → 处理 → 输出</strong> 把工作重新分舱,每个舱室只专注一件事。
+            </p>
+          </div>
+          <div class="chambers-grid reveal-stagger">
+            <div class="chamber">
+              <div class="chamber-icon">
+                <i data-lucide="circuit-board"></i>
+              </div>
+              <div class="chamber-id">00 Kernel</div>
+              <h3 class="chamber-h3">
+                大脑中枢<span class="en">System Core</span>
+              </h3>
+              <p class="chamber-desc">
+                .agents 配置 / 技能目录 / 身份认知。
+                所有舱室的规范从这里注入。
+              </p>
+            </div>
+            <div class="chamber">
+              <div class="chamber-icon">
+                <i data-lucide="radar"></i>
+              </div>
+              <div class="chamber-id">01 Sensors</div>
+              <h3 class="chamber-h3">
+                信息接收器<span class="en">Input</span>
+              </h3>
+              <p class="chamber-desc">
+                Inbox · 市场雷达 · 灵感冷藏。
+                所有外部信号的第一落点。
+              </p>
+            </div>
+            <div class="chamber">
+              <div class="chamber-icon">
+                <i data-lucide="brain-circuit"></i>
+              </div>
+              <div class="chamber-id">02 Brain</div>
+              <h3 class="chamber-h3">
+                规划大脑<span class="en">Strategy</span>
+              </h3>
+              <p class="chamber-desc">
+                战略底座 · 业务规划 · 产品矩阵。
+                对应华为 BLM/DSTE。
+              </p>
+            </div>
+            <div class="chamber">
+              <div class="chamber-icon">
+                <i data-lucide="wrench"></i>
+              </div>
+              <div class="chamber-id">03 Actuators</div>
+              <h3 class="chamber-h3">
+                主力产能<span class="en">Engine</span>
+              </h3>
+              <p class="chamber-desc">
+                IPD 产品研发 · 技能源码库。Antigravity /
+                Claude Code 在这里跑。
+              </p>
+            </div>
+            <div class="chamber">
+              <div class="chamber-icon">
+                <i data-lucide="database"></i>
+              </div>
+              <div class="chamber-id">04 Memory</div>
+              <h3 class="chamber-h3">
+                变现资产<span class="en">Output</span>
+              </h3>
+              <p class="chamber-desc">
+                IPMS 营销分发 · 最终产品。
+                所有"能换钱"的成品从这里发出。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="full" id="products">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-eyebrow">
+              <i data-lucide="rocket"></i>
+              正在做 · In Progress
+            </div>
+            <h2 class="section-h2">
+              两个<span class="accent">产品</span>,一套方法论。
+            </h2>
+            <p class="section-lead">
+              它们的共同点不是题材,是"**可复制的 meta 方法论**"。不是一次性服务,是能让其他一人公司照抄的模板。
+            </p>
+          </div>
+          <div class="products-stack reveal-stagger">
+            <a href="#" class="product product-os">
+              <div class="product-icon">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div class="product-category">Product · 一人公司 OS</div>
+              <h3 class="product-title">Agent OS</h3>
+              <p class="product-pitch">
+                5 大舱室 × 华为 BLM / IPD / IPMS 方法论,把一人公司的碎片精力重新组织。我自己每天在用。
+              </p>
+              <span class="product-more">
+                了解详情与早鸟名单
+                <i data-lucide="arrow-right"></i>
+              </span>
+            </a>
+            <a href="#" class="product product-reading">
+              <div class="product-icon">
+                <i data-lucide="book-open"></i>
+              </div>
+              <div class="product-category">Product · 12+ 岁 AI 阅读课</div>
+              <h3 class="product-title">AI 阅读系列课</h3>
+              <p class="product-pitch">
+                AI 阅读流水线产出 40 课时经典书籍 · 10 本 × 4 课时。
+                接过 Adler → Foster 三代师承,招募第一期学员。
+              </p>
+              <span class="product-more">
+                了解课程与试听
+                <i data-lucide="arrow-right"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FIND ME -->
+      <section class="full tinted" id="find-me">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-eyebrow">
+              <i data-lucide="message-circle"></i>
+              Find Me · 找我
+            </div>
+            <h2 class="section-h2">
+              三个<span class="accent">平台</span>。同名 stone杨。
+            </h2>
+            <p class="section-lead">
+              公众号 / 小红书发内容,个人微信承接产品合作和 1:1 交流。扫码即通。
+            </p>
+          </div>
+          <div class="qr-grid reveal-stagger">
+            <div class="qr-card">
+              <div class="qr-card-icon">
+                <i data-lucide="user-plus"></i>
+              </div>
+              <img src="../public/qr-wechat.png" alt="个人微信二维码" />
+              <div class="qr-plat">个人微信</div>
+              <div class="qr-desc">产品合作 · 早鸟名单 · 1:1 交流</div>
+            </div>
+            <div class="qr-card">
+              <div class="qr-card-icon">
+                <i data-lucide="rss"></i>
+              </div>
+              <img src="../public/qr-gongzhonghao.png" alt="公众号二维码" />
+              <div class="qr-plat">公众号</div>
+              <div class="qr-desc">长文 · 深度思考 · 方法论</div>
+            </div>
+            <div class="qr-card">
+              <div class="qr-card-icon">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <img src="../public/qr-xiaohongshu.png" alt="小红书二维码" />
+              <div class="qr-plat">小红书</div>
+              <div class="qr-desc">短内容 · 灵感碎片 · 日常</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="footer-mark">SCHEME D · APPLE NARRATIVE</div>
+        <p>
+          stoneyang.top 预览 · 字体 -apple-system / Inter / Noto Sans SC ·
+          Icons from Lucide
+        </p>
+      </footer>
+    </main>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+      // Render all Lucide icons
+      lucide.createIcons();
+
+      // Scroll-triggered reveal
+      const io = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -80px 0px" }
+      );
+      document
+        .querySelectorAll(".reveal, .reveal-stagger")
+        .forEach(el => io.observe(el));
+
+      // Nav shadow on scroll
+      const nav = document.querySelector(".nav");
+      const onScroll = () => {
+        if (window.scrollY > 20) {
+          nav.style.boxShadow = "0 1px 0 rgba(0,0,0,0.05)";
+        } else {
+          nav.style.boxShadow = "none";
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,242 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+
+const title = "产品 · 一人公司的方法论产品";
+const description =
+  "stone杨 的产品矩阵入口。Agent OS / AI 阅读课程 · 一人公司跑通商业模型的方法论产品,路径走'网站种草 → 个人微信 → 私聊转化'。想看免费可 fork 的开源作品 → 项目页。";
+---
+
+<Layout title={`${title} | stone杨`} description={description}>
+  <Header />
+  <main id="main-content" class="flex-1 pb-16">
+    <!-- ========== HERO ========== -->
+    <section class="products-hero">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11 text-center">
+        <div class="reveal in-view">
+          <div class="hero-eyebrow">
+            <i data-lucide="package"></i>
+            <!-- SLOT: products-index-eyebrow -->
+            Products · 产品矩阵
+          </div>
+          <!-- SLOT: products-index-h1 -->
+          <h1 class="products-h1">
+            一人公司<br />
+            <span class="accent">可复制方法论</span>
+          </h1>
+          <!-- SLOT: products-index-lead -->
+          <p class="hero-tag">
+            这些是走得通商业模型的产品。不是一次性服务,是能让其他一人公司照抄的模板。<br
+            />
+            想看免费可 fork 的验证作品 → <a href="/projects" style="color:var(--accent);text-decoration:underline;text-underline-offset:4px">项目页</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRODUCT STACK ========== -->
+    <section class="py-10 md:py-16">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
+        <div class="products-stack reveal-stagger">
+          <a href="/products/agent-os" class="product product-os">
+            <div class="product-icon">
+              <i data-lucide="cpu"></i>
+            </div>
+            <div class="product-category">Product · 一人公司 OS</div>
+            <h2 class="product-title">Agent OS</h2>
+            <p class="product-pitch">
+              5 大舱室 × 华为 BLM / IPD / IPMS 方法论,把一人公司的碎片精力重新组织。我自己每天在用。
+            </p>
+            <span class="product-more">
+              了解详情与早鸟名单
+              <i data-lucide="arrow-right"></i>
+            </span>
+          </a>
+          <a href="/products/ai-reading" class="product product-reading">
+            <div class="product-icon">
+              <i data-lucide="book-open"></i>
+            </div>
+            <div class="product-category">Product · 12+ 岁 AI 阅读课</div>
+            <h2 class="product-title">AI 阅读系列课</h2>
+            <p class="product-pitch">
+              AI 阅读流水线产出 40 课时经典书籍 · 10 本 × 4 课时。
+              接过 Adler → Foster 三代师承,招募第一期学员。
+            </p>
+            <span class="product-more">
+              了解课程与试听
+              <i data-lucide="arrow-right"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BOUNDARY NOTE ========== -->
+    <section class="py-16 md:py-20">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11 text-center">
+        <p class="boundary-note">
+          产品 = 走得通商业模型的 · 不一定现在收费,但路径是"网站种草 → 私信 → 转化"。
+        </p>
+        <p class="boundary-note" style="margin-top:12px">
+          想看完全公开、可 fork、不经我私域的 demo →
+          <a href="/projects">去项目页</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .products-hero {
+    min-height: 50vh;
+    padding: 160px 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .products-h1 {
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin-bottom: 24px;
+  }
+  .products-h1 .accent {
+    background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ===== Product cards (same as homepage) ===== */
+  .products-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .product {
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    min-height: 480px;
+    padding: 64px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
+  }
+  @media (max-width: 768px) {
+    .product {
+      padding: 44px 28px;
+      min-height: 440px;
+    }
+  }
+  .product:hover {
+    transform: scale(0.995);
+  }
+  .product-os {
+    background:
+      radial-gradient(
+        circle at 85% 20%,
+        rgba(0, 113, 227, 0.25) 0,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 15% 80%,
+        rgba(88, 86, 214, 0.2) 0,
+        transparent 50%
+      ),
+      #000;
+    color: white;
+  }
+  .product-reading {
+    background:
+      radial-gradient(
+        circle at 80% 30%,
+        rgba(255, 149, 0, 0.2) 0,
+        transparent 55%
+      ),
+      radial-gradient(
+        circle at 20% 70%,
+        rgba(255, 45, 85, 0.15) 0,
+        transparent 55%
+      ),
+      #fafafa;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+  .product-icon {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .product-reading .product-icon {
+    background: white;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    color: var(--foreground);
+  }
+  .product-icon :global([data-lucide]) {
+    width: 30px;
+    height: 30px;
+  }
+  .product-category {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.7;
+    margin-bottom: 12px;
+    letter-spacing: 0.01em;
+  }
+  .product-title {
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    line-height: 1.05;
+  }
+  .product-pitch {
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: 620px;
+    margin-bottom: 32px;
+    opacity: 0.85;
+  }
+  .product-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .product-os .product-more {
+    color: #5ac8fa;
+  }
+  .product-more :global([data-lucide]) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .boundary-note {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .boundary-note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

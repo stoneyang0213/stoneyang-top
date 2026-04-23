@@ -32,18 +32,15 @@ const socialImageURL = new URL(ogImage, Astro.url);
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: `${title}`,
+  "@type": "WebSite",
+  name: `${title}`,
+  url: `${canonicalURL}`,
   image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
+  author: {
+    "@type": "Person",
+    name: `${author}`,
+    ...(profile && { url: profile }),
+  },
 };
 ---
 
@@ -60,11 +57,11 @@ const structuredData = {
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Fonts: Bauhaus Blueprint · Noto Serif SC (display) + Noto Sans SC (body) + Space Grotesk (en/num) -->
+    <!-- Fonts: Apple · -apple-system / Inter / Noto Sans SC -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
 
@@ -111,15 +108,6 @@ const structuredData = {
       type="application/ld+json"
       is:inline
       set:html={JSON.stringify(structuredData)}
-    />
-
-    <!-- Enable RSS feed auto-discovery  -->
-    <!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery -->
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={SITE.title}
-      href={new URL("rss.xml", Astro.site)}
     />
 
     <meta name="theme-color" content="" />
@@ -173,5 +161,55 @@ const structuredData = {
 
     <!-- Load full theme logic -->
     <script src="../scripts/theme.ts"></script>
+
+    <!-- Lucide icons · UMD CDN (runtime replace <i data-lucide="..."/>) -->
+    <script is:inline src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+    ></script>
+    <script is:inline>
+      // Render Lucide icons on load + after view transitions
+      function renderLucide() {
+        if (window.lucide) window.lucide.createIcons();
+      }
+      document.addEventListener("astro:page-load", renderLucide);
+      renderLucide();
+
+      // IntersectionObserver reveal (for .reveal / .reveal-stagger)
+      function setupReveal() {
+        const io = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -80px 0px" }
+        );
+        document
+          .querySelectorAll(".reveal:not(.in-view), .reveal-stagger:not(.in-view)")
+          .forEach(el => io.observe(el));
+
+        // Frosted-nav subtle shadow on scroll
+        const nav = document.querySelector(".nav-frost");
+        if (nav) {
+          const onScroll = () => {
+            nav.style.boxShadow =
+              window.scrollY > 20 ? "0 1px 0 rgba(0,0,0,0.05)" : "none";
+          };
+          window.addEventListener("scroll", onScroll, { passive: true });
+          onScroll();
+        }
+      }
+      document.addEventListener("astro:page-load", setupReveal);
+      setupReveal();
+    </script>
+
+    <!-- 不蒜子 busuanzi: per-page PV (仅在含 #busuanzi_value_page_pv 的页面生效) -->
+    <script
+      is:inline
+      async
+      src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"
+    ></script>
   </body>
 </html>

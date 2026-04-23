@@ -1,0 +1,247 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+
+const title = "项目 · 可 fork 的开源作品";
+const description =
+  "stone杨 的 demo、开源作品、一人公司自动化实验。完全公开,可 fork,外链直达。这些不卖,公开看就行。";
+
+type ProjectCard = {
+  icon: string;
+  title: string;
+  tagline: string;
+  url: string;
+  urlType: "feishu" | "github" | "article" | "tbd";
+  meta?: string;
+};
+
+const projects: ProjectCard[] = [
+  {
+    icon: "book-marked",
+    title: "14 本阅读教学论 Wiki",
+    tagline:
+      "7 天从零搭起 14 本阅读类书籍的 LLM wiki。MIT 48 小时法 × Karpathy LLM wiki 合体,公众号 + 小红书 + github 三平台同日发布。",
+    url: "https://github.com/stoneyang0213/karpathy-mit-reading-wiki",
+    urlType: "github",
+    meta: "2026-04 · 已发布",
+  },
+  {
+    icon: "terminal",
+    title: "Claude Code 一人公司 playbook",
+    tagline:
+      "11 个真实痛点 Q 驱动的 Claude Code 学习 wiki。已产出 skills: obsidian-quick-note / getnote-digest。",
+    url: "[[待定:projects-card-claude-code-url]]",
+    urlType: "tbd",
+    meta: "自用中 · 飞书文档整理中",
+  },
+  {
+    icon: "log-out",
+    title: "/exit → Get笔记 工作流",
+    tagline:
+      "SessionEnd hook 扫 session jsonl → Claude CLI 总结 → 发 Get笔记 Inbox_Claude。下班自动总结,不漏任何会话输出。",
+    url: "[[待定:projects-card-exit-url]]",
+    urlType: "tbd",
+    meta: "自用中 · 飞书文档整理中",
+  },
+  {
+    icon: "plus",
+    title: "更多项目陆续补充",
+    tagline:
+      "stoneyang 在飞书里维护项目档案,有新产出就往这里加卡片,飞书文档永远是 single source of truth。",
+    url: "#",
+    urlType: "tbd",
+    meta: "持续更新",
+  },
+];
+
+const urlTypeBadge: Record<ProjectCard["urlType"], { label: string; icon: string }> = {
+  feishu: { label: "飞书", icon: "file-text" },
+  github: { label: "GitHub", icon: "github" },
+  article: { label: "文章", icon: "external-link" },
+  tbd: { label: "整理中", icon: "clock" },
+};
+---
+
+<Layout title={`${title} | stone杨`} description={description}>
+  <Header />
+  <main id="main-content" class="flex-1 pb-16">
+    <!-- ========== HERO ========== -->
+    <section class="projects-hero">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11 text-center">
+        <div class="reveal in-view">
+          <div class="hero-eyebrow">
+            <i data-lucide="box"></i>
+            <!-- SLOT: projects-eyebrow -->
+            Projects · 项目
+          </div>
+          <!-- SLOT: projects-h1 -->
+          <h1 class="projects-h1">
+            作品 · 证据<br />
+            <span class="accent">可 fork 的模板</span>
+          </h1>
+          <!-- SLOT: projects-lead -->
+          <p class="hero-tag">
+            demo、开源作品、一人公司自动化实验。完全公开,点卡片外链直达。<br />
+            这些不卖,公开看就行。想看成熟付费产品 → <a href="/products" style="color:var(--accent);text-decoration:underline;text-underline-offset:4px">产品页</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CARDS ========== -->
+    <section class="py-10 md:py-16">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
+        <div class="projects-grid reveal-stagger">
+          {
+            projects.map(p => (
+              <a
+                href={p.url}
+                class="project-card tile"
+                target={p.url.startsWith("http") ? "_blank" : "_self"}
+                rel={p.url.startsWith("http") ? "noopener noreferrer" : undefined}
+              >
+                <div class="project-card-head">
+                  <div class="project-icon">
+                    <i data-lucide={p.icon}></i>
+                  </div>
+                  <div class="project-badge">
+                    <i data-lucide={urlTypeBadge[p.urlType].icon}></i>
+                    {urlTypeBadge[p.urlType].label}
+                  </div>
+                </div>
+                <h3 class="project-title">{p.title}</h3>
+                <p class="project-tagline">{p.tagline}</p>
+                {p.meta && <div class="project-meta">{p.meta}</div>}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== NOTE ========== -->
+    <section class="py-16 md:py-20">
+      <div class="mx-auto w-full max-w-landing px-6 md:px-11 text-center">
+        <p class="boundary-note">
+          项目 = 创业实践者的证据。不走我的微信,不收费,点开就看。<br />
+          具体内容在飞书文档 / github 仓库里维护 — 这里只做目录入口。
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .projects-hero {
+    min-height: 55vh;
+    padding: 160px 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .projects-h1 {
+    font-size: clamp(44px, 7vw, 90px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin-bottom: 24px;
+  }
+  .projects-h1 .accent {
+    background: linear-gradient(135deg, #34c759 0%, #0071e3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ===== Project grid ===== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 768px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 36px 32px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .project-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .project-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .project-icon :global([data-lucide]) {
+    width: 26px;
+    height: 26px;
+  }
+  .project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--bg-tinted);
+    border: 1px solid var(--border);
+  }
+  .project-badge :global([data-lucide]) {
+    width: 13px;
+    height: 13px;
+    stroke-width: 2;
+  }
+  .project-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: var(--foreground);
+    line-height: 1.2;
+  }
+  .project-tagline {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+  .project-meta {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    opacity: 0.8;
+  }
+
+  .boundary-note {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .boundary-note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

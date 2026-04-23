@@ -4,6 +4,158 @@
 
 ---
 
+## 2026-04-23 | Day 5+ · 身份重构 + 博客模块外链化 ✅
+
+stoneyang 今天提两件事推翻部分 Day 5 决策:
+
+**1. 身份语言重做**(全站 + CLAUDE.md + memory 一起改)
+- 旧:"超级个体 OS · 零到一验证玩家 · meta 验证者"
+- 新:"一人公司创业实践者 · 极简创业 · AI 教育从业者"
+- 理由:"玩家"措辞不严肃,与对外要求的"非常专业"调性冲突
+- 改动文件:`src/config.ts` / `src/pages/index.astro` / `src/pages/about.astro` / `src/pages/products/index.astro` / `src/pages/projects.astro` / `Claude.md` 第 46 行 / 全局 `~/.claude/CLAUDE.md` 身份段 / memory `user_identity.md` / memory `project_stoneyang_top_website.md`
+- **保留不动**:CLAUDE.md 第 17-19 行"最大陷阱:用学习回避输出"反拖延锚 + `feedback_tool_procrastination` memory — stoneyang 明确要求"不管什么身份都不应该用学习逃避行动"
+- "AI 教育从业者" ≠ "AI 教育专家":从业者是客观事实,专家是自封宣告;scope-no 保留"AI 教育专家(自封的那种)"
+
+**2. "思考" `/posts` 模块整体拆除,导航"文章 ↗"外链到 `blog.stoneyang.top`**
+- 理由:stoneyang 觉得沉浸式阅读书架 UI 花哨,且 md 写作不顺手
+- 接入 qiaomu-blog-opensource fork(Next.js + CF D1/R2 + Novel/Tiptap 富文本 CMS,后台可视化写作 + AI 自动摘要)作为独立子站
+- qiaomu 技术栈与 Astro SSG 不兼容,只能子域名独立部署(不嵌入主站)
+- 删除清单(git history 可回滚):
+  - `src/pages/posts/` 整目录
+  - `src/data/blog/` 整目录
+  - `src/layouts/PostDetails.astro`
+  - `src/pages/rss.xml.ts`
+  - `src/content.config.ts`
+  - `src/pages/tags/` + `src/pages/archives/` 整目录(blog collection 专用)
+  - `src/components/Card.astro` / `EditPost.astro` / `Pagination.astro`(博文专用)
+  - `src/utils/getSortedPosts.ts` / `getPostsByTag.ts` / `getPostsByGroupCondition.ts` / `getUniqueTags.ts` / `postFilter.ts` / `getPath.ts`
+  - `src/utils/og-templates/post.js`
+- 改动:`src/components/Header.astro` menu 加 external 属性,"文章 ↗" 新 tab 外链;`src/layouts/Layout.astro` JSON-LD BlogPosting → WebSite,RSS link 删;`src/utils/generateOgImages.ts` 删 post 部分
+
+**Build**: `exit 0`,8 页生成,pagefind 索引 1064 词 OK
+**待办**: qiaomu fork 部署到 `blog.stoneyang.top`(Step 5,需 CF D1/R2 一键 Deploy + DNS blog CNAME);主站 wrangler deploy 收尾
+
+---
+
+## 2026-04-22 夜 | Day 5 patch 2 · 手机菜单居中 + 标点统一 + /posts lead 深度化 ✅
+
+stoneyang 二轮验收的 3 个点:
+
+**1. 手机端 hamburger 菜单左对齐 + 空白**
+- `Header.astro` menu-items 改:`w-44` → `w-36`,`p-2` → `p-1.5`,ul 加 `text-center`,a 也加 `text-center`;desktop 用 `sm:text-start` 复原
+- 改后每项居中 + 菜单容器更紧凑
+
+**2. 全站标点统一**(stoneyang 指出 find-me "三个平台。同名 stone杨。"中间应是逗号)
+- 扫了所有 h1/h2,把中文结尾的英文 `.` 全部改为中文 `。`
+  - `/index.astro`: `三个平台。同名 stone杨。` → `三个平台,同名 stone杨。`
+  - `/about.astro`: `零到一验证玩家.` → `零到一验证玩家。`
+  - `/products/index.astro`: `meta 方法论.` → `meta 方法论。`
+  - `/products/ai-reading.astro`: `系列课.` → `系列课。`
+  - `/projects.astro`: `可 fork 的模板.` → `可 fork 的模板。`
+  - `/posts/[...page].astro`: `一本小书.` → `一本小书。`
+  - 保留英文句号:`超级个体 OS.` / `Agent OS.`(品牌英文缩写,作 Apple 致敬风格)
+- **项目 Claude.md 加入"标点规范"小节**(追加到"文案风格公理"段内,让另一 session 也遵守):
+  - 中文句末 `。`,分句 `,`,省略号 `……`,破折号 `——`,并列 `/` 或 `·`(不用 `、`)
+  - 双引号中英半角/全角一致
+  - 问号 `?` 慎用 `!`(弱传播不煽情)
+  - 例:`三个平台。同名 stone杨。` → `三个平台,同名 stone杨。`
+
+**3. /posts lead 文案太单薄**
+stoneyang 要求主打"精选 + 深度",结合思考与实践,让人愿意点。
+改版:
+```
+由我精选的深度长文。
+一本 = 一个主题,一次说透。思考与实践各半,单篇不低于 1500 字 — 读完能记住一个立场。
+不追热点,不做碎片观点,不装专家。点开就读,完全免费。
+```
+三段节奏:是什么 → 深度标准 → 不是什么。"不装专家"明确弱传播,符合 Brand Voice。
+
+**Build**: `exit 0`, Pagefind 索引 6 页不变
+**部署**: wrangler 进行中
+
+---
+
+## 2026-04-22 夜 | Day 5 patch 1 · stoneyang 首轮验收 feedback 修复 ✅
+
+stoneyang 在 asus vivobook 浏览器 + 手机上过了一遍,给了 8 个修复点。全部并行改完。
+
+**改动**:
+
+1. **三顶帽子 PM 文案**(`/about`): 去掉"浙大管院"具体学校名,改为"受过系统化创业训练 + 互联网 PM 经验"。符合弱传播原则 + 对应 stoneyang 个人档案"浙大创客班 + 创业公司经历"的公开版本
+2. **标题换行孤儿字**(所有 h2): `global.css` 的 `.section-h2` 加 `text-wrap: balance`,max-width 从 900px 扩到 1080px,让浏览器自动平衡多行标题的折行。hero-h1 / detail-hero-h1 / about-h1 / products-h1 / projects-h1 / posts-h1 同步加 text-wrap balance
+3. **about 第 3 条信念**: 原来第 3 条"AI 压缩脚手架"是 AI 阅读产品的原则,错放在 /about 的"我相信"里。换成"修辞以立诚(《易经》)+ 弱传播(邹振东 2018)"—— 这条更 general,呼应 Brand Voice 公理
+4. **"知识付费大师"引号去掉**(`/about` scope section)
+5. **《接过阿德勒 50 年前的叹息》从 /projects 移到 /posts**:
+   - `projects.astro` 删阿德勒卡(剩 14本书wiki / Claude Code / /exit / 待补 4 张)
+   - 新建 `src/data/blog/02-adler-wechat-article.md` 作为外链书:frontmatter `canonicalURL` 指公众号,正文是摘要 + 跳转原文 CTA,stoneyang 未来有新文章同样以 md 形式加
+6. **/posts lead 文案**:由"深度长文,单主题论证,1500 字起。避开公众号营销腔..."改为 stoneyang 指定的"由我推荐阅读的深度长文。单主题论证,点开就读,完全免费。"
+7. **/about hats 标题精简**: "一个人戴三顶帽子,每天切换。"→ "一个人,戴三顶帽子。"(配合 text-wrap balance,不再孤儿字)
+8. **手机端 hamburger 菜单竖字修复**: 根因是 menu-items 的 `ul` 在 absolute + 无 width 时被 shrink-to-fit 到 1 中文字符宽,导致"我是谁"被压成竖字。修复: 给 mobile `w-44`(176px)+ `top-full mt-2` 正确定位,每个 `li` 加 `whitespace-nowrap` 兜底
+
+**Build**: `exit 0`, Pagefind 索引 6 页(+1 阿德勒)
+**部署**: wrangler pages deploy 进行中
+
+**待 stoneyang 二轮验收**:
+- [ ] 桌面标题换行是否改善(asus vivobook + 其他中宽屏)
+- [ ] 手机端 nav 展开是否正常
+- [ ] 阿德勒文章 /posts 入口是否合适(点进去是摘要 + 公众号跳转,不是全文镜像)
+
+---
+
+## 2026-04-22 晚 | Day 5 · 切 Apple 视觉 + IA 重构 + 两 session 对齐机制 ✅
+
+**触发**: stoneyang 4 天沉默后今天回来审视,做了三个方向决策:
+1. **视觉换 Apple 风**(`previews/style-d-apple.html` 为 ground truth),替换 Day 3 Bauhaus
+2. **IA 从 5 档收到 4 档**(砍 /resources),/projects 具体内容走飞书外链
+3. **两 session 并行**:本 session 搭框架占位,另一 session 谈文案;引入 `wiki/content-slots.md` + `wiki/content-drafts/`
+
+**plan**: `C:\Users\33625\.claude\plans\keen-wiggling-aho.md`
+
+**核心产出 (10 个 task 全部 completed)**:
+
+### 基础设施(新)
+- `Claude.md` v2 改写:加"权威源头地图"(指向 Obsidian vault 的 5 大舱室 / AI阅读课程等)+"文案风格公理 Brand Voice"(真实+真诚+修辞以立诚+弱传播,禁用震惊/必看/爆款等高姿态词)
+- `wiki/content-slots.md` 首版:约 50 个文案槽位 ID,3 列表(槽位 | vault 源 | 状态)
+- `wiki/content-drafts/` 投递箱创建(另一 session 产出落地点)
+- 全局 memory 存 `feedback_brand_voice`(长期,不只针对网站)
+
+### 视觉底层
+- `src/styles/global.css`: 替换 `:root` 为 Apple token(`#fff` / `#0071e3` / `#f5f5f7` / `#000`),删方格纸背景,新 utility(section-full/tinted/darker、section-eyebrow/h2/lead、hero-h1、cta-primary/secondary、nav-frost、tile、reveal/reveal-stagger、hero-scroll-hint)
+- `src/layouts/Layout.astro`: Google Fonts 换 `Inter + Noto Sans SC`(去 Noto Serif SC / Space Grotesk),嵌 Lucide UMD、IntersectionObserver reveal、不蒜子 busuanzi
+- `astro.config.ts`: 删 `experimental.fonts` Google Sans Code(Day 3 残留导致 build 网络 timeout)
+- `tsconfig.json`: exclude `preview-vue`, `previews`(stoneyang 自己的 Vue 实验目录不影响 astro check)
+
+### 视觉组件
+- `Header.astro`: frosted glass fixed nav(`backdrop-filter blur(20px)`,4 菜单 `我是谁 / 产品 / 项目 / 思考`,移动端 hamburger),砍 `/resources` 入口 + 删 `src/pages/resources.md`
+- `index.astro`: Apple 5 section 叙事滚动(hero / evidence darker / chambers tinted / products / find-me tinted),所有文案标 `<!-- SLOT: xxx -->` 注释
+- `products/index.astro`(原 .md)+ `products/agent-os.astro` + `products/ai-reading.astro`: hero Apple 化(中心大字 + 渐变 + CTA pill),section shell 换 Apple 交替节奏(tinted / white / darker),内部详细 Bauhaus 卡(chamber-detail / method-card / lineage-flow / course-list 等)保留
+- `projects.astro`(原 .md): iOS tile 卡片墙,数据结构 `{icon, title, tagline, url, urlType: feishu|github|article|tbd}`,5 条项目占位(14 本书 / 阿德勒文章 / Claude Code / /exit workflow / 待补)
+- `posts/[...page].astro`: 书架式 grid(3列/2列/1列),每本卡 = 渐变封面 + 书名 + 副标 + 发布日期 + 标签
+- `layouts/PostDetails.astro`: Apple 沉浸式阅读改造 — hero meta + 大标题 + 三列布局(左 ToC sticky + 中 720px 正文 + 右留白)+ 顶部阅读进度条 + 底部 busuanzi PV 阅读量 + ShareLinks + 上/下一本 tile
+- `about.astro`(原 .md): Apple 化 — 三顶帽子 tile + 做/不做两栏 + 3 条 beliefs(darker)+ 最大陷阱(tinted)+ CTA
+
+### 内容清理
+- 删 `src/data/blog/` 下 9 个 Sat Naing 英文示例 + `examples/` 目录
+- 新建 `01-why-i-stopped-writing-tech-blog.md` 中文占位首发(正文带 SLOT 注释,等另一 session 替换)
+
+**Build 状态**: `exit 0`,Pagefind 索引 5 页,多次 rebuild 验证通过。
+
+**已知 trade-off**:
+1. **SLOT 文案策略调整**:plan 里写 `[[待定:xxx]]` 醒目占位,实际发现会让上线视觉碎屏。调整为 HTML 注释 `<!-- SLOT: xxx -->` + preview 原文作为 v0 文案。页面可直接对外,另一 session 来了按 slot 精确替换。`content-slots.md` 状态字段对应 `v0-from-preview` / `draft@...` / `已填` / `锁定`
+2. **详情页 Apple 化是"外壳 Apple + 内部 Bauhaus 卡"混合**:时间压力下没完全重做二级卡片样式(chamber-detail/method-card 等),视觉大部分是 Apple 但个别卡还是 Bauhaus 血统。v1 再深度整合
+3. **不蒜子 busuanzi**:单篇页 PV 计数,列表页不显示(不蒜子不支持任意页的 PV 远程查询)。可接受。如果服务宕机数字显示为 `—`
+
+**待 stoneyang 确认**:
+- [ ] 视觉落地是否符合预期(去浏览器看 preview URL)
+- [ ] 详情页混合视觉是否接受,还是要精简内容(plan 里允许 v0 只保留 hero + 1 核心 section + CTA)
+- [ ] 文案槽位清单 `wiki/content-slots.md` 优先级排序 — 哪些 slot 先让另一 session 产出
+
+**阻塞点**(从 Day 3 延续):
+- `stoneyang.top` 域名 DNS 绑定(需要 DNS provider 加 CNAME)
+- 另一 session 的文案产出(写到 `wiki/content-drafts/`,或直接粘给本 session)
+
+---
+
 ## 2026-04-18 23:55 | Day 3 完结 | 方案 A Bauhaus Port 上线 ✅
 
 **交付**:

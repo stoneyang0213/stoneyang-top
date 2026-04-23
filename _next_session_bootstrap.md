@@ -1,72 +1,81 @@
 # stoneyang.top 下次开工一键启动
 
-> 每次新 Claude 会话开工**第一件事**: 读这个文件,再读 `wiki/log.md` 顶部第一条,再动手。
+> 每次新 Claude 会话开工**第一件事**: 读这个文件,再读 `Claude.md` 的"权威源头地图"+"文案风格公理"两段,再读 `wiki/log.md` 顶部第一条,再动手。
 
-## 当前状态快照(2026-04-18 16:05 更新)
+## 当前状态快照(2026-04-22 晚 更新)
 
-**项目阶段**: Day 1 ✅ + Day 2 ✅ 超额完成,Day 3 待入
-**硬截止**: 2026-04-25
+**项目阶段**: Day 5 完成 · Apple 视觉 + IA 重构 + 两 session 对齐机制全部就绪,上线在即
+**硬截止**: 2026-04-25(还剩 3 天)
 **所在目录**: `D:\projects\stoneyang-top\`
 **github repo**: https://github.com/stoneyang0213/stoneyang-top (public)
-**线上站点**: https://stoneyang-top.pages.dev/ (待绑 stoneyang.top)
+**线上站点**: https://stoneyang-top.pages.dev/ (Day 5 apple 版已部署 / 待绑 stoneyang.top)
 
-**Day 1 完成清单**:
-- [x] 项目目录 + `Claude.md` + `wiki/log.md` + bootstrap
-- [x] AstroPaper starter + npm install + build(43 页)
-- [x] github public repo + push
-- [x] Cloudflare Pages 项目创建(wrangler CLI)
-- [x] Pages 部署,157 文件,https://stoneyang-top.pages.dev/ 可访问
+## 最重要的 3 个文件(每个新会话都要读)
 
-**部署方式**: wrangler CLI(不走 CF Workers Builds 的 git 自动构建,因为 CF 会自动注入 `@astrojs/cloudflare` adapter 让 AstroPaper 静态站 build 失败)。未来部署命令:
+1. **`Claude.md`** — 项目本质 + 技术栈 + **权威源头地图**(指向 Obsidian vault)+ **文案风格公理 Brand Voice**(真实/真诚/修辞以立诚/弱传播,禁用震惊等词)
+2. **`wiki/log.md`** — 顶部第一条(最近一次开工收工记录)
+3. **`wiki/content-slots.md`** — 两 session 文案对齐清单,约 50 个槽位 ID。本 session 看哪些 SLOT 被填;另一 session 看哪些还缺
+
+## 两 session 协作协议
+
+- **本 session(代码 / 视觉 / 部署)**: `D:\projects\stoneyang-top\` 是工作目录
+- **另一 session(文案 / 定位 / 产品宣传稿)**: 产出写到 `D:/projects/stoneyang-top/wiki/content-drafts/*.md` 或直接粘到本 session
+- **文案槽位 ID**: 页面里用 `<!-- SLOT: <id> -->` 注释标记,和 `content-slots.md` 一一对应
+- **v0 临时文案**:已用 preview 原文顶上,可上线;另一 session 精炼版替换后状态改 `draft@...` → `已填`
+
+## Day 5 交付(2026-04-22)
+
+- [x] 基础设施: `Claude.md` 加两段 ground truth + `wiki/content-drafts/` + `wiki/content-slots.md`
+- [x] `global.css` Apple token 完整替换 + Layout Lucide/IntersectionObserver/不蒜子接入
+- [x] Header frosted glass + 4 菜单 + 砍 /resources
+- [x] 首页 5 section 叙事滚动
+- [x] 产品详情 agent-os + ai-reading Apple 化(外壳 + hero)
+- [x] /products/index + /projects 飞书外链卡片墙
+- [x] /posts 书架 grid + 首篇中文占位 + 清英文示例
+- [x] PostDetails 沉浸式 + 进度条 + 侧栏 ToC + 不蒜子 PV
+- [x] /about Apple 化
+- [x] build 通过 + wrangler 部署(具体 URL 见 log.md 最后一条)
+
+## Day 6-7 剩余任务
+
+**必做**:
+- [ ] 移动端 DevTools 过一遍(首页 5 section、详情页、书架、PostDetails)
+- [ ] Lucide icon SSG 首屏闪烁验证(可接受就放过)
+- [ ] favicon 换 Apple 圆角方 SVG(当前是 AstroPaper 默认)
+- [ ] 自定义 OG 分享图(当前 `public/astropaper-og.jpg` 是 Bauhaus)
+- [ ] 绑定 `stoneyang.top` 自定义域名(需告知 DNS provider)
+
+**可选(取决于另一 session 文案产出节奏)**:
+- [ ] 替换首页 `<!-- SLOT: xxx -->` 槽位内容(另一 session 产出后)
+- [ ] 替换 /products/agent-os 和 /products/ai-reading 槽位
+- [ ] 替换 /about 槽位
+- [ ] `posts/` 首篇真实长文(stoneyang 选主题)
+
+**低优先级**:
+- [ ] 详情页内层卡片从 Bauhaus 深度 Apple 化(目前是"壳 Apple + 内 Bauhaus"混合)
+- [ ] dark mode 精修(当前是简单反色,不精美)
+
+## 纪律提醒(每次会话开场必须遵守)
+
+1. **禁止反复换视觉**:Apple 风已定,`previews/style-d-apple.html` 为 ground truth,不要再动风格选型
+2. **禁止拖延陷阱**:"我想研究一下..."的念头 = `feedback_tool_procrastination` 陷阱信号,默认拦截
+3. **文案合规**:任何对外页面的文字必须过 `Claude.md` 的"文案风格公理" — 禁用震惊/必看/爆款/10x 提升等高姿态词
+4. **60 分就发**:先跑通再优化,每天留一条 log 并可部署
+
+## 部署命令
+
 ```bash
 cd D:/projects/stoneyang-top
 npm run build
 npx wrangler pages deploy dist
-# (wrangler.jsonc 已有 project name 和 output dir,不用额外参数)
 ```
-
-**Day 2 完成清单**:
-- [x] SITE config 换 stoneyang 定位 + 中文化
-- [x] SOCIALS 简化为 GitHub + Mail
-- [x] Header nav 换 5 个中文菜单(我是谁 / 产品 / 项目 / 思考 / 资源)
-- [x] 新建 5 个路由占位页 + /about 重写 + /index.astro 重写
-- [x] 本地 build + wrangler pages deploy 通过
-- [x] 超额:about / ai-reading / agent-os 三页内容已近成品
-
-**Day 3-7 剩余任务(轻量)**:
-- [ ] Day 3: 绑定 stoneyang.top 自定义域名(需告知 DNS provider)
-- [ ] Day 3: 加个人微信 + 公众号 QR 到 /products 和首页(待 stoneyang 提供图片 → `public/qr-wechat.png` / `public/qr-gongzhonghao.png`)
-- [ ] Day 4 可选: 把 ai-reading / agent-os 从 .md 升级为 .astro 加卡片视觉
-- [ ] Day 5: `/posts` 里 AstroPaper 英文示例博客替换为 stoneyang 公众号文章镜像
-- [ ] Day 6: 移动端过一遍 + favicon + 自定义 OG 分享图
-- [ ] Day 7: 上线通告 + 全平台反哺
-
-**阻塞点(不急但要关注)**:
-1. **stoneyang.top DNS provider**: 在哪里买的? 决定自定义域名绑定流程
-2. **二维码图片**: 个人微信 + 公众号二维码待 stoneyang 提供(放 `public/qr-wechat.png` 和 `public/qr-gongzhonghao.png`)
-
-**历史遗留(低优先级)**:
-- CF Workers 后台的 `stoneyang-top` 服务(连 github 自动 build)持续失败,不影响 Pages。空时去 Settings → Delete 清理。
-
-## 下次开工的第一句话
-
-如果你是下一次的 Claude 会话,stoneyang 进来时可能会说:
-- "继续 stoneyang.top" → 读本文件 + 读 wiki/log.md 顶部 → 按"立即要做" 清单下一项动手
-- "Day X 进展?" → 读 wiki/log.md 看最新 entry
-- "我决定用 Cloudflare / Vercel" → 登录该平台,连接 github 仓库,部署
-
-## 硬规则提醒(每次会话开场必须遵守)
-
-- **反陷阱**: 禁止"我研究一下...再做",禁止调配色/字体/动画,禁止装新工具
-- **60 分就发**: 先跑通,再优化
-- **每天硬收工**: 日期边界不通宵,每天留一条 log
 
 ## 关键路径
 
 - 项目根: `D:\projects\stoneyang-top\`
-- 项目 Claude.md: `D:\projects\stoneyang-top\Claude.md`(必读)
-- 操作日志: `D:\projects\stoneyang-top\wiki\log.md`(倒序追加)
-- 全局 plan: `C:\Users\33625\.claude\plans\stoneyang-top-claude-md-ip-2-https-www-linear-key.md`
-
-- Obsidian AgentOS: `D:\2.知识体系\Obsidian\笔记库_V1.0\000-AgentOS\README.md`(Agent OS 产品页内容源头)
-- AI 阅读课程教案: `D:\2.知识体系\Obsidian\笔记库_V1.0\000-AgentOS\03-Actuators_研发引擎\AI阅读课程\`
+- 项目 Claude.md: `D:\projects\stoneyang-top\Claude.md` ← **必读**
+- 权威源头地图 (Obsidian vault): `D:\2.知识体系\Obsidian\笔记库_V1.0\000-AgentOS\`
+- 操作日志: `D:\projects\stoneyang-top\wiki\log.md`(倒序)
+- 文案槽位清单: `D:\projects\stoneyang-top\wiki\content-slots.md`
+- 文案投递箱: `D:\projects\stoneyang-top\wiki\content-drafts\`(空,等另一 session)
+- 全局 plan(Day 5): `C:\Users\33625\.claude\plans\keen-wiggling-aho.md`
