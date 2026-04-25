@@ -26,3 +26,6 @@ pnpm-debug.log*
 # pagefind
 
 public/pagefind
+
+# Day 1-2 Vue preview PoC — 已被 Astro 主站取代,物理保留作历史备查
+preview-vue/
