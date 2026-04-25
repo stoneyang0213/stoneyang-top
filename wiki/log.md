@@ -4,6 +4,38 @@
 
 ---
 
+## 2026-04-25 | Day 6 · Day 5+ 推线 + 移除动态 OG 图链路 ✅
+
+硬截止当天开工。两件事:
+
+**1. 移除未用的动态 OG 图生成链(build 解封)**
+- build 卡在 `src/pages/og.png.ts` endpoint — Google Fonts (`fonts.gstatic.com`) GFW 超时
+- 排查发现整条链路无引用:`config.ts:7` 已指向静态 `public/astropaper-og.jpg`,Layout fallback `/og.png` 永远走不到
+- 按 dead-weight 公理整链路清除:
+  - `src/pages/og.png.ts`(动态路由)
+  - `src/utils/generateOgImages.ts`(Resvg 包装)
+  - `src/utils/loadGoogleFont.ts`(GFW 卡这里)
+  - `src/utils/og-templates/site.js`(SVG 模板)
+- commit `6a25671`,5 files / -255 / +80(其中 80 来自 bootstrap 改动)
+
+**2. Day 5+ 推线 stoneyang-top.pages.dev**
+- `npm run build` 通过,8 页 + Pagefind 1064 词索引(与 Day 5+ 本地一致)
+- `npx wrangler pages deploy dist --project-name=stoneyang-top` 成功
+- preview: https://bc8804c4.stoneyang-top.pages.dev
+- production alias: https://stoneyang-top.pages.dev(身份重构 + 博客外链 + 删 OG 链都已上线)
+
+**Day 6 剩余抛光(优先级 stoneyang 拍)**
+- [ ] favicon 换 Apple 圆角方 SVG(当前 AstroPaper 默认 A 形 logo)
+- [ ] 自定义 OG 分享图(`public/astropaper-og.jpg` 仍是 Bauhaus)
+- [ ] 移动端 DevTools 走查 5 section + /about + 产品 + /projects
+- [ ] 绑定 stoneyang.top 自定义域(stoneyang DNS 操作)
+
+**异常待处理**
+- 工作树有 untracked `preview-vue/`(带 dist/node_modules),不在剧本里。等 stoneyang 决定清理或保留
+- Step 5 qiaomu 子站 `blog.stoneyang.top` 仍待 stoneyang 手动跑
+
+---
+
 ## 2026-04-23 | Day 5+ · 身份重构 + 博客模块外链化 ✅
 
 stoneyang 今天提两件事推翻部分 Day 5 决策:
