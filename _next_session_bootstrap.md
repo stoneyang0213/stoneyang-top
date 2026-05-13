@@ -2,13 +2,66 @@
 
 > 每次新 Claude 会话开工**第一件事**: 读这个文件,再读 `Claude.md` 的"权威源头地图"+"文案风格公理"两段,再读 `wiki/log.md` 顶部第一条,再动手。
 
-## 当前状态快照(2026-04-23 更新)
+## 当前状态快照(2026-05-13 更新 · 多产品中枢架构 v0 实现完成)
 
-**项目阶段**: Day 5+ 身份重构 + 博客模块外链化完成,主站 content 轴全部对齐"一人公司创业实践者"新身份。Step 5 qiaomu 子站待 stoneyang 手动部署。
-**硬截止**: 2026-04-25(还剩 2 天)
-**所在目录**: `D:\projects\stoneyang-top\`
-**github repo**: https://github.com/stoneyang0213/stoneyang-top (public)
-**线上站点**: https://stoneyang-top.pages.dev/(待 wrangler pages deploy 推 Day 5+ 版本 / 待绑 stoneyang.top)
+**项目阶段**:阶段 3 实现 P0a-h 全部完成,**feat/multi-product-hub 分支有 7 commits 待 stoneyang 决定合并时机**。视觉迭代留待"内容固化后再调"(stoneyang 2026-05-13 拍定)。
+**所在目录**:`D:\projects\stoneyang-top\`
+**worktree**:`D:\projects\stoneyang-top\.worktrees\multi-product-hub`(feat 分支)
+**github repo**:https://github.com/stoneyang0213/stoneyang-top (public)
+**线上站点**:https://stoneyang-top.pages.dev/(Day 5+ 版本;feat 分支未合并未 deploy)
+**自定义域**:`stoneyang.top` 仍待绑(DNS stoneyang 自跑)
+
+## 本次 change 产出(2026-05-13)
+
+完整 4 件套 + playground 在 `changes/2026-05-13-multi-product-hub/`:
+- `proposal.md` — 触发 / 真问题 / scope-no / 现状基线 / 五年视角
+- `spec.md` — 三层定义 C / 范式 A 扁平 / Posts C-2 并回主站 / 路由决策树 / 接入契约 6 条 / Posts 归宿
+- `design.md` — 技术架构(Astro 5.16.6 Content Layer + safeUrl 安全约束) / design tokens 候选 c 拍定 / hotfix 流程 4 场景
+- `tasks.md` — P0a-i / P1 / P2 / P3 / P4 阶段,35+ 原子任务
+- `playground.html` — 扁平 vs 双层 视觉对比 mock(已用过)
+- 已跑 `/gstack-plan-eng-review` 工程评审,P0 5 项修补全完成
+
+## feat/multi-product-hub 分支 commits(2026-05-13)
+
+```
+9387d81 chore(nav): 文章导航并回主站 /posts(blog.stoneyang.top 作废)
+763882c feat(posts): 新增 /posts 列表 + /posts/[slug] 详情 + 首篇上线笔记
+80bb367 refactor(projects): projects.astro 改 collection 驱动 + 自动 detect github/飞书 badge
+2c9805f refactor(products): index.astro 改 collection 驱动 + 新增 Career Compass/theme-reading 卡片(含 coming-soon 视觉)
+9861704 feat(content): 迁 3 个 Projects 元数据到 collection
+b9226a3 feat(content): 迁 4 个 Products 元数据到 collection(详细产品页保留独立 .astro)
+7408cd9 feat(content): 立 products/projects/posts collections schema + safeUrl 安全约束
+```
+
+## 下次开工怎么继续(stoneyang 视野选)
+
+### 路径 A · 视觉迭代(stoneyang 倾向)
+1. cd `.worktrees/multi-product-hub` + `npm run dev`
+2. 浏览器开 localhost:4321 看 4 个 Products 卡 + 1 个 coming-soon 卡 + /posts
+3. 改 src/pages/products/index.astro 卡片样式(/产品卡片配色 / spacing / Hero 风格 …)
+4. 一格一 commit
+
+### 路径 B · 内容补充(stoneyang 拍定后做)
+1. 把 stoneyang Inbox_Claude / Obsidian 已有公众号文章迁到 src/content/posts/<slug>.md
+2. 替换占位文章 `multi-product-hub-launch.md` 或并存
+3. 把 claude-code-playbook / exit-getnote-workflow 的 docsUrl 替换为真实飞书 URL
+4. commit + 决定合并 feat → main 时机
+
+### 路径 C · 完成 P0i 测试 gate(eng review 推荐,non-blocking)
+1. 写 `scripts/check-links.ts`(tsx + gray-matter)
+2. package.json 加 `"validate": "tsx scripts/check-links.ts"` + `"prebuild": "npm run validate"`
+3. (可选)Playwright E2E 4 条(`tests/e2e/products.spec.ts`)
+4. commit P0i 阶段
+
+### 路径 D · 部署 + 自定义域绑定
+1. 决定合并 feat → main(或 stay 在 feat 看视觉再合)
+2. `npm run build && npx wrangler pages deploy dist --project-name=stoneyang-top`
+3. stoneyang 手动:CF Pages 加 stoneyang.top 自定义域 + DNS 配置
+4. Career Compass v2 子站绑 career-compass.stoneyang.top(P2 阶段)
+
+### 路径 E · qiaomu-blog 目录清理(stoneyang 决策)
+- C-2 拍定后 `blog.stoneyang.top` qiaomu fork 计划作废
+- `D:\projects\qiaomu-blog\` 目录(已 clone 未部署)stoneyang 决定保留 / `rm -rf`
 
 ## 身份新词根(全站统一,2026-04-23 锁定)
 

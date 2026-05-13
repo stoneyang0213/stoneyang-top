@@ -4,6 +4,50 @@
 
 ---
 
+## 2026-05-13 | 多产品中枢架构 v0 · 阶段 1+2+3(P0)完成 ✅
+
+stoneyang 主动发起,从"主题阅读挂哪里 / 子站 vs 路由"局部问题展开,经一轮 reframe 升级为 **stoneyang.top 多产品中枢架构** 元决策。
+
+按 playbook 8 阶段流水线**首次完整跑通**(阶段 0 → 1 → 2 → 3 实现 P0a-h)。
+
+### 阶段 0/1/2 plan 产出
+- `changes/2026-05-13-multi-product-hub/` 4 件套 + playground.html
+- 5 个核心决策拍定:三层 C(Products/Projects/Posts)/ 范式 A 扁平 / Posts C-2 并回主站 / design tokens c 手动 copy / coming-soon 卡 disable+徽章
+- 跑过 `/gstack-plan-eng-review` 工程评审(68/100 → P0 修补后 ~78/100),P0 5 项全修
+- memory `project_stoneyang_top_website` 同步:三层重定义 / 部署状态 / 路由决策树
+
+### 阶段 3 实现 commits(feat/multi-product-hub 分支)
+```
+7408cd9 feat(content): schema + safeUrl 安全约束
+b9226a3 feat(content): 迁 4 Products 元数据
+9861704 feat(content): 迁 3 Projects 元数据
+2c9805f refactor(products): index.astro collection 驱动 + 2 新卡 + coming-soon
+80bb367 refactor(projects): projects.astro collection 驱动
+763882c feat(posts): /posts 列表 + 详情 + 首篇
+9387d81 chore(nav): 文章导航并回主站(blog 子站作废)
+```
+
+### 反转的旧决策
+- `/posts` 思考区 2026-04-23 删 + 外链 blog 子站 → 2026-05-13 并回主站
+- "Products = 能变现"旧定义 → 重定义为"公开发布给人用"
+- ai-reading/agent-os 改为 [slug].astro 动态路由 → **实现期发现** 745 行超详细产品页,撤回保留独立 .astro
+
+### 没做的
+- P0i 测试 gate(scripts/check-links + Playwright):**留 P1 阶段**(stoneyang 没坚持)
+- 视觉迭代:stoneyang 拍定"内容固化后再调",本 session 不动卡片样式
+- feat → main 合并:**不主动**,留 stoneyang 决定合并时机
+- 自定义域 / 子站绑域:**stoneyang 手动**(DNS + CF)
+- `D:\projects\qiaomu-blog\` 清理:stoneyang 决策保留/删
+
+### 下次开工
+读 `_next_session_bootstrap.md`,5 个路径(A 视觉 / B 内容 / C P0i / D 部署 / E qiaomu 清理)按需选。
+
+### 关键教训
+- **改文件前必须 Read 源码**:design.md §2.1 schema 设计时没读 ai-reading.astro 实际内容(745 行 8 段自定义 section),实现期才发现"不能塞 collection markdown",架构修正一次 → memory `feedback_code_fact_source_of_truth` 又一案例
+- **playbook 8 阶段实战首跑**:走通 0→1→2→3,产出 4 件套 + playground + eng review + 7 commits 全链路,验证 my-skill-playbook v1 可执行
+
+---
+
 ## 2026-04-25 | Day 6 · Day 5+ 推线 + 移除动态 OG 图链路 ✅
 
 硬截止当天开工。两件事:
