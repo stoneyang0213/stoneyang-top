@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扁平 vs 双层 · stoneyang.top 多产品中枢 playground</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elev-1: #121212;
+    --bg-card: #1a1a1a;
+    --bg-elev-2: #222;
+    --fg: #f0f0f0;
+    --fg-muted: #8e8e93;
+    --fg-faint: #5a5a60;
+    --accent: #0a84ff;
+    --accent-soft: rgba(10, 132, 255, 0.14);
+    --success: #30d158;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --radius: 16px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+    --font-ui: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    grid-template-rows: 1fr auto;
+    height: 100vh;
+  }
+  /* === 控件区 === */
+  .controls {
+    background: var(--bg-elev-1);
+    border-right: 1px solid var(--border);
+    padding: 24px 20px;
+    grid-row: 1 / 2;
+    overflow-y: auto;
+  }
+  .controls h1 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+  }
+  .controls .subtitle {
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+  .control-group { margin-bottom: 22px; }
+  .control-group h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  /* Segmented control (Apple-style) */
+  .segment {
+    display: flex;
+    background: var(--bg-elev-2);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 0;
+  }
+  .segment button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--fg-muted);
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .segment button:hover { color: var(--fg); }
+  .segment button.active {
+    background: rgba(255,255,255,0.08);
+    color: var(--fg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  /* Pill list */
+  .pill-list { display: flex; flex-direction: column; gap: 6px; }
+  .pill-list button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--fg);
+    padding: 10px 12px;
+    text-align: left;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.15s;
+    font-weight: 400;
+  }
+  .pill-list button:hover {
+    background: rgba(255,255,255,0.03);
+    border-color: var(--border-strong);
+  }
+  .pill-list button.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #69b3ff;
+  }
+  /* Preset strip */
+  .preset-strip { display: flex; gap: 6px; flex-wrap: wrap; }
+  .preset-strip button {
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    padding: 7px 11px;
+    font-size: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .preset-strip button:hover {
+    background: var(--bg-card);
+    border-color: var(--border-strong);
+  }
+  /* === 预览区 === */
+  .preview {
+    padding: 28px 32px 40px;
+    grid-row: 1 / 2;
+    overflow-y: auto;
+    background: radial-gradient(ellipse at top, #0e0e0e 0%, #050505 70%);
+  }
+  /* Site mock */
+  .site-mock {
+    max-width: 760px;
+    margin: 0 auto;
+    animation: fadein 0.25s ease;
+  }
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Browser URL bar mock */
+  .url-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-bottom: 20px;
+    font-family: var(--font-mono);
+  }
+  .url-bar .dots { display: flex; gap: 6px; }
+  .url-bar .dots span {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #3a3a3a;
+  }
+  .url-bar .dots span:nth-child(1) { background: #ff5f57; opacity: 0.6; }
+  .url-bar .dots span:nth-child(2) { background: #febc2e; opacity: 0.6; }
+  .url-bar .dots span:nth-child(3) { background: #28c840; opacity: 0.6; }
+  .url-bar .url-text { flex: 1; }
+  .url-bar .badge-ext {
+    display: inline-block;
+    background: rgba(255, 159, 10, 0.18);
+    color: #ff9f0a;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  /* Flow indicator */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    margin-bottom: 24px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .flow-label {
+    color: var(--fg-muted);
+    font-weight: 500;
+    padding-right: 4px;
+  }
+  .flow-step {
+    color: var(--fg-muted);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .flow-step.active {
+    background: var(--accent-soft);
+    color: #69b3ff;
+    font-weight: 500;
+  }
+  .flow-arrow { color: var(--fg-faint); font-size: 13px; padding: 0 2px; }
+  .flow-step.skip { text-decoration: line-through; opacity: 0.32; }
+  /* Site header */
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .site-logo {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .site-nav {
+    display: flex;
+    gap: 22px;
+    font-size: 13px;
+    color: var(--fg-muted);
+  }
+  .site-nav span.active { color: var(--fg); font-weight: 500; }
+  /* Section title */
+  .section-title {
+    font-size: 11px;
+    color: var(--fg-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+  /* Card grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s, background 0.18s;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    background: #1e1e1e;
+  }
+  .card.selected {
+    border-color: var(--accent);
+    background: rgba(10, 132, 255, 0.04);
+  }
+  .card-meta {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--fg-muted);
+    background: rgba(255,255,255,0.04);
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--fg-muted);
+    margin-bottom: 14px;
+    line-height: 1.5;
+    min-height: 38px;
+  }
+  .card-cta {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  /* Intro page */
+  .intro-page { padding: 0 0 40px; }
+  .breadcrumb {
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-bottom: 20px;
+  }
+  .breadcrumb a { color: var(--fg-muted); text-decoration: none; }
+  .breadcrumb .sep { color: var(--fg-faint); margin: 0 6px; }
+  .intro-meta {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--fg-muted);
+    background: rgba(255,255,255,0.05);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .intro-hero h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
+    line-height: 1.15;
+  }
+  .intro-hero .lead {
+    font-size: 16px;
+    color: var(--fg-muted);
+    max-width: 520px;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  .cta-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-primary:hover {
+    background: #1a90ff;
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--border-strong);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.04); }
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .feature {
+    padding: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .feature h4 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .feature p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+  /* Actual product */
+  .product-mock {
+    padding: 40px 0;
+    text-align: center;
+  }
+  .product-mock .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: #69b3ff;
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .product-mock h2 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .product-mock p {
+    color: var(--fg-muted);
+    max-width: 440px;
+    margin: 0 auto 28px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .product-mock code {
+    background: rgba(255,255,255,0.06);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+  .product-mock .frame {
+    max-width: 540px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: left;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-mock .frame .placeholder {
+    color: var(--fg-faint);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.6;
+  }
+  /* Compare layout */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .compare .col {
+    padding: 16px 14px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.012);
+    min-width: 0;
+  }
+  .compare .col h3.col-label {
+    font-size: 11px;
+    color: var(--fg-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .compare .col h3.col-label .tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: #69b3ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 4px;
+  }
+  .compare .site-mock { transform: scale(0.92); transform-origin: top center; }
+  .compare .intro-hero h1 { font-size: 24px; }
+  .compare .intro-hero .lead { font-size: 13.5px; }
+  /* Empty state for flat-skip-intro */
+  .skip-notice {
+    padding: 100px 0;
+    text-align: center;
+    color: var(--fg-muted);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.012);
+  }
+  .skip-notice .icon {
+    font-size: 32px;
+    opacity: 0.4;
+    margin-bottom: 14px;
+  }
+  .skip-notice h4 {
+    font-size: 14px;
+    margin: 0 0 6px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .skip-notice p {
+    font-size: 12.5px;
+    margin: 0;
+    color: var(--fg-muted);
+    max-width: 280px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  /* Prompt bar */
+  .prompt-bar {
+    grid-column: 1 / -1;
+    grid-row: 2 / 3;
+    background: #0d0d0d;
+    border-top: 1px solid var(--border);
+    padding: 14px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    max-height: 220px;
+  }
+  .prompt-label {
+    font-size: 10px;
+    color: var(--fg-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .prompt-text {
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--fg-muted);
+    white-space: pre-wrap;
+    margin: 0;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+  .prompt-col { flex: 1; min-width: 0; }
+  .copy-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+    font-weight: 500;
+    transition: all 0.15s;
+    margin-top: 18px;
+  }
+  .copy-btn:hover { background: #1a90ff; }
+  .copy-btn.copied { background: var(--success); }
+  /* Notes inline */
+  .inline-note {
+    font-size: 11px;
+    color: var(--fg-faint);
+    margin-top: 8px;
+    font-style: italic;
+  }
+  /* Hint at first load */
+  .hint-pill {
+    position: fixed;
+    bottom: 240px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.85);
+    color: var(--fg);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    border: 1px solid var(--border-strong);
+    z-index: 100;
+    animation: hintfade 4s forwards;
+    pointer-events: none;
+  }
+  @keyframes hintfade {
+    0%, 80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- Controls -->
+  <div class="controls">
+    <h1>多产品中枢 · 范式对比</h1>
+    <div class="subtitle">stoneyang.top · changes/2026-05-13-multi-product-hub<br>切换控件查看两种产品挂载范式</div>
+
+    <div class="control-group">
+      <h3>视图模式</h3>
+      <div class="segment" id="seg-viewmode">
+        <button data-val="single" class="active">单视图</button>
+        <button data-val="compare">并排对比</button>
+      </div>
+    </div>
+
+    <div class="control-group" id="paradigm-group">
+      <h3>范式</h3>
+      <div class="segment" id="seg-paradigm">
+        <button data-val="flat" class="active">A · 扁平</button>
+        <button data-val="double">B · 双层</button>
+      </div>
+      <div class="inline-note">扁平 = 卡片直跳产品 · 双层 = 卡片 → 介绍页 → 产品</div>
+    </div>
+
+    <div class="control-group">
+      <h3>聚焦产品</h3>
+      <div class="pill-list" id="product-list">
+        <button data-val="career-compass" class="active">职业测评 · Career Compass</button>
+        <button data-val="theme-reading">主题阅读 · theme-reading</button>
+        <button data-val="ai-reading">AI 阅读课程</button>
+        <button data-val="14books">14 books wiki</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <h3>流程步骤</h3>
+      <div class="pill-list" id="step-list">
+        <button data-val="grid" class="active">① 卡片墙</button>
+        <button data-val="intro">② 介绍页(仅双层)</button>
+        <button data-val="actual">③ 实际产品</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <h3>预设</h3>
+      <div class="preset-strip">
+        <button data-preset="compare-grid">并排卡片墙</button>
+        <button data-preset="compare-intro">并排介绍步</button>
+        <button data-preset="flat-flow">扁平全流程</button>
+        <button data-preset="double-flow">双层全流程</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="preview" id="preview"></div>
+
+  <!-- Prompt bar -->
+  <div class="prompt-bar">
+    <div class="prompt-col">
+      <div class="prompt-label">复制给 Claude 的提示</div>
+      <pre class="prompt-text" id="prompt"></pre>
+    </div>
+    <button class="copy-btn" id="copy-btn">复制</button>
+  </div>
+</div>
+
+<div class="hint-pill">点卡片可切换聚焦产品 · 试试预设</div>
+
+<script>
+  /* === Data === */
+  const PRODUCTS = {
+    'career-compass': {
+      title: '职业测评',
+      sub: 'Career Compass',
+      kindLabel: 'Products · 子站',
+      desc: 'Holland + MBTI + 工作价值观三极测评,AI 生成职业规划报告',
+      cta: '立即测评',
+      url: 'career-compass.stoneyang.top',
+      kind: 'sub',
+      isExternal: true,
+      features: [
+        { h: '三极测评', p: 'Holland + MBTI + 工作价值观,15 分钟看清方向' },
+        { h: 'AI 时代视角', p: '不是 5 年前数据,每个方向带 AI 时代分析' },
+        { h: 'LLM 实时生成', p: 'GLM-5.1 主路径,SiliconFlow 兜底' },
+        { h: '免费试用', p: '不收费,留邮箱拿完整报告' },
+      ],
+    },
+    'theme-reading': {
+      title: '主题阅读',
+      sub: 'theme-reading',
+      kindLabel: 'Products · 子站',
+      desc: '14 本书构建的"如何阅读"心智地图,Adler-Foster 师承第三代',
+      cta: '探索主题',
+      url: 'theme.stoneyang.top',
+      kind: 'sub',
+      isExternal: true,
+      features: [
+        { h: '心智图谱', p: '五层金字塔 × 6 类节点,跨书关联' },
+        { h: '点亮机制', p: '阅读路径可视化,记录已抵达的概念' },
+        { h: 'Adler-Foster 师承', p: '接过《如何阅读一本书》第三代' },
+        { h: '免费开源', p: '内容在 github,可 fork 自建' },
+      ],
+    },
+    'ai-reading': {
+      title: 'AI 阅读课程',
+      sub: '4 课时教案',
+      kindLabel: 'Products · 主站路由',
+      desc: '面向普罗大众的 AI 时代深度阅读方法课',
+      cta: '加微信咨询',
+      url: 'stoneyang.top/products/ai-reading',
+      kind: 'route',
+      isExternal: false,
+      features: [
+        { h: '4 课时教案', p: '《杀死一只知更鸟》为例,从泛读到深读' },
+        { h: 'AI 工具配套', p: 'Claude / GPT 阅读工作流模板' },
+        { h: 'B2B2C 授权', p: 'OPC 从业者可授权使用' },
+        { h: '一对一咨询', p: '加微信了解课程详情' },
+      ],
+    },
+    '14books': {
+      title: '14 books wiki',
+      sub: 'Karpathy MIT 推荐书单',
+      kindLabel: 'Projects · 外链',
+      desc: 'Karpathy 推荐的 14 本书 LLM-aided 阅读 wiki,32 张笔记',
+      cta: '查看 github',
+      url: 'github.com/stoneyang0213/karpathy-mit-reading-wiki',
+      kind: 'external',
+      isExternal: true,
+      features: [
+        { h: '32 张 wiki', p: '每本书一张 LLM-aided 阅读笔记' },
+        { h: '7 天 demo', p: '从 0 跑通的完整工程流案例' },
+        { h: 'github 公开', p: '可 fork 可 PR,内容自由使用' },
+        { h: '三平台已发', p: '公众号 / 小红书 / github 同步' },
+      ],
+    },
+  };
+
+  /* === State === */
+  const state = {
+    viewmode: 'single',
+    paradigm: 'flat',
+    product: 'career-compass',
+    step: 'grid',
+  };
+
+  /* === Renderers === */
+  function urlBar(text, isExternal) {
+    return `
+      <div class="url-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url-text">${text}</div>
+        ${isExternal ? '<span class="badge-ext">EXTERNAL</span>' : ''}
+      </div>`;
+  }
+
+  function siteHeader(activeTab) {
+    return `
+      <div class="site-header">
+        <div class="site-logo">stoneyang.top</div>
+        <nav class="site-nav">
+          <span class="${activeTab==='products'?'active':''}">产品</span>
+          <span class="${activeTab==='projects'?'active':''}">项目</span>
+          <span>关于</span>
+          <span>文章 ↗</span>
+        </nav>
+      </div>`;
+  }
+
+  function flowIndicator(paradigm, currentStep) {
+    const steps = [
+      { v: 'grid', label: '① 卡片墙' },
+      { v: 'intro', label: '② 介绍页', skip: paradigm === 'flat' },
+      { v: 'actual', label: '③ 实际产品' },
+    ];
+    const label = paradigm === 'flat' ? 'A · 扁平' : 'B · 双层';
+    return `
+      <div class="flow">
+        <span class="flow-label">${label}</span>
+        ${steps.map((s, i) => `
+          ${i > 0 ? '<span class="flow-arrow">→</span>' : ''}
+          <span class="flow-step ${currentStep === s.v ? 'active' : ''} ${s.skip ? 'skip' : ''}">${s.label}</span>
+        `).join('')}
+      </div>`;
+  }
+
+  function cardGrid(paradigm, selectedKey) {
+    const cards = Object.entries(PRODUCTS).map(([k, p]) => {
+      const isSelected = k === selectedKey;
+      // CTA wording differs by paradigm
+      let ctaText;
+      if (paradigm === 'flat') {
+        ctaText = `${p.cta} ${p.isExternal ? '↗' : '→'}`;
+      } else {
+        ctaText = '了解详情 →';
+      }
+      return `
+        <div class="card ${isSelected ? 'selected' : ''}" data-product="${k}">
+          <div class="card-meta">${p.kindLabel}</div>
+          <div class="card-title">${p.title}</div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-cta">${ctaText}</div>
+        </div>`;
+    }).join('');
+    return `
+      <h2 class="section-title">产品矩阵</h2>
+      <div class="grid">${cards}</div>`;
+  }
+
+  function introPage(productKey) {
+    const p = PRODUCTS[productKey];
+    return `
+      <div class="intro-page">
+        <div class="breadcrumb">
+          <a>产品</a><span class="sep">/</span><span style="color:var(--fg)">${p.title}</span>
+        </div>
+        <div class="intro-meta">${p.kindLabel}</div>
+        <div class="intro-hero">
+          <h1>${p.title}</h1>
+          <p class="lead">${p.desc}</p>
+          <div class="cta-row">
+            <button class="btn-primary">${p.cta} ${p.isExternal ? '↗' : '→'}</button>
+            <button class="btn-secondary">查看截图</button>
+          </div>
+        </div>
+        <div class="features">
+          ${p.features.map(f => `
+            <div class="feature">
+              <h4>${f.h}</h4>
+              <p>${f.p}</p>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  function actualProduct(productKey) {
+    const p = PRODUCTS[productKey];
+    const placeholderText = p.kind === 'sub'
+      ? `[ 这是子站本身 — ${p.title} 的实际界面 ]<br><br>测评问卷 / 图谱 / 报告生成等用户实际操作发生在这里`
+      : p.kind === 'route'
+      ? `[ 主站路由 — ${p.title} 的产品页 ]<br><br>纯静态展示页:介绍 + CTA → 跳出主站(比如加微信)`
+      : `[ ${p.url} ]<br><br>这是 github / 第三方平台,不在 stoneyang.top 控制范围内`;
+    return `
+      <div class="product-mock">
+        <div class="badge">${p.kindLabel}</div>
+        <h2>${p.title}</h2>
+        <p>用户实际"用"产品发生在这里 · URL: <code>${p.url}</code></p>
+        <div class="frame">
+          <div class="placeholder">${placeholderText}</div>
+        </div>
+      </div>`;
+  }
+
+  function singlePreview(paradigm, productKey, step) {
+    const p = PRODUCTS[productKey];
+
+    // flat paradigm has no intro page step
+    let actualStep = step;
+    if (paradigm === 'flat' && step === 'intro') {
+      return `
+        <div class="site-mock">
+          ${flowIndicator(paradigm, step)}
+          <div class="skip-notice">
+            <div class="icon">⤳</div>
+            <h4>扁平 A 跳过介绍页</h4>
+            <p>用户从卡片墙的 CTA 直接跳到产品本身,主站不写介绍文案</p>
+          </div>
+        </div>`;
+    }
+
+    let body, urlText, isExternalUrl = false, showHeader = true;
+
+    if (actualStep === 'grid') {
+      body = cardGrid(paradigm, productKey);
+      urlText = 'stoneyang.top/products';
+    } else if (actualStep === 'intro') {
+      body = introPage(productKey);
+      urlText = `stoneyang.top/products/${productKey}`;
+    } else {
+      body = actualProduct(productKey);
+      urlText = p.url;
+      isExternalUrl = p.kind !== 'route';
+      // For sub/external, the "实际产品" step is outside stoneyang.top, hide stoneyang header
+      showHeader = p.kind === 'route';
+    }
+
+    return `
+      <div class="site-mock">
+        ${urlBar(urlText, isExternalUrl)}
+        ${flowIndicator(paradigm, step)}
+        ${showHeader ? siteHeader(actualStep === 'grid' || actualStep === 'intro' ? 'products' : null) : ''}
+        ${body}
+      </div>`;
+  }
+
+  function comparePreview(productKey, step) {
+    const flat = singlePreview('flat', productKey, step);
+    const dbl = singlePreview('double', productKey, step);
+    return `
+      <div class="compare">
+        <div class="col">
+          <h3 class="col-label">范式 <span class="tag">A · 扁平</span></h3>
+          ${flat}
+        </div>
+        <div class="col">
+          <h3 class="col-label">范式 <span class="tag">B · 双层</span></h3>
+          ${dbl}
+        </div>
+      </div>`;
+  }
+
+  function renderPreview() {
+    const preview = document.getElementById('preview');
+    preview.innerHTML = state.viewmode === 'compare'
+      ? comparePreview(state.product, state.step)
+      : singlePreview(state.paradigm, state.product, state.step);
+
+    // Re-bind cards
+    preview.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        state.product = card.dataset.product;
+        syncProductList();
+        updateAll();
+      });
+    });
+  }
+
+  /* === Prompt === */
+  function updatePrompt() {
+    const p = PRODUCTS[state.product];
+    const parts = [];
+
+    parts.push('# stoneyang.top 多产品中枢 · 范式决策反馈');
+    parts.push('');
+
+    if (state.viewmode === 'compare') {
+      parts.push('我刚在 playground 里并排对比了两种范式:');
+      parts.push('');
+      parts.push('- 范式 A · 扁平 — 卡片墙直跳产品(子站/github),主站不写介绍页');
+      parts.push('- 范式 B · 双层 — 卡片墙 → 主站 `/products/<slug>` 介绍页 → CTA 跳产品');
+      parts.push('');
+      parts.push(`聚焦产品:${p.title}(${p.kindLabel},URL: ${p.url})`);
+      parts.push(`查看步骤:${state.step === 'grid' ? '① 卡片墙' : state.step === 'intro' ? '② 介绍页' : '③ 实际产品页'}`);
+      parts.push('');
+      parts.push('我的倾向:[ 在这里写下你看完后的判断 ]');
+    } else {
+      const isFlat = state.paradigm === 'flat';
+      parts.push(`我倾向 **${isFlat ? '范式 A · 扁平' : '范式 B · 双层'}**`);
+      parts.push('');
+      if (isFlat) {
+        parts.push('卡片墙的 CTA 直接跳产品本身,主站不为每个产品写介绍页');
+        parts.push('');
+        parts.push('优点:主站轻 / 工作量小 / 用户跳出快 / 一人公司养得动');
+        parts.push('缺点:主站抓不住流量 / 介绍故事讲不深 / 跟 IP 中枢宣传感弱');
+      } else {
+        parts.push('每个产品在主站有一页介绍(`/products/<slug>`),讲清"是什么 / 给谁用 / 怎么用",底部 CTA 跳产品');
+        parts.push('');
+        parts.push('优点:跟"宣传入口"定位最对齐 / 流量被介绍页接住 / 产品故事可讲深');
+        parts.push('缺点:每个产品要写介绍文案 / 一人公司维护负担大');
+      }
+      parts.push('');
+      parts.push(`样例:${p.title}(${p.kindLabel})`);
+      parts.push(`卡片墙 URL: stoneyang.top/products`);
+      if (!isFlat) parts.push(`介绍页 URL: stoneyang.top/products/${state.product}`);
+      parts.push(`产品本身 URL: ${p.url}`);
+    }
+
+    parts.push('');
+    parts.push('---');
+    parts.push('请基于这个判断更新 `changes/2026-05-13-multi-product-hub/spec.md` §1 决策树,');
+    parts.push('明确"主站介绍页"是否为 Products 的强制契约,然后进 design.md。');
+
+    document.getElementById('prompt').textContent = parts.join('\n');
+  }
+
+  function updateAll() { renderPreview(); updatePrompt(); }
+
+  /* === Controls === */
+  function bindSegment(id, key, onChange) {
+    const seg = document.getElementById(id);
+    seg.addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      state[key] = e.target.dataset.val;
+      if (onChange) onChange();
+      updateAll();
+    });
+  }
+
+  function bindPillList(id, key) {
+    const list = document.getElementById(id);
+    list.addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      list.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      state[key] = e.target.dataset.val;
+      updateAll();
+    });
+  }
+
+  function syncProductList() {
+    document.querySelectorAll('#product-list button').forEach(b => {
+      b.classList.toggle('active', b.dataset.val === state.product);
+    });
+  }
+
+  function syncAllControls() {
+    const segs = [['seg-viewmode','viewmode'],['seg-paradigm','paradigm']];
+    segs.forEach(([id, key]) => {
+      const seg = document.getElementById(id);
+      seg.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === state[key]);
+      });
+    });
+    syncProductList();
+    document.querySelectorAll('#step-list button').forEach(b => {
+      b.classList.toggle('active', b.dataset.val === state.step);
+    });
+  }
+
+  function updateParadigmGroupVisibility() {
+    const group = document.getElementById('paradigm-group');
+    if (state.viewmode === 'compare') {
+      group.style.opacity = '0.35';
+      group.style.pointerEvents = 'none';
+    } else {
+      group.style.opacity = '1';
+      group.style.pointerEvents = 'auto';
+    }
+  }
+
+  /* === Presets === */
+  const PRESETS = {
+    'compare-grid': { viewmode: 'compare', paradigm: 'flat', product: 'career-compass', step: 'grid' },
+    'compare-intro': { viewmode: 'compare', paradigm: 'flat', product: 'career-compass', step: 'intro' },
+    'flat-flow': { viewmode: 'single', paradigm: 'flat', product: 'career-compass', step: 'grid' },
+    'double-flow': { viewmode: 'single', paradigm: 'double', product: 'career-compass', step: 'intro' },
+  };
+
+  document.querySelectorAll('.preset-strip button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      Object.assign(state, PRESETS[btn.dataset.preset]);
+      syncAllControls();
+      updateParadigmGroupVisibility();
+      updateAll();
+    });
+  });
+
+  /* === Copy === */
+  document.getElementById('copy-btn').addEventListener('click', () => {
+    const text = document.getElementById('prompt').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.classList.add('copied');
+      btn.textContent = '已复制 ✓';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.textContent = '复制';
+      }, 1500);
+    });
+  });
+
+  /* === Bind === */
+  bindSegment('seg-viewmode', 'viewmode', updateParadigmGroupVisibility);
+  bindSegment('seg-paradigm', 'paradigm');
+  bindPillList('product-list', 'product');
+  bindPillList('step-list', 'step');
+
+  updateParadigmGroupVisibility();
+  updateAll();
+</script>
+</body>
+</html>

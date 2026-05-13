@@ -29,3 +29,6 @@ public/pagefind
 
 # Day 1-2 Vue preview PoC — 已被 Astro 主站取代,物理保留作历史备查
 preview-vue/
+
+# git worktree workspace(独立 working tree,不入主仓)
+.worktrees/
