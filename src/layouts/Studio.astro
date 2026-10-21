@@ -9,9 +9,10 @@ interface Props {
   description: string;
   active?: NavKey;
   banner?: boolean;
+  wide?: boolean;
 }
 
-const { title, description, active = "home", banner = false } = Astro.props;
+const { title, description, active = "home", banner = false, wide = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
@@ -112,6 +113,36 @@ const jsonLd = {
       .source-note { margin-top: 40px; padding-top: 18px; border-top: 1px solid #eee; font-size: 15px; color: rgba(85, 85, 85, 0.9); }
       .source-note a { border-bottom: 1px dotted silver; color: #24292f; }
 
+      /* Read More：文章底部的下一篇 */
+      .read-more { display: block; position: relative; margin: 40px 0 48px; padding: 40px 15px 25px; background: #fff; }
+      .read-more-header { position: absolute; top: -20px; left: 0; right: 0; height: 35px; text-align: center; }
+      .read-more-btn { display: inline-block; padding: 0 20px; height: 40px; line-height: 38px; font-size: 14px; background: #24292f; color: #fff; border: 2px solid #24292f; border-radius: 8px; }
+      .read-more:hover .read-more-btn { background: #fff; color: #24292f; }
+      .read-more-content { font-size: 17px; }
+      .read-more-content h3 { font-size: 22px; margin: 0 0 6px; color: #24292f; }
+      .read-more-content p { margin: 6px 0; }
+
+      /* 周刊：照 weekly.tw93.fun 的豆腐块 */
+      body.wide { background: #fff; }
+      body.wide #main { width: 100%; max-width: 36rem; margin: 76px auto 48px; padding: 0 1rem; background: transparent; }
+      .feed { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      .card { display: flex; flex-direction: column; padding-bottom: 12px; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); transition: transform 0.2s ease; }
+      .card:hover { transform: translateY(-2px); }
+      .card .cover { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; background: #26201a; }
+      .card .cover.blank { display: flex; align-items: center; justify-content: center; color: #f3ebdb; font-size: 18px; letter-spacing: 3px; }
+      .card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 12px 0; line-height: 1.25; }
+      .card .t { flex: 1; min-width: 0; font-weight: 600; font-size: 18px; color: #262626; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .card .d { flex-shrink: 0; font-size: 16px; color: #4b5563; }
+      .card p { margin: 0; padding: 8px 12px 0; height: calc(3.5rem + 8px); font-size: 16px; line-height: 1.75rem; color: #4b5563; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      @media (min-width: 640px) {
+        body.wide #main { max-width: 840px; padding: 0 1.25rem; }
+        .feed { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .card .t { font-size: 16px; } .card .d { font-size: 14px; }
+        .card p { font-size: 14px; height: calc(3rem + 8px); line-height: 1.5rem; }
+      }
+      @media (min-width: 1000px) { body.wide #main { max-width: 1180px; padding: 0 1.5rem; } .feed { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1300px) { body.wide #main { max-width: 1386px; } .feed { grid-template-columns: repeat(4, 1fr); } }
+
       .footer-wrapper { padding: 14px 15px 30px; text-align: center; font-size: 14px; color: rgba(85, 85, 85, 0.8); background: #f5f4ed; }
       .footer-wrapper a { margin: 0 8px; }
       .footer-wrapper a:hover { color: #24292f; }
@@ -128,6 +159,7 @@ const jsonLd = {
         #main { width: auto; max-width: 900px; margin: 34px auto 0; }
         .hentry { margin-bottom: 34px; padding: 30px 50px 20px; }
         .hentry.page { padding: 32px 80px 70px; }
+        .read-more { padding: 50px 80px; margin: 34px 0 48px; border-radius: 8px; }
         .entry-title { font-size: 30px; }
       }
       .header-menu li { white-space: nowrap; }
@@ -139,7 +171,7 @@ const jsonLd = {
       }
     </style>
   </head>
-  <body class:list={{ "has-banner": banner }}>
+  <body class:list={{ "has-banner": banner, wide }}>
     <div class="header-menu">
       <ul>
         <li class="title"><a href="/">{PROFILE.name}</a></li>

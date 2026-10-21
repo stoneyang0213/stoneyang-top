@@ -1,0 +1,34 @@
+---
+import Studio from "@/layouts/Studio.astro";
+import { PROFILE } from "@/data/works";
+import { ISSUES, type Issue } from "@/utils/weekly";
+
+export function getStaticPaths() {
+  return ISSUES.map((w, i) => ({ params: { no: String(w.no) }, props: { issue: w, next: ISSUES[(i + 1) % ISSUES.length] } }));
+}
+
+const { issue, next } = Astro.props as { issue: Issue; next: Issue };
+const { Content } = issue;
+---
+
+<Studio title={`第${issue.no}期 - ${issue.title} · ${PROFILE.short}`} description={issue.summary} active="weekly">
+  <article class="hentry page">
+    <h1 class="entry-title">第{issue.no}期 - {issue.title}</h1>
+    <div class="page-info">{issue.date}</div>
+    <div class="entry-content prose">
+      {issue.cover && <img src={issue.cover} alt="" />}
+      <Content />
+    </div>
+  </article>
+  {
+    next.no !== issue.no && (
+      <a class="read-more" href={`/weekly/${next.no}`}>
+        <div class="read-more-header"><div class="read-more-btn">Read More</div></div>
+        <div class="read-more-content">
+          <h3>第{next.no}期 - {next.title}</h3>
+          <p>【{next.date}】{next.summary}</p>
+        </div>
+      </a>
+    )
+  }
+</Studio>

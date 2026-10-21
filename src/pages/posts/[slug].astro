@@ -4,10 +4,11 @@ import { PROFILE } from "@/data/works";
 import { POSTS, type Post } from "@/utils/posts";
 
 export function getStaticPaths() {
-  return POSTS.map(p => ({ params: { slug: p.slug }, props: { post: p } }));
+  // 下一篇 = 时间上更早的那篇，最早一篇回到最新，和 tw93 一样一直能往下读。
+  return POSTS.map((p, i) => ({ params: { slug: p.slug }, props: { post: p, next: POSTS[(i + 1) % POSTS.length] } }));
 }
 
-const { post } = Astro.props as { post: Post };
+const { post, next } = Astro.props as { post: Post; next: Post };
 const { Content } = post;
 ---
 
@@ -18,12 +19,16 @@ const { Content } = post;
     <div class="entry-content prose">
       <Content />
     </div>
-    {
-      post.source && (
-        <div class="source-note">
-          首发于{post.sourceName}，<a href={post.source} target="_blank" rel="noopener">去原文看留言 →</a>
-        </div>
-      )
-    }
   </article>
+  {
+    next.slug !== post.slug && (
+      <a class="read-more" href={`/posts/${next.slug}`}>
+        <div class="read-more-header"><div class="read-more-btn">Read More</div></div>
+        <div class="read-more-content">
+          <h3>{next.title}</h3>
+          <p>【{next.date}】{next.summary}</p>
+        </div>
+      </a>
+    )
+  }
 </Studio>

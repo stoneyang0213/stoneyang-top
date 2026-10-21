@@ -17,15 +17,6 @@ export const CHANNELS = [
   { name: "GitHub", handle: "stoneyang0213", link: "https://github.com/stoneyang0213" },
 ];
 
-export interface WeeklyIssue {
-  no: number;
-  date: string;
-  title: string;
-  link: string;
-}
-
-export const WEEKLY: WeeklyIssue[] = [];
-
 export type ProductStatus = "服务中" | "在做";
 
 export interface Product {

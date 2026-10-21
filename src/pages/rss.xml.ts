@@ -1,6 +1,7 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { PROFILE, WEEKLY } from "@/data/works";
+import { PROFILE } from "@/data/works";
+import { ISSUES } from "@/utils/weekly";
 import { POSTS } from "@/utils/posts";
 
 export function GET(context: APIContext) {
@@ -10,7 +11,7 @@ export function GET(context: APIContext) {
     site: context.site!,
     items: [
       ...POSTS.map(a => ({ title: a.title, link: `/posts/${a.slug}`, pubDate: new Date(a.date), description: a.summary })),
-      ...WEEKLY.map(w => ({ title: `周刊第 ${w.no} 期 · ${w.title}`, link: w.link, pubDate: new Date(w.date) })),
+      ...ISSUES.map(w => ({ title: `周刊第${w.no}期 - ${w.title}`, link: `/weekly/${w.no}`, pubDate: new Date(w.date), description: w.summary })),
     ],
   });
 }

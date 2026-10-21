@@ -1,27 +1,34 @@
 ---
 import Studio from "@/layouts/Studio.astro";
-import { PROFILE, WEEKLY } from "@/data/works";
-
-const issues = [...WEEKLY].reverse();
+import { PROFILE } from "@/data/works";
+import { ISSUES } from "@/utils/weekly";
 ---
 
-<Studio title={`周刊 · ${PROFILE.short}`} description="每周的所见所闻、思考、有趣的事和在读的书。" active="weekly">
-  {
-    issues.length ? (
-      issues.map(w => (
-        <a class="hentry" href={w.link}>
-          <h2 class="entry-title">第 {w.no} 期 · {w.title}</h2>
-          <div class="entry-content"><span class="date">【{w.date}】</span></div>
+<Studio title={`周刊 · ${PROFILE.short}`} description="每周的所见所闻、思考、有趣的事和在读的书。" active="weekly" wide>
+  <div class="feed">
+    {
+      ISSUES.map(w => (
+        <a class="card" href={`/weekly/${w.no}`}>
+          {w.cover ? <img class="cover" src={w.cover} alt={`第${w.no}期 - ${w.title}`} loading="lazy" /> : <div class="cover blank">第 {w.no} 期</div>}
+          <div class="row">
+            <div class="t">第{w.no}期 - {w.title}</div>
+            <div class="d">{w.date.replaceAll("-", "/")}</div>
+          </div>
+          <p>{w.summary}</p>
         </a>
       ))
-    ) : (
-      <article class="hentry page">
-        <h1 class="entry-title">周刊</h1>
-        <div class="entry-content prose">
+    }
+    {
+      !ISSUES.length && (
+        <div class="card">
+          <div class="cover blank">第 1 期</div>
+          <div class="row">
+            <div class="t">第1期 - 筹备中</div>
+            <div class="d"></div>
+          </div>
           <p>每周一期：这周看到的、想到的、觉得有趣的，还有在读的书。</p>
-          <p>第 1 期在准备。</p>
         </div>
-      </article>
-    )
-  }
+      )
+    }
+  </div>
 </Studio>
