@@ -1,0 +1,12 @@
+---
+import PostList from "@/components/PostList.astro";
+import { POSTS } from "@/utils/posts";
+
+export function getStaticPaths() {
+  const total = Math.ceil(POSTS.length / 10);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => ({ params: { n: String(i + 2) } }));
+}
+const n = Number(Astro.params.n);
+---
+
+<PostList page={n} />

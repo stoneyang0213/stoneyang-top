@@ -1,19 +1,5 @@
 ---
-import Studio from "@/layouts/Studio.astro";
-import { PROFILE } from "@/data/works";
-import { POSTS } from "@/utils/posts";
+import PostList from "@/components/PostList.astro";
 ---
 
-<Studio title={PROFILE.name} description={PROFILE.oneLiner} active="home" banner>
-  {
-    POSTS.map(p => (
-      <a class="hentry" href={`/posts/${p.slug}`}>
-        <h2 class="entry-title">{p.title}</h2>
-        <div class="entry-content">
-          <span class="date">【{p.date}】</span>
-          {p.summary}
-        </div>
-      </a>
-    ))
-  }
-</Studio>
+<PostList page={1} />

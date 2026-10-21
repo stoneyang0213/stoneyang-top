@@ -10,16 +10,46 @@ export function getStaticPaths() {
 
 const { post, next } = Astro.props as { post: Post; next: Post };
 const { Content } = post;
+const toc = post.headings.filter(h => h.depth === 2 || h.depth === 3);
 ---
 
-<Studio title={`${post.title} · ${PROFILE.short}`} description={post.summary} active="home">
-  <article class="hentry page">
-    <h1 class="entry-title">{post.title}</h1>
-    <div class="page-info">{post.date}</div>
-    <div class="entry-content prose">
-      <Content />
-    </div>
-  </article>
+<Studio title={`${post.title} · ${PROFILE.short}`} description={post.summary} active="home" banner post={toc.length > 0}>
+  <div class="post-shell">
+    <article class="hentry page">
+      <h1 class="entry-title">{post.title}</h1>
+      <div class="page-info">{post.date}</div>
+      <div class="entry-content prose">
+        <Content />
+      </div>
+    </article>
+    {
+      toc.length > 0 && (
+        <aside class="post-toc" aria-label="目录">
+          <div class="post-toc-inner">
+            <div class="post-toc-title">目录</div>
+            {toc.map(h => (
+              <a class:list={["post-toc-link", { sub: h.depth === 3 }]} href={`#${h.slug}`}>{h.text}</a>
+            ))}
+          </div>
+        </aside>
+      )
+    }
+  </div>
+  <script is:inline>
+    // 目录高亮当前读到的小节
+    (() => {
+      const links = [...document.querySelectorAll(".post-toc-link")];
+      if (!links.length) return;
+      const heads = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+      const mark = () => {
+        let cur = heads[0];
+        for (const h of heads) if (h.getBoundingClientRect().top < 120) cur = h;
+        links.forEach(a => a.classList.toggle("on", cur && decodeURIComponent(a.hash.slice(1)) === cur.id));
+      };
+      addEventListener("scroll", mark, { passive: true });
+      mark();
+    })();
+  </script>
   {
     next.slug !== post.slug && (
       <a class="read-more" href={`/posts/${next.slug}`}>

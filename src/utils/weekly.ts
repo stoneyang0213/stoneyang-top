@@ -4,6 +4,8 @@ export interface Issue {
   title: string;
   date: string;
   cover?: string;
+  /** 封面下的一行小字（图注） */
+  caption?: string;
   summary: string;
   Content: any;
 }

@@ -1,0 +1,32 @@
+---
+// 首页文章列表 + 分页，照 tw93：每页 10 篇，底部页码。
+import Studio from "@/layouts/Studio.astro";
+import { PROFILE } from "@/data/works";
+import { POSTS } from "@/utils/posts";
+
+export const PER_PAGE = 10;
+interface Props { page: number }
+const { page } = Astro.props;
+const total = Math.max(1, Math.ceil(POSTS.length / PER_PAGE));
+const items = POSTS.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+const href = (n: number) => (n === 1 ? "/" : `/page/${n}`);
+---
+
+<Studio title={page === 1 ? PROFILE.name : `第 ${page} 页 · ${PROFILE.name}`} description={PROFILE.oneLiner} active="home" banner>
+  {
+    items.map(p => (
+      <a class="hentry" href={`/posts/${p.slug}`}>
+        <h2 class="entry-title">{p.title}</h2>
+        <div class="entry-content">
+          <span class="date">【{p.date}】</span>
+          {p.summary}
+        </div>
+      </a>
+    ))
+  }
+  <div class="pagination">
+    {page > 1 && <a href={href(page - 1)}>上一页</a>}
+    {Array.from({ length: total }, (_, i) => i + 1).map(n => (n === page ? <strong>{n}</strong> : <a href={href(n)}>{n}</a>))}
+    {page < total && <a href={href(page + 1)}>下一页</a>}
+  </div>
+</Studio>

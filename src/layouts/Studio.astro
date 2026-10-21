@@ -10,9 +10,10 @@ interface Props {
   active?: NavKey;
   banner?: boolean;
   wide?: boolean;
+  post?: boolean;
 }
 
-const { title, description, active = "home", banner = false, wide = false } = Astro.props;
+const { title, description, active = "home", banner = false, wide = false, post = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
@@ -113,6 +114,23 @@ const jsonLd = {
       .source-note { margin-top: 40px; padding-top: 18px; border-top: 1px solid #eee; font-size: 15px; color: rgba(85, 85, 85, 0.9); }
       .source-note a { border-bottom: 1px dotted silver; color: #24292f; }
 
+      /* 文章页右侧目录：照 tw93，只在很宽的屏幕上出现 */
+      .post-shell { position: relative; }
+      .post-toc { display: none; }
+      .prose h2, .prose h3 { scroll-margin-top: 24px; }
+      @media (min-width: 94.25em) {
+        .has-post-toc #main { overflow: visible; }
+        .has-post-toc .post-toc { display: block; position: absolute; top: -4px; left: calc(100% + 24px); width: 260px; height: 100%; }
+        .post-toc-inner { position: sticky; top: 28px; padding: 18px 20px; font-size: 14px; line-height: 1.6; }
+        .post-toc-title { font-weight: 700; color: #24292f; margin-bottom: 8px; }
+        .post-toc-link { display: block; padding: 3px 0; color: rgba(36, 41, 47, 0.7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .post-toc-link.sub { padding-left: 14px; font-size: 13px; }
+        .post-toc-link:hover, .post-toc-link.on { color: #15141a; }
+      }
+
+      .pagination { margin: 30px 0; text-align: center; font-size: 18px; }
+      .pagination a, .pagination strong { padding: 0 6px; }
+
       /* Read More：文章底部的下一篇 */
       .read-more { display: block; position: relative; margin: 40px 0 48px; padding: 40px 15px 25px; background: #fff; }
       .read-more-header { position: absolute; top: -20px; left: 0; right: 0; height: 35px; text-align: center; }
@@ -171,7 +189,7 @@ const jsonLd = {
       }
     </style>
   </head>
-  <body class:list={{ "has-banner": banner, wide }}>
+  <body class:list={{ "has-banner": banner, wide, "has-post-toc": post }}>
     <div class="header-menu">
       <ul>
         <li class="title"><a href="/">{PROFILE.name}</a></li>
