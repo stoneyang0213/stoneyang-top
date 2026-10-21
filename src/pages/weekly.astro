@@ -1,0 +1,30 @@
+---
+import Studio from "@/layouts/Studio.astro";
+import { PROFILE, WEEKLY } from "@/data/works";
+
+const issues = [...WEEKLY].reverse();
+---
+
+<Studio title={`Weekly · ${PROFILE.short}`} description="每周的所见所闻、思考、有趣的事和在读的书。" active="weekly">
+  <div class="page-head">
+    <h1>Weekly</h1>
+    <p>每周一期：这周看到的、想到的、觉得有趣的，还有在读的书。</p>
+  </div>
+
+  {
+    issues.length ? (
+      <div class="line">
+        {issues.map(w => (
+          <a class="entry" href={w.link}>
+            <h3>第 {w.no} 期 · {w.title}</h3>
+            <p><span class="meta">{w.date}</span></p>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty">
+        <b>第 1 期在准备。</b>每期四块：所见所闻、本周在想、有趣的事、在读的书。
+      </div>
+    )
+  }
+</Studio>

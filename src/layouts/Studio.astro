@@ -1,15 +1,26 @@
 ---
-// 作品站布局：学 tw93.fun 的克制——一条深色横幅、一列文字、楷体、没有卡片和图标。
-import { PROFILE, WORKS } from "@/data/works";
+// 个人站布局：学 tw93.fun 的克制——深色横幅、一列文字、细线分隔，没有卡片堆叠。
+import { PROFILE, CHANNELS, PRODUCTS } from "@/data/works";
+
+export type NavKey = "home" | "weekly" | "products" | "education" | "about";
 
 interface Props {
   title: string;
   description: string;
-  active?: "home" | "about";
+  active?: NavKey;
+  banner?: boolean;
 }
 
-const { title, description, active = "home" } = Astro.props;
+const { title, description, active = "home", banner = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const NAV: { key: NavKey; label: string; href: string }[] = [
+  { key: "home", label: "文章", href: "/" },
+  { key: "weekly", label: "Weekly", href: "/weekly" },
+  { key: "products", label: "产品", href: "/products" },
+  { key: "education", label: "创新教育", href: "/education" },
+  { key: "about", label: "关于我", href: "/about" },
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -17,32 +28,19 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": `${PROFILE.site}/#person`,
-      name: PROFILE.name,
+      name: PROFILE.short,
+      alternateName: PROFILE.name,
       url: PROFILE.site,
       description: PROFILE.oneLiner,
-      sameAs: [PROFILE.github],
-      worksFor: { "@id": `${PROFILE.site}/#organization` },
-    },
-    {
-      "@type": "Organization",
-      "@id": `${PROFILE.site}/#organization`,
-      name: PROFILE.company,
-      url: PROFILE.site,
-      founder: { "@id": `${PROFILE.site}/#person` },
+      sameAs: CHANNELS.filter(c => c.link).map(c => c.link),
     },
     {
       "@type": "ItemList",
-      name: "作品",
-      itemListElement: WORKS.map((w, i) => ({
+      name: "产品",
+      itemListElement: PRODUCTS.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        item: {
-          "@type": "CreativeWork",
-          name: w.name,
-          description: w.summary,
-          creator: { "@id": `${PROFILE.site}/#person` },
-          ...(w.link?.startsWith("http") ? { url: w.link } : {}),
-        },
+        item: { "@type": "CreativeWork", name: p.name, description: p.summary },
       })),
     },
   ],
@@ -59,161 +57,118 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown（给 AI 读）" />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={PROFILE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="zh_CN" />
-    <meta name="theme-color" content="#24292f" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css"
-      media="print"
-      onload="this.media='all'"
-    />
+    <meta name="theme-color" content="#1d2621" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=JetBrains+Mono&display=swap" media="print" onload="this.media='all'" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <style is:global>
       :root {
-        --bg: #fbfaf7;
-        --ink: rgba(36, 41, 47, 0.9);
-        --muted: rgba(36, 41, 47, 0.55);
-        --line: #ece9e2;
-        --band: #24292f;
-        --band-ink: #f3ebdb;
-        --mark: #b4532a;
+        --bg: #f3f4f1; --ink: #1f2421; --soft: #5d6661; --faint: #d9ddd7; --rule: #e6e9e4;
+        --band: #1d2621; --band-ink: #efe9da; --accent: #3f6e5b; --accent-soft: rgba(63, 110, 91, 0.1);
+        --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+        --sans: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #1b1d21;
-          --ink: rgba(236, 232, 224, 0.88);
-          --muted: rgba(236, 232, 224, 0.5);
-          --line: #2c2f35;
-          --band: #111315;
-          --mark: #e0956b;
+          --bg: #171b19; --ink: #e7e9e4; --soft: #9aa39d; --faint: #33403a; --rule: #26302b;
+          --band: #0e1311; --accent: #8cc0a8; --accent-soft: rgba(140, 192, 168, 0.12);
+          color-scheme: dark;
         }
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "LXGW WenKai Screen", "TsangerJinKai02", "STKaiti", "KaiTi", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-        font-size: 16px;
-        line-height: 1.8;
-        letter-spacing: 0.5px;
-        -webkit-text-size-adjust: 100%;
-      }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.8; letter-spacing: 0.3px; }
       a { color: inherit; text-decoration: none; }
-      ::selection { background: rgba(180, 83, 42, 0.18); }
+      .wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; }
 
-      .nav {
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 18px 16px;
-        display: flex;
-        gap: 22px;
-        align-items: baseline;
-        font-size: 15px;
-      }
-      .nav .brand { font-size: 19px; font-weight: 600; margin-right: auto; }
-      .nav a { color: var(--muted); }
-      .nav a:hover, .nav a.on, .nav .brand { color: var(--ink); }
+      nav.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 18px; font-size: 15px; }
+      nav.top .brand { font-family: var(--mono); font-size: 17px; margin-right: auto; color: var(--ink); }
+      nav.top .brand b { color: var(--accent); font-weight: 400; }
+      nav.top a { color: var(--soft); }
+      nav.top a:hover, nav.top a.on { color: var(--ink); }
+      nav.top a.on { border-bottom: 2px solid var(--accent); }
 
-      .band {
-        background: var(--band);
-        height: 200px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-      }
-      .band svg { width: 100%; height: 200px; }
-      .band text { fill: var(--band-ink); font-family: inherit; }
-      .band .draw {
-        stroke: var(--band-ink);
-        stroke-width: 0.6;
-        fill: transparent;
-        stroke-dasharray: 900;
-        stroke-dashoffset: 900;
-        animation: write 2.4s ease forwards, fill 0.8s ease 1.8s forwards;
-      }
-      @keyframes write { to { stroke-dashoffset: 0; } }
-      @keyframes fill { to { fill: var(--band-ink); } }
-      @media (prefers-reduced-motion: reduce) {
-        .band .draw { animation: none; fill: var(--band-ink); stroke-dashoffset: 0; }
-      }
+      .band { background: var(--band); color: var(--band-ink); }
+      .band .wrap { padding-block: 46px 40px; }
+      .band .slogan { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 6vw, 46px); letter-spacing: 6px; margin: 0; line-height: 1.3; }
+      .band .slogan span { display: inline-block; animation: ink 0.5s ease both; }
+      @keyframes ink { from { opacity: 0; transform: translateY(8px); } }
+      .band .sig { font-family: var(--mono); font-size: 13px; opacity: 0.6; margin-top: 14px; letter-spacing: 1px; }
+      @media (prefers-reduced-motion: reduce) { .band .slogan span { animation: none; } }
 
-      main { max-width: 760px; margin: 0 auto; padding: 36px 16px 24px; }
-      .intro { font-size: 17px; margin: 0 0 8px; }
-      .intro-sub { color: var(--muted); font-size: 14px; margin: 0 0 40px; }
+      main { padding-block: 28px 0; }
+      .page-head h1 { font-family: var(--serif); font-size: 28px; margin: 12px 0 4px; }
+      .page-head p { color: var(--soft); margin: 0; }
+      .intro { font-size: 17px; margin: 8px 0 0; max-width: 34em; }
 
-      h2.section {
-        font-size: 15px;
-        font-weight: 400;
-        color: var(--muted);
-        letter-spacing: 2px;
-        margin: 48px 0 8px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid var(--line);
-      }
+      .line { margin-top: 44px; }
+      .line-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+      .line-head h2 { font-family: var(--serif); font-size: 21px; margin: 0; }
+      .line-head p { margin: 0; color: var(--soft); font-size: 14px; }
 
-      .entry { display: block; padding: 18px 0; border-bottom: 1px dashed var(--line); }
+      .entry { display: block; padding-block: 20px; border-bottom: 1px dashed var(--rule); }
       .entry:last-child { border-bottom: 0; }
-      .entry h3 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
-      .entry .meta { color: var(--mark); margin-right: 4px; }
+      .entry h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+      a.entry:hover h3 { color: var(--accent); }
       .entry p { margin: 0; }
-      .entry .more { color: var(--muted); font-size: 15px; margin-top: 6px; }
-      .entry .go { font-size: 14px; color: var(--mark); margin-top: 6px; display: inline-block; }
-      a.entry:hover h3 { color: var(--mark); }
+      .entry .det { margin-top: 6px; color: var(--soft); font-size: 14.5px; line-height: 1.75; }
+      .entry .why { margin-top: 8px; font-size: 14.5px; padding-left: 12px; border-left: 2px solid var(--accent); }
+      .meta { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-right: 8px; }
+      .tag { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 0 6px; }
+      .tag.soft { color: var(--soft); }
+      .go { display: inline-block; margin-top: 6px; font-size: 14px; color: var(--accent); }
 
-      .prose h2 { font-size: 22px; margin: 40px 0 12px; }
-      .prose p, .prose li { margin: 0 0 10px; }
-      .prose a { border-bottom: 1px solid var(--line); }
-      .prose a:hover { color: var(--mark); border-color: var(--mark); }
-      .table-wrap { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
-      table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; line-height: 1.6; }
-      th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-      th { font-weight: 600; background: rgba(127, 127, 127, 0.06); }
+      .empty { margin-top: 20px; padding: 22px; border: 1px dashed var(--faint); border-radius: 10px; color: var(--soft); }
+      .empty b { color: var(--ink); font-weight: 600; }
 
-      footer {
-        max-width: 760px;
-        margin: 40px auto 0;
-        padding: 20px 16px 36px;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        font-size: 13px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 16px;
-      }
+      .grid4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+      .grid4 > div { border: 1px solid var(--rule); border-radius: 10px; padding: 18px; }
+      .grid4 h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 2px; }
+      .grid4 p { margin: 0; color: var(--soft); font-size: 14.5px; }
+      @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } }
+
+      .prose p { max-width: 36em; }
+      .channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 20px; }
+      .channels > * { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
+      .channels .k { font-size: 13px; color: var(--soft); }
+      .channels .v { font-family: var(--mono); font-size: 14px; word-break: break-all; }
+      .channels img { width: 100%; max-width: 140px; margin-top: 8px; border-radius: 6px; }
+      a.ch:hover { border-color: var(--accent); }
+
+      footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-block: 20px 36px; color: var(--soft); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
       footer a:hover { color: var(--ink); }
-      @media (max-width: 520px) {
-        .nav { gap: 14px; }
-        .band, .band svg { height: 150px; }
-        .entry h3 { font-size: 18px; }
-      }
     </style>
   </head>
   <body>
-    <nav class="nav">
-      <a class="brand" href="/">{PROFILE.name}</a>
-      <a href="/#works" class:list={{ on: active === "home" }}>作品</a>
-      <a href="/#writing">文章</a>
-      <a href="/about" class:list={{ on: active === "about" }}>关于</a>
-      <a href={PROFILE.github} target="_blank" rel="noopener">GitHub</a>
+    <nav class="top wrap">
+      <a class="brand" href="/">stoneyang<b>@opc</b></a>
+      {NAV.map(n => <a href={n.href} class:list={{ on: active === n.key }}>{n.label}</a>)}
     </nav>
-    <div class="band" aria-hidden="true">
-      <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet">
-        <text class="draw" x="400" y="112" text-anchor="middle" font-size="40" letter-spacing="6">{PROFILE.tagline}</text>
-      </svg>
-    </div>
-    <main>
+    {
+      banner && (
+        <header class="band">
+          <div class="wrap">
+            <p class="slogan">
+              {[...PROFILE.tagline].map((c, i) => <span style={`animation-delay:${i * 90}ms`}>{c}</span>)}
+            </p>
+            <div class="sig">阅读 · 内容 · 教育 · 产品</div>
+          </div>
+        </header>
+      )
+    }
+    <main class="wrap">
       <slot />
+      <footer>
+        <span>© {new Date().getFullYear()} {PROFILE.name}</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">{PROFILE.icp}</a>
+        <a href="/rss.xml">RSS</a>
+        <a href="/index.md">给 AI 读的版本</a>
+      </footer>
     </main>
-    <footer>
-      <span>© {new Date().getFullYear()} {PROFILE.name} · {PROFILE.company}</span>
-      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">{PROFILE.icp}</a>
-      <a href="/index.md">给 AI 读的版本</a>
-    </footer>
   </body>
 </html>

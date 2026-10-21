@@ -1,0 +1,23 @@
+---
+import Studio from "@/layouts/Studio.astro";
+import { PROFILE, EDUCATION } from "@/data/works";
+---
+
+<Studio title={`创新教育 · ${PROFILE.short}`} description="关于未来教育的信息、工程、课程和方法。" active="education">
+  <div class="page-head">
+    <h1>创新教育</h1>
+    <p>关于未来教育，我在挖的四件事。内容陆续补上。</p>
+  </div>
+
+  <div class="grid4">
+    {
+      EDUCATION.map(e => (
+        <div>
+          <h3>{e.name}</h3>
+          <p>{e.note}</p>
+          <p style="margin-top:10px"><span class="tag soft">在挖</span></p>
+        </div>
+      ))
+    }
+  </div>
+</Studio>

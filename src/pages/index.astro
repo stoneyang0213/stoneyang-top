@@ -1,52 +1,39 @@
 ---
 import Studio from "@/layouts/Studio.astro";
-import { PROFILE, WORKS, WRITINGS } from "@/data/works";
+import { PROFILE, ARTICLES, WEEKLY } from "@/data/works";
 
-const openCount = WORKS.filter(w => w.status === "开源").length;
+const articles = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
+const latestWeekly = WEEKLY.at(-1);
 ---
 
-<Studio
-  title={`${PROFILE.name} · 一个人和 AI 做出来的作品`}
-  description={`${PROFILE.oneLiner} 这里有 ${WORKS.length} 件作品。`}
->
+<Studio title={`${PROFILE.short} · 文章`} description={PROFILE.oneLiner} active="home" banner>
   <p class="intro">{PROFILE.oneLiner}</p>
-  <p class="intro-sub">{WORKS.length} 件作品 · {openCount} 件开源 · 按问题找，不按名字找</p>
 
-  <h2 class="section" id="works">作品</h2>
-  {
-    WORKS.map(w => {
-      const external = w.link?.startsWith("http");
-      const Tag = w.link ? "a" : "div";
-      return (
-        <Tag
-          class="entry"
-          id={w.slug}
-          {...(w.link ? { href: w.link } : {})}
-          {...(external ? { target: "_blank", rel: "noopener" } : {})}
-        >
-          <h3>{w.name}</h3>
+  <div class="line">
+    <div class="line-head"><h2>文章</h2><p>一次性写完整的经历、项目和思考</p></div>
+    {
+      articles.map(a => (
+        <a class="entry" href={a.link} target="_blank" rel="noopener">
+          <h3>{a.title}</h3>
           <p>
-            <span class="meta">【{w.status} · {w.year}】</span>
-            {w.summary}
+            <span class="meta">{a.date}</span>
+            {a.tags.map(t => <span class="tag soft">{t}</span>)}
           </p>
-          <p class="more">{w.detail}</p>
-          {w.link && <span class="go">{w.linkLabel ?? "打开"} →</span>}
-        </Tag>
-      );
-    })
-  }
+          <p class="det">{a.summary}</p>
+        </a>
+      ))
+    }
+  </div>
 
-  <h2 class="section" id="writing">文章</h2>
   {
-    WRITINGS.map(a => (
-      <a class="entry" href={a.link} target="_blank" rel="noopener">
-        <h3>{a.title}</h3>
-        <p>
-          <span class="meta">【{a.date}】</span>
-          {a.summary}
-        </p>
-      </a>
-    ))
+    latestWeekly && (
+      <div class="line">
+        <div class="line-head"><h2>最新一期 Weekly</h2></div>
+        <a class="entry" href={latestWeekly.link}>
+          <h3>第 {latestWeekly.no} 期 · {latestWeekly.title}</h3>
+          <p><span class="meta">{latestWeekly.date}</span></p>
+        </a>
+      </div>
+    )
   }
-  <p class="intro-sub" style="margin-top:16px">更多文章在公众号，二维码见<a href="/about#contact">关于</a>。</p>
 </Studio>
