@@ -1,3 +1,20 @@
+# 下次开工指针（2026-10-21 更新，以本节为准；下方旧内容是 09-06 公司官网版，已被取代）
+
+## 一句话：站点已改成个人站 stoneyang@opc（照抄 tw93 结构）+ 自带后台，全在分支 feat/works-site，**未部署、未 push**
+
+- 栏目：文章 · 周刊 · 产品 · 创新教育 · 关于我。文章/周刊都两层（列表 → 站内详情），详情底部 Read More 接下一篇，不外链公众号。
+- 内容 SSOT：`src/content/posts/*.md`、`src/content/weekly/<期号>.md`、`src/data/site.json`、`public/uploads/`。
+- 后台：`admin/`（零依赖 Node），`npm run admin:password` 设密码 → `npm run admin` → http://127.0.0.1:4400/admin。说明见 `admin/README.md`。测试脚本思路：28 项接口测试全过。
+- 离线看样：`previews/stoneyang-site-preview.html`（`node scripts/build-preview.mjs` 重新生成）。
+- 旧公司版页面加了 `_` 前缀留存（`_index-company.astro`、`products/_index.astro`）。
+
+## 下一步（等 stoneyang 点头再做，属对外操作）
+1. 部署到 VPS：源码放 /srv/stoneyang-top，后台做 systemd 服务（只监听 127.0.0.1:4400），nginx 在 stoneyang.top 里加 `location /admin` 反代（client_max_body_size 20m），`.env` 设 PUBLISH_DIR=/var/www/stoneyang-top、COOKIE_SECURE=1。
+2. 上线后**服务器上的内容才是 SSOT**；本地改代码只同步代码文件，别覆盖 src/content、site.json、public/uploads。
+3. 密码由 stoneyang 自己在服务器终端跑 `npm run admin:password`，不经过对话。
+
+---
+
 # 下次开工指针(2026-09-06 三次收工写)
 
 ## 一句话:站点已从个人 IP 站 PIVOT 成公司官网;备案整改技术活全干完,只差 stoneyang 去管局发整改回复
