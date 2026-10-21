@@ -1,171 +1,132 @@
-# stoneyang.top 下次开工一键启动
+# 下次开工指针(2026-09-06 三次收工写)
 
-> 每次新 Claude 会话开工**第一件事**: 读这个文件,再读 `Claude.md` 的"权威源头地图"+"文案风格公理"两段,再读 `wiki/log.md` 顶部第一条,再动手。
+## 一句话:站点已从个人 IP 站 PIVOT 成公司官网;备案整改技术活全干完,只差 stoneyang 去管局发整改回复
 
-## 当前状态快照(2026-05-13 更新 · 多产品中枢架构 v0 实现完成)
+## 站点定位(2026-09-06 拍板,最新)
 
-**项目阶段**:阶段 3 实现 P0a-h 全部完成,**feat/multi-product-hub 分支有 7 commits 待 stoneyang 决定合并时机**。视觉迭代留待"内容固化后再调"(stoneyang 2026-05-13 拍定)。
-**所在目录**:`D:\projects\stoneyang-top\`
-**worktree**:`D:\projects\stoneyang-top\.worktrees\multi-product-hub`(feat 分支)
-**github repo**:https://github.com/stoneyang0213/stoneyang-top (public)
-**线上站点**:https://stoneyang-top.pages.dev/(Day 5+ 版本;feat 分支未合并未 deploy)
-**自定义域**:`stoneyang.top` 仍待绑(DNS stoneyang 自跑)
+**对外身份 = 东莞派加科技有限公司,不是个人 IP。** 个人简历、"我亲手造的东西"、
+个人 GitHub 全部已下架。写任何新文案都用公司口吻("我们"),别写回"我"。
 
-## 本次 change 产出(2026-05-13)
-
-完整 4 件套 + playground 在 `changes/2026-05-13-multi-product-hub/`:
-- `proposal.md` — 触发 / 真问题 / scope-no / 现状基线 / 五年视角
-- `spec.md` — 三层定义 C / 范式 A 扁平 / Posts C-2 并回主站 / 路由决策树 / 接入契约 6 条 / Posts 归宿
-- `design.md` — 技术架构(Astro 5.16.6 Content Layer + safeUrl 安全约束) / design tokens 候选 c 拍定 / hotfix 流程 4 场景
-- `tasks.md` — P0a-i / P1 / P2 / P3 / P4 阶段,35+ 原子任务
-- `playground.html` — 扁平 vs 双层 视觉对比 mock(已用过)
-- 已跑 `/gstack-plan-eng-review` 工程评审,P0 5 项修补全完成
-
-## feat/multi-product-hub 分支 commits(2026-05-13)
-
+IA(简洁 + 少跳转,他明确要求):
 ```
-9387d81 chore(nav): 文章导航并回主站 /posts(blog.stoneyang.top 作废)
-763882c feat(posts): 新增 /posts 列表 + /posts/[slug] 详情 + 首篇上线笔记
-80bb367 refactor(projects): projects.astro 改 collection 驱动 + 自动 detect github/飞书 badge
-2c9805f refactor(products): index.astro 改 collection 驱动 + 新增 Career Compass/theme-reading 卡片(含 coming-soon 视觉)
-9861704 feat(content): 迁 3 个 Projects 元数据到 collection
-b9226a3 feat(content): 迁 4 个 Products 元数据到 collection(详细产品页保留独立 .astro)
-7408cd9 feat(content): 立 products/projects/posts collections schema + safeUrl 安全约束
+/            首页 6 段:HERO / 痛点 / 方法三步 / 业务方向 / 关于我们 / 联系
+/products    三个方向详细说明(全站唯一一次跳转)
+✗ /about /projects  已停用(_about.astro / _projects.astro,加 _ 前缀故意的)
 ```
+导航全锚点:方法 · 业务 · 关于 · 联系
 
-## 下次开工怎么继续(stoneyang 视野选)
+三个业务方向及其真实成熟度(**别拔高**):
+- **GEO** — 已有客户项目(geo-research 有方法论+行业报告+4 个 case)
+- **IP 自媒体产品** — 打磨中(PoC 跑通,未成品)
+- **FDE 交付工程** — **没有已交付案例**(KODEC 没成交 / 观猹是共学营作业 / 数字员工是备课库)。
+  只讲做法不讲案例,别编。
 
-### 路径 A · 视觉迭代(stoneyang 倾向)
-1. cd `.worktrees/multi-product-hub` + `npm run dev`
-2. 浏览器开 localhost:4321 看 4 个 Products 卡 + 1 个 coming-soon 卡 + /posts
-3. 改 src/pages/products/index.astro 卡片样式(/产品卡片配色 / spacing / Hero 风格 …)
-4. 一格一 commit
 
-### 路径 B · 内容补充(stoneyang 拍定后做)
-1. 把 stoneyang Inbox_Claude / Obsidian 已有公众号文章迁到 src/content/posts/<slug>.md
-2. 替换占位文章 `multi-product-hub-launch.md` 或并存
-3. 把 claude-code-playbook / exit-getnote-workflow 的 docsUrl 替换为真实飞书 URL
-4. commit + 决定合并 feat → main 时机
+## 先读这三个
 
-### 路径 C · 完成 P0i 测试 gate(eng review 推荐,non-blocking)
-1. 写 `scripts/check-links.ts`(tsx + gray-matter)
-2. package.json 加 `"validate": "tsx scripts/check-links.ts"` + `"prebuild": "npm run validate"`
-3. (可选)Playwright E2E 4 条(`tests/e2e/products.spec.ts`)
-4. commit P0i 阶段
+1. 本文件
+2. `wiki/log.md` 最顶三条(2026-09-06 上半场 / 下半场 / 第三场 PIVOT)
+3. `Claude.md`(文案风格公理在末尾)
 
-### 路径 D · 部署 + 自定义域绑定
-1. 决定合并 feat → main(或 stay 在 feat 看视觉再合)
-2. `npm run build && npx wrangler pages deploy dist --project-name=stoneyang-top`
-3. stoneyang 手动:CF Pages 加 stoneyang.top 自定义域 + DNS 配置
-4. Career Compass v2 子站绑 career-compass.stoneyang.top(P2 阶段)
+## 现在是什么状态
 
-### 路径 E · qiaomu-blog 目录清理(stoneyang 决策)
-- C-2 拍定后 `blog.stoneyang.top` qiaomu fork 计划作废
-- `D:\projects\qiaomu-blog\` 目录(已 clone 未部署)stoneyang 决定保留 / `rm -rf`
+**网站跑在腾讯云 VPS,HTTPS 已上,DNS 全归阿里云,Cloudflare 已彻底出局。**
+(旧的"技术栈硬定 = Cloudflare Pages"作废,别照那个来)
 
-## 身份新词根(全站统一,2026-04-23 锁定)
+| 角色 | 是谁 |
+|---|---|
+| 域名注册商 + 解析商 | 阿里云(NS = `dns23/dns24.hichina.com`) |
+| 服务器 + 备案接入商 | 腾讯云 VPS `124.220.226.22`(ubuntu 用户,走 `tencent-vps-login` skill) |
+| 备案主体 | 东莞派加科技有限公司 · 粤ICP备2026059126号 |
 
-- **主干**: 一人公司创业实践者
-- **产品线子标签**: AI 教育从业者(挂 AI 阅读课程旁)
-- **调性形容词**: 极简创业 / 非常专业
-- **已下架措辞**(全站 grep 为空):meta 验证玩家 / 零到一验证者 / meta 思维 / 等
-- **例外保留**:CLAUDE.md 第 17-19 行"用学习回避输出"反拖延锚 + `feedback_tool_procrastination` memory — 这是跨身份不变量,不管什么身份都拦截
+VPS 上的落点:
 
-## 最重要的 3 个文件(每个新会话都要读)
+- 站点文件 `/var/www/stoneyang-top`(www-data)
+- nginx `/etc/nginx/sites-available/stoneyang.top`(80 + 443,certbot 已加 http→https 跳转)
+- 证书 `/etc/letsencrypt/live/stoneyang.top/`,有效期至 **2026-12-07**,certbot 自动续期已配
+- 同机还有 `api.stoneyang.top`(启用中)和 `zhong.stoneyang.top`(**已禁用**,见下)
 
-1. **`Claude.md`** — 项目本质 + 技术栈 + **权威源头地图** + **文案风格公理 Brand Voice**
-2. **`wiki/log.md`** — 顶部第一条(最近一次开工收工记录)
-3. **`wiki/content-slots.md`** — 另一 session 文案对齐清单(部分 slot 已随 /posts 删除)
+## 唯一未完成的事:等备案审核结果
 
-## Day 6 / Day 7 剩余任务
+**2026-09-06 已提交。** 注意那不是"整改回复"——真相是:stoneyang 提交 `lawyerzhong.cn`
+新增网站备案被驳回,驳回原因是"你单位已备案的 www.stoneyang.top 打不开"。
+整改做完后在驳回页面点「提交审核」重新提交即可,**没有单独的回复入口**。
 
-### Step 5:qiaomu 子站部署(stoneyang 手动跑)
+时间线:腾讯云初审 1~2 工作日 → 管局审核最长 20 工作日(广东实操常见 1~2 周)。
 
-**fork 已 clone 到** `D:\projects\qiaomu-blog\`
+**开工先问:备案下来没?管局有没有打过电话?**
 
-按以下顺序执行(全部在 `D:/projects/qiaomu-blog/` 目录):
+### 审核期纪律(别手贱)
+- **stoneyang.top 必须全程可访问** —— 别动服务器 / 别改 DNS / 别停 nginx
+- 管局会打网站负责人手机核实用途,陌生号码必接
+- `zhong.stoneyang.top` 保持下线到备案通过(钟律师看不了稿,确认 stoneyang 打过招呼没)
+- 通过后三件事见 `D:\projects\geo-research\case-zhong\备案执行步骤_东莞派加_20260826.md` §8:
+  页脚填 lawyerzhong.cn 备案号 / 公安联网备案(30 日内)/ 提醒钟律师向律所报备(5 工作日内)
+
+## 部署方式(照这个来,不要用 wrangler)
 
 ```bash
-# 1. 装依赖
-cd D:/projects/qiaomu-blog
-npm install
-
-# 2. 建本地 env 文件(改 4 个变量)
-cp .env.example .env.local
-# 然后编辑 .env.local,必填:
-#   ADMIN_PASSWORD=<你选一个强密码,后台登录用>
-#   ADMIN_TOKEN_SALT=<随机 32 字符,openssl rand -hex 16 生成>
-#   AI_CONFIG_ENCRYPTION_SECRET=<另一个随机 32 字符,不能和 SALT 一样>
-#   NEXT_PUBLIC_SITE_URL=https://blog.stoneyang.top
-
-# 3. CF 登录(打开浏览器授权)
-npx wrangler login
-
-# 4. 自动建 D1 + R2 + 写 wrangler.local.toml
-npm run cf:init -- --site-url=https://blog.stoneyang.top
-
-# 5. 把 4 个 secrets 灌到 CF Workers
-npx wrangler secret put ADMIN_PASSWORD -c wrangler.local.toml
-npx wrangler secret put ADMIN_TOKEN_SALT -c wrangler.local.toml
-npx wrangler secret put AI_CONFIG_ENCRYPTION_SECRET -c wrangler.local.toml
-npx wrangler secret put AI_API_KEY -c wrangler.local.toml   # 填 OpenAI key 或兼容 endpoint key
-
-# 6. 生成类型 + build + deploy
-npm run cf-typegen
-npm run build
-npm run deploy
+cd /d/projects/stoneyang-top && npm run build
+tar -czf - -C dist . | ssh -i ~/.ssh/id_ed25519 ubuntu@124.220.226.22 \
+  "sudo rm -rf /var/www/stoneyang-top/* && sudo tar -xzf - -C /var/www/stoneyang-top && sudo chown -R www-data:www-data /var/www/stoneyang-top"
 ```
 
-**部署完后**(一次性手动):
+先清空再解压,否则删掉的页面会在服务器上留残骸(这次下线旧产品页就靠这个)。
 
-1. 拿到 deploy 输出的 worker URL(类似 `qiaomu-blog-xxx.<你的 CF 用户名>.workers.dev`)
-2. CF Dashboard → stoneyang.top 域 → DNS → 加 `blog` CNAME 指向该 worker 域
-3. CF Dashboard → Workers & Pages → 该 worker → Settings → Triggers → Custom Domains → 加 `blog.stoneyang.top`
-4. 浏览器访问 `https://blog.stoneyang.top/admin`,用 `ADMIN_PASSWORD` 登录
-5. 后台挑一套最简约主题,发一篇测试文验证
+## 两个被暂时关掉的东西(别忘了)
 
-**卡壳止损**:2h 内不通就停,下次会话继续;不要陷入"深挖 CF config"
+### 1. 律师预览站 zhong.stoneyang.top —— 核查期下线
 
-### Step 6:主站 deploy + 抛光(本 session 或下次都可)
+stoneyang 2026-09-06 拍板。**配置本体和 `/var/www/lawyerzhong` 都没删**,只摘了软链。
 
-**必做(下次会话优先级)**:
-- [ ] 主站 Day 5+ 版本推上线:`cd D:/projects/stoneyang-top && npm run build && npx wrangler pages deploy dist`
-- [ ] 移动端 DevTools 过一遍(首页 5 section + /about + 产品 + /projects)
-- [ ] favicon 换 Apple 圆角方 SVG(当前是 AstroPaper 默认)
-- [ ] 自定义 OG 分享图(当前 `public/astropaper-og.jpg` 是 Bauhaus)
-- [ ] 绑定 `stoneyang.top` 自定义域名(告知 DNS provider)
-
-**可选**:
-- [ ] 详情页内层卡片从 Bauhaus 深度 Apple 化(当前"壳 Apple + 内 Bauhaus"混合)
-- [ ] dark mode 精修(当前简单反色)
-
-## 纪律提醒(每次会话开场必须遵守)
-
-1. **禁止反复换视觉**:Apple 风已定,`previews/style-d-apple.html` 为 ground truth
-2. **禁止拖延陷阱**:"我想研究一下..."的念头 = `feedback_tool_procrastination` 陷阱信号,默认拦截
-3. **文案合规**:任何对外页面文字必须过 `Claude.md` 的"文案风格公理" — 禁用震惊/必看/爆款/10x/史上最等词
-4. **60 分就发**:先跑通再优化,每天留一条 log 并可部署
-5. **身份措辞不变量**:"一人公司创业实践者"主干不可调,任何新文案用这套词根
-
-## 部署命令速查
-
+恢复:
 ```bash
-# 主站(Astro + CF Pages)
-cd D:/projects/stoneyang-top
-npm run build
-npx wrangler pages deploy dist
-
-# 子站 blog.stoneyang.top (Next + CF Workers) — 见 Step 5 上面
-cd D:/projects/qiaomu-blog
-npm run deploy
+sudo ln -s /etc/nginx/sites-available/zhong.stoneyang.top /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
-## 关键路径
+背景冲突要知道:`D:\projects\geo-research\case-zhong\备案执行步骤_东莞派加_20260826.md` §4
+早就预判了"信息科技公司主体 + 律师执业内容"有被管局驳回的风险,但那份文档假设 stoneyang.top
+平静无事。现在它正被核查,所以先关。**lawyerzhong.cn 自己的备案是另一条线,按那份文档走。**
 
-- 主站项目根: `D:\projects\stoneyang-top\`
-- 子站 fork: `D:\projects\qiaomu-blog\`(已 clone,未部署)
-- 项目 Claude.md: `D:\projects\stoneyang-top\Claude.md` ← **必读**
-- 权威源头地图(Obsidian vault):`D:\2.知识体系\Obsidian\笔记库_V1.0\000-AgentOS\`
-- 操作日志: `D:\projects\stoneyang-top\wiki\log.md`(倒序)
-- 文案槽位清单: `D:\projects\stoneyang-top\wiki\content-slots.md`
-- 全局 plan(Day 5+): `C:\Users\33625\.claude\plans\d-projects-stoneyang-top-1-scalable-cookie.md`
+⚠️ 钟律师这段时间看不了预览稿 —— 确认 stoneyang 通知到了没。
+
+### 2. 三个 Vercel 子域(show / truelove / lianai)
+
+在阿里云云解析里被 stoneyang 手动"暂停"了(记录还在,开关关着)。原因:CNAME 指向 Vercel(境外),
+核查期不宜点亮。核查过了再决定开不开。
+
+## /products 已是详细版(2026-09-06 第三场写的)
+
+每个方向 = 一段说明 + 3 条做法要点 + 一行真实状态。经营范围对应关系:
+
+- GEO(网络技术服务 / 数字技术服务 / 技术推广)
+- IP 自媒体产品(软件开发 / 人工智能应用软件开发)
+- FDE 交付工程(信息系统集成服务 / 信息技术咨询服务)
+
+stoneyang 补了更细的素材可以继续迭代,但守住下面两条红线:**成熟度不许拔高**(见文件开头)、
+**教育培训措辞**(见下)。
+
+## 内容红线:教育培训类措辞
+
+营业执照里培训是**带条件**的:「业务培训(不含教育培训、职业技能培训等需取得许可的培训)」
+「教育咨询服务(不含涉许可审批的教育培训活动)」,而**教育在工信部前置审批目录内**。
+
+所以:
+
+- `products/_ai-reading.astro` 和 `_agent-os.astro` 前缀 `_` 是**故意的**(Astro 忽略 `_` 开头文件),
+  别手贱改回去。文件没删,要恢复得先想清楚合规
+- 加任何新文案后跑一遍风险词扫描:
+  ```bash
+  for w in 课程 培训 招生 学员 试听 教育; do grep -l "$w" dist/*.html dist/*/*.html; done
+  ```
+- 命中了先看语境:**否定语境可以留**(如首页"买了一圈 AI 工具和课程,团队该怎么干还是怎么干"),
+  **主动声称要改**
+
+## 别踩的坑
+
+- **不要替他 commit**:工作区混着 2026-06-26 B2B 改版的未提交改动,那是他的活
+- **不要建议走 Cloudflare**,他 2026-09-06 明确拍板出局
+- 解释 DNS 先分清"注册商 / 解析商 / 服务器"三个角色
+- 改 nginx 前先确认没误伤 `api.stoneyang.top` 和 `hermes-gateway`
+- 切 NS 类操作前,用 `dig +short @<目标NS> <域名> A` 预检,别切完才发现漏配记录

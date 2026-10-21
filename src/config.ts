@@ -1,9 +1,9 @@
 export const SITE = {
   website: "https://stoneyang.top/",
-  author: "stone杨",
+  author: "东莞派加科技有限公司",
   profile: "https://stoneyang.top/",
-  desc: "超级个体 OS · stone杨 · 一人公司创业实践者 · 极简创业 · AI 教育从业者",
-  title: "超级个体 OS",
+  desc: "东莞派加科技有限公司 —— IP 自媒体产品、GEO 生成式引擎优化、FDE 交付工程。帮增长期的中小企业把 AI 真正落进团队和流程，交付能自走的系统，不卖工具。",
+  title: "东莞派加科技有限公司",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: true,
   postPerIndex: 4,

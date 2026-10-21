@@ -3,46 +3,70 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* ===== Apple · Light ===== */
+/* ===== Warm-Editorial · Light(品牌唯一基调)=====
+ * 暖米白 canvas + 暖墨 ink + 单一珊瑚重音。
+ * token 来源:~/.claude/docs/stoneyang-DESIGN-warm-editorial.md
+ */
 :root,
 html[data-theme="light"] {
-  --background: #ffffff;
-  --foreground: #1d1d1f;
-  --accent: #0071e3;
-  --accent-hover: #0077ed;
-  --muted: #6e6e73;
-  --border: rgba(0, 0, 0, 0.08);
-  --line-soft: rgba(0, 0, 0, 0.04);
-  --bg-tinted: #f5f5f7;
-  --bg-dark: #000000;
-  --ink-inverse: #f5f5f7;
-  --muted-inverse: #86868b;
-  --line-inverse: rgba(255, 255, 255, 0.1);
+  --background: #faf9f5; /* canvas 暖米白(刻意不纯白) */
+  --foreground: #141413; /* ink 暖墨,非纯黑 */
+  --accent: #cc785c; /* 珊瑚 primary —— 品牌唯一重音 */
+  --accent-hover: #a9583e; /* 珊瑚按压加深 */
+  --accent-soft: #f3e3db; /* 珊瑚极淡 tint */
+  --muted: #6c6a64; /* 次级文字(暖) */
+  --muted-2: #8e8b82; /* 最弱 / 占位 */
+  --border: #e6dfd8; /* hairline 描边 */
+  --line-soft: rgba(20, 20, 19, 0.05);
+  --bg-tinted: #f5f0e8; /* surface-soft 分段带 */
+  --surface-card: #efe9de; /* 暖色卡片底 */
+  --surface-white: #fffefb; /* 浮起白卡(带暖,非纯白) */
+  --bg-dark: #141413; /* 深墨强调带(warm ink) */
+  --ink-inverse: #faf9f5; /* 墨底上的米白文字 */
+  --muted-inverse: #b8b3a8; /* 墨底上的次级文字(暖) */
+  --line-inverse: rgba(255, 255, 255, 0.12);
+  /* report palette —— 多维度图表/标记专用 */
+  --report-coral: #cc785c;
+  --report-amber: #e8a55a;
+  --report-teal: #5db8a6;
+  --report-blue: #6e8cb1;
+  --report-plum: #a87693;
 }
 
-/* ===== Apple · Dark(简化反色版,v1 再精修)===== */
+/* ===== Dark 收敛为 warm-light 一套 =====
+ * warm-editorial 未定义暗色;dark-OS 用户也走暖色,避免半套深色错位。
+ */
 html[data-theme="dark"] {
-  --background: #000000;
-  --foreground: #f5f5f7;
-  --accent: #0a84ff;
-  --accent-hover: #0a84ff;
-  --muted: #86868b;
-  --border: rgba(255, 255, 255, 0.1);
-  --line-soft: rgba(255, 255, 255, 0.04);
-  --bg-tinted: #1d1d1f;
-  --bg-dark: #000000;
-  --ink-inverse: #1d1d1f;
-  --muted-inverse: #6e6e73;
-  --line-inverse: rgba(0, 0, 0, 0.1);
+  --background: #faf9f5;
+  --foreground: #141413;
+  --accent: #cc785c;
+  --accent-hover: #a9583e;
+  --accent-soft: #f3e3db;
+  --muted: #6c6a64;
+  --muted-2: #8e8b82;
+  --border: #e6dfd8;
+  --line-soft: rgba(20, 20, 19, 0.05);
+  --bg-tinted: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-white: #fffefb;
+  --bg-dark: #141413;
+  --ink-inverse: #faf9f5;
+  --muted-inverse: #b8b3a8;
+  --line-inverse: rgba(255, 255, 255, 0.12);
+  --report-coral: #cc785c;
+  --report-amber: #e8a55a;
+  --report-teal: #5db8a6;
+  --report-blue: #6e8cb1;
+  --report-plum: #a87693;
 }
 
 @theme inline {
   --font-app:
-    -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display",
-    "Helvetica Neue", "Noto Sans SC", "PingFang SC", sans-serif;
+    "DM Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui,
+    sans-serif;
   --font-display:
-    -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display",
-    "Helvetica Neue", "Noto Sans SC", sans-serif;
+    "DM Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui,
+    sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -157,9 +181,9 @@ html[data-theme="dark"] {
 }
 
 .section-h2 {
-  font-size: clamp(40px, 6vw, 80px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.15;
+  letter-spacing: -0.01em; /* 中文不宜负字距,仅留极轻量给 Latin */
   font-weight: 700;
   max-width: 1080px;
   margin-bottom: 32px;
@@ -174,16 +198,10 @@ html[data-theme="dark"] {
   text-wrap: balance;
 }
 .section-h2 .accent {
-  background: linear-gradient(135deg, #0071e3 0%, #bf5af2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 .section-darker .section-h2 .accent {
-  background: linear-gradient(135deg, #5ac8fa 0%, #af52de 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .section-lead {
@@ -207,10 +225,7 @@ html[data-theme="dark"] {
   margin-bottom: 24px;
 }
 .hero-h1 .accent {
-  background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 .hero-eyebrow {
   font-size: 15px;
@@ -314,27 +329,27 @@ html[data-theme="dark"] {
   z-index: 100;
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(250, 249, 245, 0.78);
   border-bottom: 1px solid var(--border);
   transition: box-shadow 0.3s;
 }
 html[data-theme="dark"] .nav-frost {
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(250, 249, 245, 0.78);
 }
 
 /* ----- iOS tile card ----- */
 .tile {
-  background: #ffffff;
+  background: var(--surface-white);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 16px;
   transition: all 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 .tile:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 16px 32px -16px rgba(20, 20, 19, 0.16);
 }
 html[data-theme="dark"] .tile {
-  background: #1d1d1f;
+  background: var(--surface-white);
 }
 
 /* ----- Reveal animation(配合 IntersectionObserver)----- */

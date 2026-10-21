@@ -11,10 +11,10 @@ const isActive = (path: string) => {
 };
 
 const menu = [
-  { href: "/about", label: "我是谁", external: false },
-  { href: "/products", label: "产品", external: false },
-  { href: "/projects", label: "项目", external: false },
-  { href: "https://blog.stoneyang.top", label: "文章 ↗", external: true },
+  { href: "/#method", label: "方法", external: false },
+  { href: "/#services", label: "业务", external: false },
+  { href: "/#about-us", label: "关于", external: false },
+  { href: "/#contact", label: "联系", external: false },
 ];
 ---
 
@@ -32,13 +32,13 @@ const menu = [
   >
     <a
       href="/"
-      class="flex items-center gap-1.5 text-[18px] font-semibold tracking-[-0.02em] text-foreground"
+      class="flex items-center gap-2 text-[17px] font-semibold text-foreground"
     >
       <i
-        data-lucide="cpu"
+        data-lucide="drafting-compass"
         class="text-accent"
-        style="width:18px;height:18px;stroke-width:2.2"></i>
-      超级个体 <span class="text-accent">OS</span>
+        style="width:19px;height:19px;stroke-width:2"></i>
+      派加科技<span class="hidden text-muted sm:inline">· AI 落地交付</span>
     </a>
 
     <nav id="nav-menu" class="relative">

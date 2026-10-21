@@ -20,14 +20,8 @@ export const SOCIALS: Social[] = [
   {
     name: "GitHub",
     href: "https://github.com/stoneyang0213",
-    linkTitle: "stone杨 的 GitHub",
+    linkTitle: "GitHub",
     icon: IconGitHub,
-  },
-  {
-    name: "Mail",
-    href: "mailto:yangstone33@gmail.com",
-    linkTitle: "给 stone杨 写邮件",
-    icon: IconMail,
   },
 ] as const;
 

@@ -2,310 +2,247 @@
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+
+const title = "东莞派加科技有限公司 · 把 AI 落进企业的团队和流程";
+const description =
+  "东莞派加科技有限公司。三个业务方向：IP 自媒体产品、GEO 生成式引擎优化、FDE 交付工程。帮增长期的中小企业把 AI 真正落进团队和流程，交付能自走的系统，不是卖工具。";
 ---
 
-<Layout>
+<Layout title={title} description={description}>
   <Header />
   <main id="main-content" data-layout="index">
-    <!-- ========== HERO ========== -->
-    <section class="hero-section">
-      <div class="reveal in-view">
-        <!-- SLOT: hero-eyebrow -->
-        <div class="hero-eyebrow">
-          <i data-lucide="sparkles"></i>
-          Solo · 创业 · AI
-        </div>
-        <!-- SLOT: hero-h1-main / hero-h1-accent -->
-        <h1 class="hero-h1">
-          超级个体<br />
-          <span class="accent">OS</span>
-        </h1>
-        <!-- SLOT: hero-sub -->
-        <p class="hero-sub">stone杨 · 一人公司创业实践者</p>
-        <!-- SLOT: hero-tag -->
-        <p class="hero-tag">
-          一个人 × 一群 Agent · 极简创业 · AI 教育从业者。<br />
-          不堆概念,不拉愿景 — 只看今天有没有新的东西被交付。
-        </p>
-        <div class="cta-row">
-          <!-- SLOT: hero-cta-primary -->
-          <a href="#products" class="cta cta-primary">
-            探索产品
-            <i data-lucide="arrow-right"></i>
-          </a>
-          <!-- SLOT: hero-cta-secondary -->
-          <a href="#find-me" class="cta cta-secondary">
-            加我微信
-            <i data-lucide="arrow-right"></i>
-          </a>
-        </div>
-      </div>
-      <div class="hero-scroll-hint">
-        <span>SCROLL</span>
-        <i data-lucide="chevron-down"></i>
-      </div>
-    </section>
-
-    <!-- ========== EVIDENCE (darker) ========== -->
-    <section id="evidence" class="section-full section-darker">
-      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
-        <div class="reveal">
-          <div class="section-eyebrow">
-            <i data-lucide="check-circle-2"></i>
-            <!-- SLOT: evidence-eyebrow -->
-            已交付的证据 · Not marketing talk
+    <!-- ========== 1 · HERO ========== -->
+    <section class="trust-hero">
+      <div class="trust-wrap">
+        <div class="reveal in-view">
+          <div class="trust-eyebrow">
+            <i data-lucide="drafting-compass"></i>
+            东莞派加科技有限公司
           </div>
-          <!-- SLOT: evidence-h2 -->
-          <h2 class="section-h2">用 <span class="accent">产出</span> 说话</h2>
-          <!-- SLOT: evidence-lead -->
-          <p class="section-lead">
-            不靠预告,不靠许诺,不靠"即将上线"。这些是已经可以点开看、可以下载、可以在三个平台查到的真实产出。
+          <h1 class="trust-hero-h1">
+            组织能力，<br />
+            才是真正的<span class="accent">壁垒</span>
+          </h1>
+          <p class="trust-hero-lead">
+            同样的模型，放进不同的组织，价值天差地别。我们帮
+            <strong>增长期的中小企业</strong>，把 AI
+            真正落进团队和流程——交付一套能用、能自走的系统，而不是再买一堆没人用的工具。
           </p>
-        </div>
-        <div class="evidence-grid reveal-stagger">
-          <div class="evidence-card">
-            <div class="evidence-icon">
-              <i data-lucide="book-open"></i>
-            </div>
-            <!-- SLOT: evidence-card-1-num / evidence-card-1-unit -->
-            <div class="evidence-num">14<small>本</small></div>
-            <!-- SLOT: evidence-card-1-title -->
-            <div class="evidence-title">专业阅读教学论 Wiki</div>
-            <!-- SLOT: evidence-card-1-desc -->
-            <p class="evidence-desc">
-              从 Adler(1972)→ Foster(2003)→ 王荣生(2012)三代师承。<br
-              />
-              MIT 48 小时法 × Karpathy LLM Wiki 合体,7 天 demo 三平台已发布。
-            </p>
-          </div>
-          <div class="evidence-card">
-            <div class="evidence-icon">
-              <i data-lucide="graduation-cap"></i>
-            </div>
-            <!-- SLOT: evidence-card-2-num / evidence-card-2-unit -->
-            <div class="evidence-num">40<small>课时</small></div>
-            <!-- SLOT: evidence-card-2-title -->
-            <div class="evidence-title">AI 阅读系列课 · 第一期</div>
-            <!-- SLOT: evidence-card-2-desc -->
-            <p class="evidence-desc">
-              10 本书 × 4 课时,AI 流水线产出。<br />
-              小王子 / 夏洛的网 / 草房子 / 杀死一只知更鸟 ……
-            </p>
-          </div>
-          <div class="evidence-card">
-            <div class="evidence-icon">
-              <i data-lucide="cpu"></i>
-            </div>
-            <!-- SLOT: evidence-card-3-num -->
-            <div class="evidence-num">2.0</div>
-            <!-- SLOT: evidence-card-3-title -->
-            <div class="evidence-title">Agent OS 自用中</div>
-            <!-- SLOT: evidence-card-3-desc -->
-            <p class="evidence-desc">
-              5 大舱室 × 华为 BLM / IPD / IPMS 方法论。<br />
-              30+ 天实战验证,撬动多个产品与项目产出。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CHAMBERS (tinted) ========== -->
-    <section id="chambers" class="section-full section-tinted">
-      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
-        <div class="reveal">
-          <div class="section-eyebrow">
-            <i data-lucide="layers"></i>
-            <!-- SLOT: chambers-eyebrow -->
-            System Architecture
-          </div>
-          <!-- SLOT: chambers-h2 -->
-          <h2 class="section-h2">
-            一套 <span class="accent">操作系统</span> · 五个舱室
-          </h2>
-          <!-- SLOT: chambers-lead -->
-          <p class="section-lead">
-            一人公司最大的陷阱不是能力不够,是精力被碎片化拖垮。Agent OS 按
-            <strong>输入 → 处理 → 输出</strong> 把工作重新分舱,每个舱室只专注一件事。
-          </p>
-        </div>
-        <div class="chambers-grid reveal-stagger">
-          <!-- SLOT: chamber-00 -->
-          <div class="chamber">
-            <div class="chamber-icon">
-              <i data-lucide="circuit-board"></i>
-            </div>
-            <div class="chamber-id">00 Kernel</div>
-            <h3 class="chamber-h3">
-              大脑中枢<span class="en">System Core</span>
-            </h3>
-            <p class="chamber-desc">
-              .agents 配置 / 技能目录 / 身份认知。
-              所有舱室的规范从这里注入。
-            </p>
-          </div>
-          <!-- SLOT: chamber-01 -->
-          <div class="chamber">
-            <div class="chamber-icon">
-              <i data-lucide="radar"></i>
-            </div>
-            <div class="chamber-id">01 Sensors</div>
-            <h3 class="chamber-h3">
-              信息接收器<span class="en">Input</span>
-            </h3>
-            <p class="chamber-desc">
-              Inbox · 市场雷达 · 灵感冷藏。
-              所有外部信号的第一落点。
-            </p>
-          </div>
-          <!-- SLOT: chamber-02 -->
-          <div class="chamber">
-            <div class="chamber-icon">
-              <i data-lucide="brain-circuit"></i>
-            </div>
-            <div class="chamber-id">02 Brain</div>
-            <h3 class="chamber-h3">
-              规划大脑<span class="en">Strategy</span>
-            </h3>
-            <p class="chamber-desc">
-              战略底座 · 业务规划 · 产品矩阵。
-              对应华为 BLM / DSTE。
-            </p>
-          </div>
-          <!-- SLOT: chamber-03 -->
-          <div class="chamber">
-            <div class="chamber-icon">
-              <i data-lucide="wrench"></i>
-            </div>
-            <div class="chamber-id">03 Actuators</div>
-            <h3 class="chamber-h3">
-              主力产能<span class="en">Engine</span>
-            </h3>
-            <p class="chamber-desc">
-              IPD 产品研发 · 技能源码库。Antigravity /
-              Claude Code 在这里跑。
-            </p>
-          </div>
-          <!-- SLOT: chamber-04 -->
-          <div class="chamber">
-            <div class="chamber-icon">
-              <i data-lucide="database"></i>
-            </div>
-            <div class="chamber-id">04 Memory</div>
-            <h3 class="chamber-h3">
-              变现资产<span class="en">Output</span>
-            </h3>
-            <p class="chamber-desc">
-              IPMS 营销分发 · 最终产品。
-              所有"能换钱"的成品从这里发出。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== PRODUCTS ========== -->
-    <section id="products" class="section-full">
-      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
-        <div class="reveal">
-          <div class="section-eyebrow">
-            <i data-lucide="rocket"></i>
-            <!-- SLOT: products-eyebrow -->
-            正在做 · In Progress
-          </div>
-          <!-- SLOT: products-h2 -->
-          <h2 class="section-h2">
-            两个<span class="accent">产品</span> · 一套方法论
-          </h2>
-          <!-- SLOT: products-lead -->
-          <p class="section-lead">
-            它们的共同点不是题材,是"可复制的方法论"。不是一次性服务,是能让其他一人公司照抄的模板。
-          </p>
-        </div>
-        <div class="products-stack reveal-stagger">
-          <a href="/products/agent-os" class="product product-os">
-            <div class="product-icon">
-              <i data-lucide="cpu"></i>
-            </div>
-            <!-- SLOT: product-agent-os-category -->
-            <div class="product-category">Product · 一人公司 OS</div>
-            <h3 class="product-title">Agent OS</h3>
-            <!-- SLOT: product-agent-os-pitch -->
-            <p class="product-pitch">
-              5 大舱室 × 华为 BLM / IPD / IPMS 方法论,把一人公司的碎片精力重新组织。我自己每天在用。
-            </p>
-            <span class="product-more">
-              了解详情与早鸟名单
+          <div class="cta-row">
+            <a href="#contact" class="cta cta-primary">
+              预约 30 分钟落地诊断
               <i data-lucide="arrow-right"></i>
-            </span>
-          </a>
-          <a href="/products/ai-reading" class="product product-reading">
-            <div class="product-icon">
-              <i data-lucide="book-open"></i>
-            </div>
-            <!-- SLOT: product-ai-reading-category -->
-            <div class="product-category">Product · 12+ 岁 AI 阅读课</div>
-            <h3 class="product-title">AI 阅读系列课</h3>
-            <!-- SLOT: product-ai-reading-pitch -->
-            <p class="product-pitch">
-              AI 阅读流水线产出 40 课时经典书籍 · 10 本 × 4 课时。
-              接过 Adler → Foster 三代师承,招募第一期学员。
-            </p>
-            <span class="product-more">
-              了解课程与试听
-              <i data-lucide="arrow-right"></i>
-            </span>
-          </a>
-        </div>
-        <div class="products-footer-note">
-          还有非变现的开源作品 / 一人公司自动化实验 →
-          <a href="/projects">看项目页</a>
+            </a>
+            <a href="#method" class="cta cta-secondary">
+              先看我们怎么做
+              <i data-lucide="arrow-down"></i>
+            </a>
+          </div>
+          <p class="trust-hero-note">不卖课 · 不卖工具 · 按结果交付</p>
         </div>
       </div>
     </section>
 
-    <!-- ========== FIND ME (tinted) ========== -->
-    <section id="find-me" class="section-full section-tinted">
-      <div class="mx-auto w-full max-w-landing px-6 md:px-11">
+    <!-- ========== 2 · 痛点共鸣 ========== -->
+    <section id="pain" class="band">
+      <div class="trust-wrap">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <i data-lucide="circle-help"></i>
+            你是不是正卡在这里
+          </div>
+          <h2 class="section-h2">AI 很重要，但就是<span class="accent">落不下去</span></h2>
+          <p class="section-lead">
+            如果下面四句里有一句戳中你，那不是你团队不行——是 AI 没被装进对的地方。
+          </p>
+        </div>
+        <div class="pain-grid reveal-stagger">
+          <div class="pain-card">
+            <i data-lucide="banknote" class="pain-icon"></i>
+            <h3>钱花了，没效果</h3>
+            <p>买了一圈 AI 工具和课程，团队该怎么干，还是怎么干。</p>
+          </div>
+          <div class="pain-card">
+            <i data-lucide="users" class="pain-icon"></i>
+            <h3>团队不会用</h3>
+            <p>工具发下去，只有一两个人在玩，落不进日常流程。</p>
+          </div>
+          <div class="pain-card">
+            <i data-lucide="compass" class="pain-icon"></i>
+            <h3>不知从哪下手</h3>
+            <p>知道 AI 重要，但不知道先动哪个场景、怎么衡量值不值。</p>
+          </div>
+          <div class="pain-card">
+            <i data-lucide="shield-alert" class="pain-icon"></i>
+            <h3>怕被忽悠</h3>
+            <p>满世界喊"AI 转型"，分不清谁真有方法、谁只是在卖课。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3 · 方法（主菜·深墨带） ========== -->
+    <section id="method" class="method-band">
+      <div class="trust-wrap">
+        <div class="reveal">
+          <div class="section-eyebrow on-ink">
+            <i data-lucide="route"></i>
+            我们怎么帮你
+          </div>
+          <h2 class="section-h2 on-ink">一套方法，<span class="accent">三步</span>落地</h2>
+          <p class="section-lead on-ink">
+            我们不从"你该买什么工具"开始。AI 落不下去，八成卡在组织——一号位、数据、流程、人。
+            所以：先看组织，再上系统。
+          </p>
+        </div>
+        <ol class="step-list reveal-stagger">
+          <li class="step">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <h3>组织准备度诊断</h3>
+              <p>
+                用六个维度看你的组织能不能"调用"AI：一号位赞助 / 数据基础 / 流程文档 /
+                团队意愿 / 职能阻力 / 任务适配。方法论参考斯坦福企业 AI 落地研究——
+                <strong>77% 的难点不在技术，在组织</strong>。
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <h3>真数据 MVP 验证</h3>
+              <p>
+                选一个高价值场景，用你自己的真实数据跑通第一个 Agent，
+                让团队亲眼看见结果——不是停在 PPT 上。
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <h3>知识资产移交</h3>
+              <p>
+                把跑通的东西沉淀成"指令模块库"，你的员工能自己扩展。
+                方法留在你公司，不绑死在我们身上。
+              </p>
+            </div>
+          </li>
+        </ol>
+        <div class="method-principle reveal">
+          <i data-lucide="milestone"></i>
+          <span>卖<strong>里程碑交付物</strong>，不卖驻场天数——半年三个里程碑，按结果交付，不按天计费。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4 · 业务方向 ========== -->
+    <section id="services" class="band-soft">
+      <div class="trust-wrap">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <i data-lucide="layout-grid"></i>
+            业务方向
+          </div>
+          <h2 class="section-h2">三个方向，<span class="accent">一条主线</span></h2>
+          <p class="section-lead">
+            都围绕同一件事：把 AI 接进真实业务，交付能自己跑起来的东西，而不是一份方案。
+            三条线成熟度不同，下面按当前的真实状态说明。
+          </p>
+        </div>
+        <div class="cases-grid reveal-stagger">
+          <div class="case-card">
+            <span class="case-tag">GEO · 已有客户项目</span>
+            <h3>GEO 生成式引擎优化</h3>
+            <p>
+              让企业和专业人士在 AI 问答里被准确地找到、被正确地描述。
+              从可见性体检到内容投放，已在真实客户项目中落地。
+            </p>
+          </div>
+          <div class="case-card">
+            <span class="case-tag">产品 · 打磨中</span>
+            <h3>IP 自媒体产品</h3>
+            <p>
+              面向个人和小团队的内容生产工具链：选题、成稿到多平台分发，
+              串成一条能重复跑的流程。核心环节已跑通，正在打磨成可交付的版本。
+            </p>
+          </div>
+          <div class="case-card">
+            <span class="case-tag">服务 · 交付工程</span>
+            <h3>FDE 交付工程</h3>
+            <p>
+              FDE 是 Forward Deployed Engineer 的缩写，意思是工程师直接驻到客户的业务现场：
+              把 AI 接进他们现有的流程，交出一套能自己跑起来的系统。
+            </p>
+          </div>
+        </div>
+        <div class="cred-links reveal" style="margin-top:36px">
+          <a href="/products">三个方向的详细说明<i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5 · 关于我们 ========== -->
+    <section id="about-us" class="band">
+      <div class="trust-wrap">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <i data-lucide="building-2"></i>
+            关于我们
+          </div>
+          <h2 class="section-h2">一家把 AI 当<span class="accent">手艺</span>做的技术公司</h2>
+        </div>
+        <div class="creds reveal-stagger">
+          <div class="cred-block">
+            <div class="cred-k">公司</div>
+            <p>
+              东莞派加科技有限公司，2024 年 12 月成立，注册地广东东莞。
+              经营范围覆盖信息技术咨询服务、信息系统集成服务、软件开发、
+              人工智能应用软件开发与行业应用系统集成。
+            </p>
+          </div>
+          <div class="cred-block">
+            <div class="cred-k">团队</div>
+            <p>
+              市场、产品、技术三块凑齐了才动手：市场看清需求真正在哪，
+              产品决定做什么、不做什么，技术把它真的跑起来。
+              项目按里程碑推进，不按人头驻场。
+            </p>
+          </div>
+          <div class="cred-block">
+            <div class="cred-k">做事方式</div>
+            <p>
+              先看组织，再上系统。跑通的东西沉淀成可复用的模块库，
+              方法留在客户公司，不绑死在我们身上。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6 · 下一步 ========== -->
+    <section id="contact" class="band-soft">
+      <div class="trust-wrap contact-wrap">
         <div class="reveal">
           <div class="section-eyebrow">
             <i data-lucide="message-circle"></i>
-            <!-- SLOT: find-me-eyebrow -->
-            Find Me · 找我
+            下一步
           </div>
-          <!-- SLOT: find-me-h2 -->
-          <h2 class="section-h2">
-            三个<span class="accent">平台</span> · 同名 stone杨
-          </h2>
-          <!-- SLOT: find-me-lead -->
+          <h2 class="section-h2">先聊 30 分钟，<span class="accent">不卖你任何东西</span></h2>
           <p class="section-lead">
-            公众号 / 小红书发内容,个人微信承接产品合作和 1:1 交流。扫码即通。
+            第一次接触不谈签约。我们先花 30 分钟，看清楚你的组织现在适不适合上 AI、第一步该动哪个场景。
+            聊完，你至少多一张清晰的地图。
           </p>
         </div>
-        <div class="qr-grid reveal-stagger">
+        <div class="qr-row reveal-stagger">
           <div class="qr-card">
-            <div class="qr-card-icon">
-              <i data-lucide="user-plus"></i>
-            </div>
-            <img src="/qr-wechat.png" alt="个人微信二维码" />
-            <div class="qr-plat">个人微信</div>
-            <div class="qr-desc">产品合作 · 早鸟名单 · 1:1 交流</div>
+            <img src="/qr-wechat.png" alt="业务咨询微信二维码" />
+            <div class="qr-plat">业务咨询</div>
+            <div class="qr-desc">约诊断 · 项目对接</div>
           </div>
           <div class="qr-card">
-            <div class="qr-card-icon">
-              <i data-lucide="rss"></i>
-            </div>
             <img src="/qr-gongzhonghao.png" alt="公众号二维码" />
             <div class="qr-plat">公众号</div>
-            <div class="qr-desc">长文 · 深度思考 · 方法论</div>
-          </div>
-          <div class="qr-card">
-            <div class="qr-card-icon">
-              <i data-lucide="sparkles"></i>
-            </div>
-            <img src="/qr-xiaohongshu.png" alt="小红书二维码" />
-            <div class="qr-plat">小红书</div>
-            <div class="qr-desc">短内容 · 灵感碎片 · 日常</div>
+            <div class="qr-desc">方法论与落地实践</div>
           </div>
         </div>
       </div>
@@ -315,381 +252,404 @@ import Footer from "@/components/Footer.astro";
 </Layout>
 
 <style>
-  /* ========== HERO ========== */
-  .hero-section {
-    min-height: 100vh;
-    padding: 160px 24px 80px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
+  /* ===== shared wrap ===== */
+  .trust-wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1100px;
+    padding-inline: 24px;
   }
-  .hero-section .cta-row {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
+  @media (min-width: 768px) {
+    .trust-wrap {
+      padding-inline: 44px;
+    }
+  }
+  .band,
+  .band-soft,
+  .method-band {
+    padding-block: clamp(72px, 10vw, 120px);
+  }
+  .band-soft {
+    background: var(--bg-tinted);
   }
 
-  /* ========== EVIDENCE CARDS (inside .section-darker) ========== */
-  .evidence-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  @media (max-width: 768px) {
-    .evidence-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  .evidence-card {
-    padding: 40px 32px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--line-inverse);
-    border-radius: 24px;
-    transition: all 0.3s;
-  }
-  .evidence-card:hover {
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.06);
-  }
-  .evidence-icon {
+  /* ===== 1 · HERO ===== */
+  .trust-hero {
+    min-height: 92vh;
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
-    color: white;
-    margin-bottom: 32px;
+    padding-block: 140px 72px;
   }
-  .evidence-icon :global([data-lucide]) {
-    width: 24px;
-    height: 24px;
-  }
-  .evidence-num {
-    font-size: clamp(64px, 7vw, 96px);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    margin-bottom: 12px;
-    color: var(--ink-inverse);
-  }
-  .evidence-num small {
-    font-size: 0.3em;
-    color: var(--muted-inverse);
-    font-weight: 500;
-    margin-left: 6px;
-  }
-  .evidence-title {
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 14px;
-    color: var(--ink-inverse);
-  }
-  .evidence-desc {
-    font-size: 14px;
-    color: var(--muted-inverse);
-    line-height: 1.65;
-  }
-
-  /* ========== CHAMBERS ========== */
-  .chambers-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 20px;
-  }
-  .chamber {
-    grid-column: span 2;
-    padding: 36px 32px;
-    background: white;
-    border-radius: 24px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
-    border: 1px solid var(--border);
-  }
-  :global(html[data-theme="dark"]) .chamber {
-    background: #1d1d1f;
-  }
-  .chamber:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-  .chamber:nth-child(5) {
-    grid-column: 4 / span 2;
-  }
-  .chamber:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
-  }
-  .chamber-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    margin-bottom: 28px;
-    color: white;
-  }
-  .chamber-icon :global([data-lucide]) {
-    width: 28px;
-    height: 28px;
-  }
-  .chamber:nth-child(1) .chamber-icon {
-    background: linear-gradient(135deg, #8e8e93, #636366);
-  }
-  .chamber:nth-child(2) .chamber-icon {
-    background: linear-gradient(135deg, #34c759, #30b350);
-  }
-  .chamber:nth-child(3) .chamber-icon {
-    background: linear-gradient(135deg, #ff9500, #ff6482);
-  }
-  .chamber:nth-child(4) .chamber-icon {
-    background: linear-gradient(135deg, #af52de, #5856d6);
-  }
-  .chamber:nth-child(5) .chamber-icon {
-    background: linear-gradient(135deg, #0071e3, #5ac8fa);
-  }
-  .chamber-id {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .chamber-h3 {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 12px;
-    color: var(--foreground);
-  }
-  .chamber-h3 .en {
-    font-size: 14px;
-    color: var(--muted);
-    font-weight: 500;
-    margin-left: 6px;
-  }
-  .chamber-desc {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-  @media (max-width: 768px) {
-    .chambers-grid {
-      grid-template-columns: 1fr;
-    }
-    .chamber,
-    .chamber:nth-child(4),
-    .chamber:nth-child(5) {
-      grid-column: 1;
-    }
-  }
-
-  /* ========== PRODUCTS (big cards) ========== */
-  .products-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .product {
-    border-radius: 28px;
-    overflow: hidden;
-    position: relative;
-    text-decoration: none;
-    color: inherit;
-    min-height: 480px;
-    padding: 64px 56px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    transition: transform 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
-  }
-  @media (max-width: 768px) {
-    .product {
-      padding: 44px 28px;
-      min-height: 440px;
-    }
-  }
-  .product:hover {
-    transform: scale(0.995);
-  }
-  .product-os {
-    background:
-      radial-gradient(
-        circle at 85% 20%,
-        rgba(0, 113, 227, 0.25) 0,
-        transparent 50%
-      ),
-      radial-gradient(
-        circle at 15% 80%,
-        rgba(88, 86, 214, 0.2) 0,
-        transparent 50%
-      ),
-      #000;
-    color: white;
-  }
-  .product-reading {
-    background:
-      radial-gradient(
-        circle at 80% 30%,
-        rgba(255, 149, 0, 0.2) 0,
-        transparent 55%
-      ),
-      radial-gradient(
-        circle at 20% 70%,
-        rgba(255, 45, 85, 0.15) 0,
-        transparent 55%
-      ),
-      #fafafa;
-    color: var(--foreground);
-    border: 1px solid var(--border);
-  }
-  .product-icon {
-    position: absolute;
-    top: 48px;
-    right: 48px;
-    width: 64px;
-    height: 64px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(20px);
-    background: rgba(255, 255, 255, 0.12);
-  }
-  .product-reading .product-icon {
-    background: white;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-    color: var(--foreground);
-  }
-  .product-icon :global([data-lucide]) {
-    width: 30px;
-    height: 30px;
-  }
-  .product-category {
-    font-size: 13px;
-    font-weight: 500;
-    opacity: 0.7;
-    margin-bottom: 12px;
-    letter-spacing: 0.01em;
-  }
-  .product-title {
-    font-size: clamp(36px, 4.5vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin-bottom: 20px;
-    line-height: 1.05;
-  }
-  .product-pitch {
-    font-size: 18px;
-    line-height: 1.5;
-    max-width: 620px;
-    margin-bottom: 32px;
-    opacity: 0.85;
-  }
-  .product-more {
+  .trust-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 9px;
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 26px;
+  }
+  .trust-eyebrow :global([data-lucide]) {
+    width: 18px;
+    height: 18px;
+  }
+  .trust-hero-h1 {
+    font-size: clamp(46px, 8vw, 104px);
+    line-height: 1.04;
+    font-weight: 700;
+    letter-spacing: 0; /* 中文不加负字距 */
+    color: var(--foreground);
+    margin-bottom: 30px;
+    text-wrap: balance;
+  }
+  .trust-hero-h1 .accent {
     color: var(--accent);
   }
-  .product-os .product-more {
-    color: #5ac8fa;
+  .trust-hero-lead {
+    font-size: clamp(17px, 2.1vw, 22px);
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 40px;
   }
-  .product-more :global([data-lucide]) {
+  .trust-hero-lead strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .trust-hero-note {
+    margin-top: 22px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--muted-2);
+  }
+
+  /* ===== section typography overrides(暖编辑收紧)===== */
+  .section-lead {
+    font-size: clamp(16px, 1.8vw, 19px);
+    line-height: 1.7;
+    margin-bottom: 52px;
+  }
+
+  /* ===== 2 · 痛点 ===== */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 700px) {
+    .pain-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pain-card {
+    background: var(--surface-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 28px;
+  }
+  .pain-icon {
+    width: 26px !important;
+    height: 26px !important;
+    color: var(--accent);
+    stroke-width: 1.75;
+    margin-bottom: 18px;
+  }
+  .pain-card h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 8px;
+  }
+  .pain-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ===== 3 · 方法（深墨带）===== */
+  .method-band {
+    background: var(--bg-dark);
+    color: var(--ink-inverse);
+  }
+  .section-eyebrow.on-ink {
+    color: var(--accent);
+  }
+  .section-h2.on-ink {
+    color: var(--ink-inverse);
+  }
+  .section-lead.on-ink {
+    color: var(--muted-inverse);
+  }
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .step {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    padding: 30px 0;
+    border-top: 1px solid var(--line-inverse);
+  }
+  .step:first-child {
+    border-top: none;
+  }
+  .step-num {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    flex-shrink: 0;
+    width: 52px;
+  }
+  .step-body h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink-inverse);
+    margin-bottom: 12px;
+  }
+  .step-body p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--muted-inverse);
+    max-width: 720px;
+  }
+  .step-body p strong {
+    color: var(--ink-inverse);
+    font-weight: 600;
+  }
+  .method-principle {
+    margin-top: 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 26px;
+    border: 1px solid var(--line-inverse);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .method-principle :global([data-lucide]) {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .method-principle span {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-inverse);
+  }
+
+  /* ===== 4 · 案例 ===== */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 980px) {
+    .cases-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .cases-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 24px;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform 0.3s cubic-bezier(0.28, 0.11, 0.32, 1),
+      box-shadow 0.3s;
+  }
+  a.case-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 2px rgba(20, 20, 19, 0.04),
+      0 16px 32px -16px rgba(20, 20, 19, 0.16);
+  }
+  .case-tag {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .case-card h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+  .case-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    flex-grow: 1;
+  }
+  .case-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .case-more :global([data-lucide]) {
+    width: 15px;
+    height: 15px;
+  }
+  .case-empty {
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--muted-2);
+  }
+  .case-empty .case-tag {
+    color: var(--muted);
+    background: var(--surface-card);
+  }
+  .case-empty h3,
+  .case-empty p {
+    color: var(--muted);
+  }
+
+  /* ===== 5 · 我是谁 ===== */
+  .creds {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+  }
+  @media (max-width: 860px) {
+    .creds {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+  .cred-block {
+    padding-top: 24px;
+    border-top: 2px solid var(--accent);
+  }
+  @media (max-width: 860px) {
+    .cred-block {
+      padding-block: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .cred-block:first-child {
+      border-top: 2px solid var(--accent);
+    }
+  }
+  .cred-k {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: 12px;
+  }
+  .cred-block p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .cred-block p strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .cred-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 44px;
+  }
+  .cred-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .cred-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .cred-links :global([data-lucide]) {
     width: 16px;
     height: 16px;
   }
 
-  .products-footer-note {
-    margin-top: 40px;
-    font-size: 14px;
-    color: var(--muted);
+  /* ===== 6 · 下一步 ===== */
+  .contact-wrap {
+    text-align: center;
+    max-width: 820px;
   }
-  .products-footer-note a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .contact-wrap .section-eyebrow {
+    justify-content: center;
   }
-
-  /* ========== QR Grid ========== */
-  .qr-grid {
+  .contact-wrap .section-lead {
+    margin-inline: auto;
+    max-width: 640px;
+  }
+  .qr-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 620px;
+    margin-inline: auto;
   }
-  @media (max-width: 768px) {
-    .qr-grid {
+  @media (max-width: 560px) {
+    .qr-row {
       grid-template-columns: 1fr;
     }
   }
   .qr-card {
-    padding: 32px 28px 36px;
-    background: white;
-    border-radius: 24px;
+    background: var(--surface-white);
     border: 1px solid var(--border);
-    text-align: center;
-    transition: all 0.3s;
-  }
-  :global(html[data-theme="dark"]) .qr-card {
-    background: #1d1d1f;
-  }
-  .qr-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
-  }
-  .qr-card-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    color: white;
-    margin-bottom: 24px;
-  }
-  .qr-card-icon :global([data-lucide]) {
-    width: 22px;
-    height: 22px;
-  }
-  .qr-card:nth-child(1) .qr-card-icon {
-    background: linear-gradient(135deg, #34c759, #30b350);
-  }
-  .qr-card:nth-child(2) .qr-card-icon {
-    background: linear-gradient(135deg, #0071e3, #5ac8fa);
-  }
-  .qr-card:nth-child(3) .qr-card-icon {
-    background: linear-gradient(135deg, #ff2d55, #ff375f);
+    border-radius: 16px;
+    padding: 26px 22px 28px;
   }
   .qr-card img {
     width: 100%;
-    max-width: 240px;
+    max-width: 200px;
     aspect-ratio: 1;
-    margin: 0 auto 20px;
+    margin: 0 auto 16px;
     display: block;
-    border-radius: 14px;
+    border-radius: 10px;
     object-fit: contain;
   }
   .qr-plat {
-    font-size: 19px;
+    font-size: 17px;
     font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 4px;
     color: var(--foreground);
+    margin-bottom: 4px;
   }
   .qr-desc {
     font-size: 13px;
     color: var(--muted);
+    line-height: 1.5;
   }
 </style>
 

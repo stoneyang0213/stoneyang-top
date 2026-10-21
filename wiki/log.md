@@ -4,6 +4,175 @@
 
 ---
 
+## 2026-09-06(收尾)| 真相:那不是"核查通知",是 lawyerzhong.cn 新增备案的**驳回原因** · 已重新提交 ✅
+
+### 关键澄清(我前面理解错了一整轮)
+stoneyang 最初转述的那段管局三条要求,**没有来源上下文**,我按"独立的核查整改工单"处理,
+花了一轮教他"去腾讯云备案系统找工单回复",还拟了整改回复稿。他截图后真相才出来:
+
+**那是他提交 `lawyerzhong.cn` 新增网站备案后,腾讯云/管局给的驳回原因** ——
+"你单位名下已备案的 www.stoneyang.top 打不开,先弄好再说"。腾讯云工作人员说的
+"要备案 lawyerzhong 得先把 stoneyang.top 备案上去",指的就是这个前置条件。
+
+→ **不需要发任何回复**,整改做完直接在驳回页面点「提交审核」重新提交即可。整改回复稿作废
+(留着备用:第二段列的经营范围对应关系,备案专员来电时能直接念)。
+
+**教训**:收到转述的外部通知/报错,**先要来源截图再设计处理流程**。没有界面上下文时,
+"这段文字是什么流程里的哪一步"是猜的,猜错就是整轮返工。
+
+### 状态
+- 已点「提交审核」重新提交 lawyerzhong.cn 的新增备案(2026-09-06)
+- stoneyang.top 三条驳回要求全部满足:可访问(HTTPS)/ 页脚备案号+工信部链接 / 内容合经营范围
+- 律师站备注写得稳:定位派加为技术服务方,明确否认在线法律咨询和收费
+  (正是 `case-zhong/备案执行步骤_东莞派加_20260826.md` §4 担心的点)
+
+### 审核期纪律(1~3 周,别手贱)
+- **stoneyang.top 必须全程保持可访问** —— 审核期别动服务器、别改 DNS、别停 nginx
+- **管局会打网站负责人手机核实**,陌生号码必接(他自己文档 §7 记的坑)
+- `zhong.stoneyang.top` **保持下线到备案通过** —— 审核期挂着律师内容风险更大。
+  代价:钟律师看不了预览稿,**要跟他打招呼**
+- 备案通过后三件事(见 `case-zhong/备案执行步骤` §8):页脚填 lawyerzhong.cn 备案号 /
+  公安联网备案(30 日内)/ 提醒钟律师向律所报备(5 个工作日内)
+
+---
+
+## 2026-09-06(第三场)| 站点定位从「个人 IP」PIVOT 成「公司官网」✅
+
+stoneyang 拍板:**以公司形式对外展示**,去掉个人简历、"我亲手造的东西"等个人化内容;
+产品收敛为 IP 自媒体产品 / GEO / FDE 三个方向;**页面简洁、少跳转**。
+
+### IA 变更(4 页 → 2 个内容页)
+```
+/            首页(6 段:HERO / 痛点 / 方法三步 / 业务方向 / 关于我们 / 联系)
+/products    三个方向的详细说明(唯一一次跳转)
+/search /404 保留
+✗ /about     停用(_about.astro)—— 个人简历
+✗ /projects  停用(_projects.astro)—— 个人开源作品墙,且有 [[待定]] 占位符没填
+```
+导航改全锚点:方法 · 业务 · 关于 · 联系(`/#method` `/#services` `/#about-us` `/#contact`)
+
+### 去个人化(逐条替换,不是删了事)
+- 第 4 段「先看我**亲手造**的东西」(14本书Wiki / Career Compass / 税务工作台 / 飞书数字员工)
+  → **「三个方向,一条主线」**三张卡
+- 第 5 段「我是谁 / 凭什么信」「一个把 AI 当手艺练的**创业者**」(浙大创客班 / 三顶帽子 / 一人公司)
+  → **「一家把 AI 当手艺做的技术公司」**(公司/团队/做事方式三块)
+- Header logo `stoneyang · AI 转型架构` → `派加科技 · AI 落地交付`
+- HERO eyebrow `AI 企业转型架构设计师` → `东莞派加科技有限公司`;全文"我"→"我们"
+- 联系区「个人微信」→「业务咨询」;公众号 desc 去掉"一人公司"
+- `constants.ts` SOCIALS 删掉个人 GitHub(`stoneyang0213`),只留邮件
+- `config.ts` author/title/desc 全部公司化
+- **验证**:线上扫 8 个个人化关键词(亲手造/我是谁/浙大/一人公司/三顶帽子/创业者/个人微信/stoneyang0213)**全部 0 命中**
+
+### 三个方向的文案(按真实成熟度写,没做到的不写)
+| 方向 | 标签 | 依据 |
+|---|---|---|
+| GEO | 已有客户项目 | `geo-research` 有方法论+行业报告+4 个 case,钟律师那单有合同 |
+| IP 自媒体产品 | 打磨中 | vibe-video-factory 三件 PoC 跑通;feishu-video-factory 还卡 Task0 |
+| FDE 交付工程 | 交付工程(**无案例**) | KODEC 没成交、观猹是共学营作业不是客户、数字员工是备课库 → **不编案例** |
+
+GEO / FDE 都配了中文人话解释(Generative Engine Optimization / Forward Deployed Engineer)。
+`/products` 每个方向加 3 条做法要点 + 一行真实状态。
+
+### 视觉修复(截图才发现,HTML 检查看不出来)
+`/products` 是 6/26 warm-editorial 改版**漏掉的页面**,还留着旧 Apple 蓝:
+- `.products-h1 .accent` 蓝紫渐变 `#0071e3→#5856d6` → `var(--accent)` 珊瑚
+- `.product-os` 卡蓝紫光晕 + `#000` → 珊瑚光晕 + `var(--bg-dark)` 暖墨
+- `.product-reading` 橙红渐变 → `var(--surface-card)` 暖卡底
+- 首页业务段原本 4 张卡(含"陆续补充"留白卡),3 列布局排成 3+1 → 去掉留白卡,整齐一行
+
+**教训**:改完只 grep HTML 不够,`.reveal-stagger` 默认 `opacity:0`,截图不滚动会全白;
+验证布局用 `$B js "document.querySelectorAll('.reveal,.reveal-stagger').forEach(e=>e.classList.add('in-view'))"`
+强制显示再截图,比滚动可靠。
+
+### 待 stoneyang 确认的文案事实
+- GEO 卡写的「已在真实客户项目中落地」—— 依据是 case-zhong 有合同,他要确认这个说法的分寸
+- 关于我们「技术、法律、供应链背景的成员组成交付团队」—— 原文是"律所、顺丰背景",
+  我改成不点名第三方公司(拿别家品牌背书有风险),他要确认表述是否属实
+
+---
+
+## 2026-09-06(下半场)| DNS 切换完成 + HTTPS + 内容合规改造 ✅ 只差发整改回复
+
+### DNS 彻底搬回阿里云(Cloudflare 出局)
+- stoneyang 拒绝"CF 灰云"折中,拍定 NS 搬回阿里云。发现阿里云侧**早有一套 8 条记录**(此前因 NS 在 CF 而全部不生效)
+- **实测发现 `api` / `www` / `@` 三条不在阿里云** —— 直接切 NS 会让 api 站当场挂掉。补齐后才切
+- **可复用手艺:切 NS 前的预检**。直接向目标 NS 查询,不用等生效就能验证配置:
+  `dig +short @dns23.hichina.com www.stoneyang.top A`(两台 NS 都要查)
+- NS `christian/gracie.ns.cloudflare.com` → `dns23/dns24.hichina.com`;注册局同步比官方说的 24-48h 快得多(约 10 分钟)
+- HTTPS:`sudo certbot --nginx -d stoneyang.top -d www.stoneyang.top --redirect`,证书至 2026-12-07,自动续期已配
+
+### 营业执照到手 → 内容合规改造(管局第 1 条"内容符合经营范围")
+东莞派加科技有限公司 · 91441900MAE6JRRL9H · 经营范围覆盖三个新方向:
+- IP 自媒体工具 → 软件开发 / 人工智能应用软件开发
+- GEO → 网络技术服务 / 数字技术服务 / 技术推广
+- FDE → 信息系统集成服务 / 人工智能行业应用系统集成服务 / 信息技术咨询服务
+
+**唯一风险点是"课程"**:执照里培训类带条件("不含教育培训、职业技能培训等需取得许可的培训"),
+而教育在工信部前置审批目录内。改动:
+- `products/index.astro` 改为三方向卡片(GEO / FDE 都配中文人话解释),旧的"一人公司方法论产品"叙事作废
+- `products/ai-reading.astro` / `agent-os.astro` **改名加 `_` 前缀移出构建**(Astro 忽略 `_` 开头文件,**文件未删,可逆**)
+- `about.astro`:"AI 教育从业者:AI 阅读课程是我第一条产品线" → 改为指向三方向;meta description "AI 教育" → "AI 落地"
+- `Footer.astro` 补 **东莞派加科技有限公司** —— 管局核查"网站与备案主体对应"的直接证据,原来全站没有这五个字
+- **保留**两处含"课程/培训"的否定语境文字(首页"买了一圈 AI 工具和课程…"、about「✗ 不做什么」里的"营销培训者/AI 教育专家(自封的那种)"),删掉反而失真
+- 建了风险词扫描习惯:`for w in 课程 培训 招生 学员 试听 教育; do grep -l "$w" dist/**/*.html; done`
+
+### 律师站 zhong.stoneyang.top 核查期下线(stoneyang 拍板)
+- 冲突点:`case-zhong/备案执行步骤_东莞派加_20260826.md` §4 早已预判"信息科技公司主体 + 律师执业内容"有驳回风险,
+  但那份文档假设 stoneyang.top 平静;**现在它正被核查**,子域挂第三方专业服务内容是额外暴露面
+- 处理:`sudo unlink /etc/nginx/sites-enabled/zhong.stoneyang.top`(**配置本体 + `/var/www/lawyerzhong` 都保留**)
+- 恢复:`sudo ln -s /etc/nginx/sites-available/zhong.stoneyang.top /etc/nginx/sites-enabled/ && sudo nginx -t && sudo systemctl reload nginx`
+- 验证:请求落 nginx default,「钟维国」字样出现 0 次
+- ⚠️ **要通知钟律师**:预览站暂时看不了,改稿节奏受影响
+
+### 验证结果(全绿)
+主站 4 页 200 / 旧产品页 404 / 律师内容 0 命中 / 页脚三要素齐 / api 站未受影响 / hermes active
+
+### 待办
+- **发整改回复**(回复稿已拟好,在会话里;发前 stoneyang 自查每句是否属实)
+- 三个 Vercel 子域(show / truelove / lianai)仍暂停中,核查过后再定
+- 产品细节 stoneyang 后补,补了再迭代产品页(现在是"最低限度过审"版本)
+- 仍未 commit(工作区混着 6/26 B2B 改版未提交改动)
+
+---
+
+## 2026-09-06 | ICP 备案整改 · 部署迁出 Cloudflare Pages → 腾讯云 VPS ⏸ 卡 DNS(待 stoneyang 手动)
+
+管局通知:已备案网站 `www.stoneyang.top` 无法访问,要求 ①开站且内容合经营范围 ②首页底部放备案号并链到 beian.miit.gov.cn ③不用就注销。
+
+### 根因(DNS 实测,不是代码问题)
+- `www.stoneyang.top` → NXDOMAIN;根域 `stoneyang.top` → 只有 SOA,无 A 记录
+- 自定义域从来没绑成(呼应 2026-04-25 log "自定义域还没绑")
+- 域名链路三方分工本次才摸清:**阿里云**=注册商 / **Cloudflare**=解析商(NS 指 `christian`+`gracie.ns.cloudflare.com`,CF Pages 时期留下)/ **腾讯云 VPS 124.220.226.22**=服务器 **且是备案接入商**
+
+### 决策:部署迁出 CF Pages,全量落腾讯云 VPS
+- 理由:大陆 ICP 备案 + 境外托管 = 接入信息不符,会招二次整改/注销;且 CF 国内访问不稳,管局审核那一刻打不开概率高
+- stoneyang 追问"域名阿里云+服务器腾讯云,为什么还要碰 Cloudflare" → 拒绝"CF 灰云 DNS only"折中方案,拍定 **NS 一并搬回阿里云**,Cloudflare 彻底出局
+- **教训**:解释 DNS 必须先分清"注册商 / 解析商 / 服务器"三个角色,直接说"去 Cloudflare 加记录"会让人莫名其妙
+
+### 已完成并验证
+- `src/components/Footer.astro` 末尾加备案号 `粤ICP备2026059126号` + `https://beian.miit.gov.cn/` 外链;`npm run build` 通过,8 个页面全含
+- dist 打包上传 VPS `/var/www/stoneyang-top`(2.5M,属主 www-data)
+- 新建 `/etc/nginx/sites-available/stoneyang.top`(server_name 含根域+www,照抄 zhong 站的 Astro directory-format `try_files`),`nginx -t` 通过 + reload
+- 回环验证:`Host: www.stoneyang.top` → **200**,页面含 `ICP备2026059126号` + `beian.miit.gov.cn/`
+- 未误伤既有服务:`hermes-gateway` active / api 站 301(自身 https 跳转)/ zhong 站(律师站)200
+- DNS 区域全量扫描:**只有 `api` + `zhong` 两条 A 记录**,根域无 A/MX/TXT/CAA(无邮箱 → 搬家零风险;CAA 空 → certbot 不会被拦)
+
+### 待办(卡 stoneyang 手动,顺序不能反)
+1. 阿里云云解析先建 4 条 A:`@` / `www` / `api` / `zhong` → `124.220.226.22`
+2. **再**改 NS 回阿里云(顺序反了 api + 律师站会断)
+3. 生效后 Claude 收尾:certbot 签 HTTPS + 外网按管局视角实测 + 写整改回复
+
+### 待 stoneyang 确认的两个事实
+- **备案号后缀**:照抄的是他转述的 `粤ICP备2026059126号`,**未核**。网站备案号通常带 `-1`,不带的是主体号,写错整改白跑一轮
+- **营业执照经营范围**:管局第 1 条要"内容符合经营范围",首页定位"AI 企业转型架构设计师",执照没有信息技术服务/技术咨询类表述就会卡
+
+### 没做的
+- **未 commit**:工作区还混着 2026-06-26 B2B 改版的未提交改动,不替 stoneyang 打包提交
+- HTTPS:certbot 需解析生效后才能签,留下次
+- CF Pages 项目 / Cloudflare zone:先留着当保险,稳定一周后再清理
+
+---
+
 ## 2026-05-13 | 多产品中枢架构 v0 · 阶段 1+2+3(P0)完成 ✅
 
 stoneyang 主动发起,从"主题阅读挂哪里 / 子站 vs 路由"局部问题展开,经一轮 reframe 升级为 **stoneyang.top 多产品中枢架构** 元决策。

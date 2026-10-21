@@ -32,3 +32,4 @@ preview-vue/
 
 # git worktree workspace(独立 working tree,不入主仓)
 .worktrees/
+.gstack/

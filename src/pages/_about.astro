@@ -5,7 +5,7 @@ import Footer from "@/components/Footer.astro";
 
 const title = "我是谁 · stone杨";
 const description =
-  "stone杨,一个跑在一人公司模式里的创业实践者。产品经理 / 代码开发 / 自媒体创作者三顶帽子切换,把创业和 AI 教育都做到极简。";
+  "stone杨,一个跑在一人公司模式里的创业实践者。产品经理 / 代码开发 / 自媒体创作者三顶帽子切换,把创业和 AI 落地都做到极简。";
 ---
 
 <Layout title={`${title} | stone杨`} description={description}>
@@ -109,11 +109,8 @@ const description =
             <div class="scope-badge scope-yes">✓ 做什么</div>
             <ul class="scope-list">
               <li>一人公司创业实践者(AI 时代的新形态)</li>
-              <li>AI 教育从业者:
-                <a href="/products/ai-reading">AI 阅读课程</a> 是我第一条产品线
-              </li>
-              <li>
-                自用的 <a href="/products/agent-os">Agent OS</a> 本身作为 demo 公开
+              <li>AI 落地的技术服务与交付:
+                <a href="/products">IP 自媒体工具 · GEO · FDE</a> 三个方向
               </li>
               <li>公众号 / 小红书 / 视频号 三平台输出内容</li>
             </ul>
@@ -237,10 +234,7 @@ const description =
     margin-bottom: 24px;
   }
   .about-h1 .accent {
-    background: linear-gradient(135deg, #0071e3 0%, #5856d6 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent);
   }
 
   /* ===== Three hats ===== */
@@ -259,13 +253,13 @@ const description =
     height: 28px;
   }
   .hat-icon-pm {
-    background: linear-gradient(135deg, #0071e3, #5ac8fa);
+    background: var(--report-coral);
   }
   .hat-icon-dev {
-    background: linear-gradient(135deg, #34c759, #30b350);
+    background: var(--report-teal);
   }
   .hat-icon-creator {
-    background: linear-gradient(135deg, #ff9500, #ff2d55);
+    background: var(--report-amber);
   }
   .hat-title {
     font-size: 22px;
