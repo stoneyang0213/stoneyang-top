@@ -1,0 +1,70 @@
+---
+import Studio from "@/layouts/Studio.astro";
+import { PROFILE, WORKS } from "@/data/works";
+---
+
+<Studio title={`关于 · ${PROFILE.name}`} description={PROFILE.oneLiner} active="about">
+  <article class="prose">
+    <h2>关于我</h2>
+    <p>
+      我是 stoneyang，一人公司创业者。底色是创业者，三顶帽子来回切换：产品经理、写代码的人、写公众号的人。
+    </p>
+    <p>
+      我在意的不是用 AI 把事情做得更快，而是跟 AI 一起，把以前一个人根本做不成的事做成。这里放的每一件作品，都是这样做出来的；有的在服务客户，有的开源了，有的还只是我自己每天在用。
+    </p>
+    <p>
+      作品以 {PROFILE.company} 的名义出品——那是我的一人公司。
+    </p>
+
+    <h2>按问题找作品</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>作品</th>
+            <th>解决什么问题</th>
+            <th>常见替代</th>
+            <th>不同在哪</th>
+            <th>价格</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            WORKS.map(w => (
+              <tr>
+                <td>
+                  {w.link?.startsWith("http") ? (
+                    <a href={w.link} target="_blank" rel="noopener">{w.name}</a>
+                  ) : (
+                    <a href={`/#${w.slug}`}>{w.name}</a>
+                  )}
+                </td>
+                <td>{w.problem}</td>
+                <td>{w.alternatives}</td>
+                <td>{w.differs}</td>
+                <td>{w.price}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="contact">找到我</h2>
+    <ul>
+      <li>GitHub：<a href={PROFILE.github} target="_blank" rel="noopener">stoneyang0213</a></li>
+      <li>想做 AI 能见度体检，或者想聊聊合作：扫下面左边的微信</li>
+      <li>文章更新在公众号：扫下面右边</li>
+    </ul>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:12px">
+      <figure style="margin:0;text-align:center">
+        <img src="/qr-wechat.png" alt="微信二维码" width="140" height="140" style="border-radius:6px" />
+        <figcaption style="font-size:13px;color:var(--muted)">微信</figcaption>
+      </figure>
+      <figure style="margin:0;text-align:center">
+        <img src="/qr-gongzhonghao.png" alt="公众号二维码" width="140" height="140" style="border-radius:6px" />
+        <figcaption style="font-size:13px;color:var(--muted)">公众号</figcaption>
+      </figure>
+    </div>
+  </article>
+</Studio>

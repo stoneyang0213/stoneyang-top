@@ -1,0 +1,219 @@
+---
+// 作品站布局：学 tw93.fun 的克制——一条深色横幅、一列文字、楷体、没有卡片和图标。
+import { PROFILE, WORKS } from "@/data/works";
+
+interface Props {
+  title: string;
+  description: string;
+  active?: "home" | "about";
+}
+
+const { title, description, active = "home" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${PROFILE.site}/#person`,
+      name: PROFILE.name,
+      url: PROFILE.site,
+      description: PROFILE.oneLiner,
+      sameAs: [PROFILE.github],
+      worksFor: { "@id": `${PROFILE.site}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${PROFILE.site}/#organization`,
+      name: PROFILE.company,
+      url: PROFILE.site,
+      founder: { "@id": `${PROFILE.site}/#person` },
+    },
+    {
+      "@type": "ItemList",
+      name: "作品",
+      itemListElement: WORKS.map((w, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: w.name,
+          description: w.summary,
+          creator: { "@id": `${PROFILE.site}/#person` },
+          ...(w.link?.startsWith("http") ? { url: w.link } : {}),
+        },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown（给 AI 读）" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="theme-color" content="#24292f" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style is:global>
+      :root {
+        --bg: #fbfaf7;
+        --ink: rgba(36, 41, 47, 0.9);
+        --muted: rgba(36, 41, 47, 0.55);
+        --line: #ece9e2;
+        --band: #24292f;
+        --band-ink: #f3ebdb;
+        --mark: #b4532a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1d21;
+          --ink: rgba(236, 232, 224, 0.88);
+          --muted: rgba(236, 232, 224, 0.5);
+          --line: #2c2f35;
+          --band: #111315;
+          --mark: #e0956b;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "LXGW WenKai Screen", "TsangerJinKai02", "STKaiti", "KaiTi", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.8;
+        letter-spacing: 0.5px;
+        -webkit-text-size-adjust: 100%;
+      }
+      a { color: inherit; text-decoration: none; }
+      ::selection { background: rgba(180, 83, 42, 0.18); }
+
+      .nav {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 18px 16px;
+        display: flex;
+        gap: 22px;
+        align-items: baseline;
+        font-size: 15px;
+      }
+      .nav .brand { font-size: 19px; font-weight: 600; margin-right: auto; }
+      .nav a { color: var(--muted); }
+      .nav a:hover, .nav a.on, .nav .brand { color: var(--ink); }
+
+      .band {
+        background: var(--band);
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .band svg { width: 100%; height: 200px; }
+      .band text { fill: var(--band-ink); font-family: inherit; }
+      .band .draw {
+        stroke: var(--band-ink);
+        stroke-width: 0.6;
+        fill: transparent;
+        stroke-dasharray: 900;
+        stroke-dashoffset: 900;
+        animation: write 2.4s ease forwards, fill 0.8s ease 1.8s forwards;
+      }
+      @keyframes write { to { stroke-dashoffset: 0; } }
+      @keyframes fill { to { fill: var(--band-ink); } }
+      @media (prefers-reduced-motion: reduce) {
+        .band .draw { animation: none; fill: var(--band-ink); stroke-dashoffset: 0; }
+      }
+
+      main { max-width: 760px; margin: 0 auto; padding: 36px 16px 24px; }
+      .intro { font-size: 17px; margin: 0 0 8px; }
+      .intro-sub { color: var(--muted); font-size: 14px; margin: 0 0 40px; }
+
+      h2.section {
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--muted);
+        letter-spacing: 2px;
+        margin: 48px 0 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .entry { display: block; padding: 18px 0; border-bottom: 1px dashed var(--line); }
+      .entry:last-child { border-bottom: 0; }
+      .entry h3 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
+      .entry .meta { color: var(--mark); margin-right: 4px; }
+      .entry p { margin: 0; }
+      .entry .more { color: var(--muted); font-size: 15px; margin-top: 6px; }
+      .entry .go { font-size: 14px; color: var(--mark); margin-top: 6px; display: inline-block; }
+      a.entry:hover h3 { color: var(--mark); }
+
+      .prose h2 { font-size: 22px; margin: 40px 0 12px; }
+      .prose p, .prose li { margin: 0 0 10px; }
+      .prose a { border-bottom: 1px solid var(--line); }
+      .prose a:hover { color: var(--mark); border-color: var(--mark); }
+      .table-wrap { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+      table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; line-height: 1.6; }
+      th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+      th { font-weight: 600; background: rgba(127, 127, 127, 0.06); }
+
+      footer {
+        max-width: 760px;
+        margin: 40px auto 0;
+        padding: 20px 16px 36px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+      }
+      footer a:hover { color: var(--ink); }
+      @media (max-width: 520px) {
+        .nav { gap: 14px; }
+        .band, .band svg { height: 150px; }
+        .entry h3 { font-size: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="brand" href="/">{PROFILE.name}</a>
+      <a href="/#works" class:list={{ on: active === "home" }}>作品</a>
+      <a href="/#writing">文章</a>
+      <a href="/about" class:list={{ on: active === "about" }}>关于</a>
+      <a href={PROFILE.github} target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="band" aria-hidden="true">
+      <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet">
+        <text class="draw" x="400" y="112" text-anchor="middle" font-size="40" letter-spacing="6">{PROFILE.tagline}</text>
+      </svg>
+    </div>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <span>© {new Date().getFullYear()} {PROFILE.name} · {PROFILE.company}</span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">{PROFILE.icp}</a>
+      <a href="/index.md">给 AI 读的版本</a>
+    </footer>
+  </body>
+</html>
