@@ -4,7 +4,7 @@
 export const PROFILE = {
   name: "stoneyang@opc",
   short: "stoneyang",
-  tagline: "宁可做错，不要空想。",
+  tagline: ["不诱于誉，不恐于诽，", "率道而行，端然正己。"],
   oneLiner: "AI 时代的一线实践者。读进来、想清楚、说出去、做成工具——在阅读、内容、教育和产品之间来回走。",
   site: "https://stoneyang.top",
   icp: "粤ICP备2026059126号",

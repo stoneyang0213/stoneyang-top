@@ -16,7 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
   { key: "home", label: "文章", href: "/" },
-  { key: "weekly", label: "Weekly", href: "/weekly" },
+  { key: "weekly", label: "周刊", href: "/weekly" },
   { key: "products", label: "产品", href: "/products" },
   { key: "education", label: "创新教育", href: "/education" },
   { key: "about", label: "关于我", href: "/about" },
@@ -95,11 +95,12 @@ const jsonLd = {
 
       .band { background: var(--band); color: var(--band-ink); }
       .band .wrap { padding-block: 46px 40px; }
-      .band .slogan { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 6vw, 46px); letter-spacing: 6px; margin: 0; line-height: 1.3; }
-      .band .slogan span { display: inline-block; animation: ink 0.5s ease both; }
+      .band .slogan { font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 5.6vw, 40px); letter-spacing: 6px; margin: 0; line-height: 1.3; }
+      .band .slogan .row { display: block; }
+      .band .slogan .row span { display: inline-block; animation: ink 0.5s ease both; }
       @keyframes ink { from { opacity: 0; transform: translateY(8px); } }
       .band .sig { font-family: var(--mono); font-size: 13px; opacity: 0.6; margin-top: 14px; letter-spacing: 1px; }
-      @media (prefers-reduced-motion: reduce) { .band .slogan span { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { .band .slogan .row span { animation: none; } }
 
       main { padding-block: 28px 0; }
       .page-head h1 { font-family: var(--serif); font-size: 28px; margin: 12px 0 4px; }
@@ -154,7 +155,11 @@ const jsonLd = {
         <header class="band">
           <div class="wrap">
             <p class="slogan">
-              {[...PROFILE.tagline].map((c, i) => <span style={`animation-delay:${i * 90}ms`}>{c}</span>)}
+              {PROFILE.tagline.map((line, row) => (
+                <span class="row">
+                  {[...line].map((c, i) => <span style={`animation-delay:${(row * line.length + i) * 70}ms`}>{c}</span>)}
+                </span>
+              ))}
             </p>
             <div class="sig">阅读 · 内容 · 教育 · 产品</div>
           </div>

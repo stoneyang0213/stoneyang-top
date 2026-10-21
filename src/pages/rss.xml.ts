@@ -9,7 +9,7 @@ export function GET(context: APIContext) {
     site: context.site!,
     items: [
       ...ARTICLES.map(a => ({ title: a.title, link: a.link, pubDate: new Date(a.date), description: a.summary })),
-      ...WEEKLY.map(w => ({ title: `Weekly 第 ${w.no} 期 · ${w.title}`, link: w.link, pubDate: new Date(w.date) })),
+      ...WEEKLY.map(w => ({ title: `周刊第 ${w.no} 期 · ${w.title}`, link: w.link, pubDate: new Date(w.date) })),
     ],
   });
 }
