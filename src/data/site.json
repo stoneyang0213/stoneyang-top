@@ -82,23 +82,5 @@
       "summary": "7 天把 14 本讲阅读方法的书读成一张 wiki，全过程公开。",
       "link": "https://github.com/stoneyang0213/karpathy-mit-reading-wiki"
     }
-  ],
-  "education": [
-    {
-      "name": "信息",
-      "note": "未来教育正在发生什么"
-    },
-    {
-      "name": "工程",
-      "note": "把学习做成一套能跑的系统"
-    },
-    {
-      "name": "课程",
-      "note": "拿来就能上的学习路径"
-    },
-    {
-      "name": "方法",
-      "note": "AI 时代怎么学、怎么教"
-    }
   ]
 }

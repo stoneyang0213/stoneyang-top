@@ -1,4 +1,6 @@
-// 周刊：src/content/weekly/<期号>.md，frontmatter 见 Issue。cover 放 public/weekly/ 下。
+// 周刊：src/content/weekly/<期号>.md，frontmatter 见 Issue。
+import { MOCK } from "./mock";
+
 export interface Issue {
   no: number;
   title: string;
@@ -10,8 +12,10 @@ export interface Issue {
   Content: any;
 }
 
-const modules = import.meta.glob<any>("../content/weekly/*.md", { eager: true });
+const real = import.meta.glob<any>("../content/weekly/*.md", { eager: true });
+const mock = MOCK ? import.meta.glob<any>("../content-mock/weekly/*.md", { eager: true }) : {};
 
-export const ISSUES: Issue[] = Object.values(modules)
-  .map(m => ({ ...m.frontmatter, Content: m.Content }))
-  .sort((a, b) => b.no - a.no);
+const byNo = new Map<number, Issue>();
+for (const m of [...Object.values(real), ...Object.values(mock)]) byNo.set(m.frontmatter.no, { ...m.frontmatter, Content: m.Content });
+
+export const ISSUES: Issue[] = [...byNo.values()].sort((a, b) => b.no - a.no);

@@ -13,6 +13,7 @@ const ADMIN_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(ADMIN_DIR, "..");
 const POSTS_DIR = path.join(ROOT, "src/content/posts");
 const WEEKLY_DIR = path.join(ROOT, "src/content/weekly");
+const EDU_DIR = path.join(ROOT, "src/content/education");
 const SITE_JSON = path.join(ROOT, "src/data/site.json");
 const UPLOAD_DIR = path.join(ROOT, "public/uploads");
 const TRASH_DIR = path.join(ADMIN_DIR, "trash");
@@ -255,12 +256,41 @@ async function handle(req, res) {
     }
   }
 
+  // 创新教育
+  if (p === "/admin/api/education" && req.method === "GET") {
+    const list = await listDir(EDU_DIR, f => ({ slug: f.replace(/\.md$/, "") }));
+    return send(res, 200, list.sort((a, b) => (a.order || 0) - (b.order || 0)));
+  }
+  m = p.match(/^\/admin\/api\/education\/([^/]+)$/);
+  if (m) {
+    const slug = decodeURIComponent(m[1]);
+    if (!SLUG.test(slug)) return send(res, 400, { error: "网址名只能用小写字母、数字和横线" });
+    const file = path.join(EDU_DIR, `${slug}.md`);
+    if (req.method === "GET") {
+      if (!existsSync(file)) return send(res, 404, { error: "没有这一栏" });
+      const { data, body } = parseMd(await fs.readFile(file, "utf8"));
+      return send(res, 200, { slug, ...data, body });
+    }
+    if (req.method === "PUT") {
+      const b = await readBody(req);
+      if (!str(b.title)) return send(res, 400, { error: "标题不能为空" });
+      const order = Number.isFinite(Number(b.order)) ? Number(b.order) : 99;
+      await fs.mkdir(EDU_DIR, { recursive: true });
+      await fs.writeFile(file, toMd({ title: str(b.title, 100), note: str(b.note, 300), order }, b.body));
+      return send(res, 200, { ok: true });
+    }
+    if (req.method === "DELETE") {
+      if (existsSync(file)) await toTrash(file);
+      return send(res, 200, { ok: true });
+    }
+  }
+
   // 站点信息
   if (p === "/admin/api/site") {
     if (req.method === "GET") return send(res, 200, JSON.parse(await fs.readFile(SITE_JSON, "utf8")));
     if (req.method === "PUT") {
       const b = await readBody(req, 1024 * 1024);
-      for (const k of ["profile", "channels", "products", "ossTools", "education"]) {
+      for (const k of ["profile", "channels", "products", "ossTools"]) {
         if (!(k in b)) return send(res, 400, { error: `缺少 ${k}` });
       }
       if (!Array.isArray(b.products) || b.products.some(x => !SLUG.test(x.slug || ""))) {

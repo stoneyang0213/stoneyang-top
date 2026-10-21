@@ -87,6 +87,7 @@
       <nav>
         <button data-tab="posts">文章</button>
         <button data-tab="weekly">周刊</button>
+        <button data-tab="education">创新教育</button>
         <button data-tab="site">站点信息</button>
         <button data-tab="publish">发布</button>
         <button id="logout">退出</button>
@@ -161,6 +162,7 @@ async function render() {
   try {
     if (tab === "posts") id !== undefined ? await postEditor(v, id) : await postList(v);
     else if (tab === "weekly") id !== undefined ? await weeklyEditor(v, id) : await weeklyList(v);
+    else if (tab === "education") id !== undefined ? await eduEditor(v, id) : await eduList(v);
     else if (tab === "site") await siteEditor(v);
     else if (tab === "publish") publishView(v);
   } catch (err) { v.innerHTML = `<div class="card">${esc(err.message)}</div>`; }
@@ -270,6 +272,48 @@ async function weeklyEditor(v, id) {
   });
 }
 
+// ---------- 创新教育 ----------
+async function eduList(v) {
+  const list = await api("education");
+  v.innerHTML = `<div class="card">
+    <div class="row"><h2 style="margin:0">创新教育</h2><span class="spacer"></span><a class="btn" href="#education/">新建栏目</a></div>
+    <table class="list" style="margin-top:12px"><tr><th style="width:70px">顺序</th><th>栏目</th></tr>
+    ${list.map(e => `<tr class="item" data-go="education/${esc(e.slug)}"><td>${esc(e.order)}</td><td>${esc(e.title)}<div class="muted">${esc(e.note)}</div></td></tr>`).join("") || '<tr><td colspan="2" class="muted">还没有栏目</td></tr>'}
+    </table></div>`;
+  v.querySelectorAll("[data-go]").forEach(tr => (tr.onclick = () => (location.hash = tr.dataset.go)));
+}
+
+async function eduEditor(v, slug) {
+  const isNew = !slug;
+  const e = isNew ? { slug: "", title: "", note: "", order: 9, body: "" } : await api("education/" + encodeURIComponent(slug));
+  v.innerHTML = `<div class="card">
+    <div class="row"><h2 style="margin:0">${isNew ? "新建栏目" : "编辑栏目"}</h2><span class="spacer"></span>
+      ${isNew ? "" : '<button class="btn danger" id="del">删除</button>'}
+      <a class="btn ghost" href="#education">返回列表</a><button class="btn" id="save">保存</button></div>
+    <p class="muted" id="unsaved" hidden>有改动还没保存。先点「保存」，或<a href="#" id="discard">放弃改动</a>。</p>
+    <div class="grid3" style="margin-top:16px">
+      <label class="f"><span>栏目名</span><input type="text" id="title" value="${esc(e.title)}" /></label>
+      <label class="f"><span>排第几（数字小的在前）</span><input type="number" id="order" value="${esc(e.order)}" /></label>
+      <label class="f"><span>网址名（小写字母、数字、横线）</span><input type="text" id="slug" value="${esc(e.slug)}" ${isNew ? "" : "disabled"} placeholder="例如 methods" /></label>
+    </div>
+    <label class="f"><span>一句话（列表上显示）</span><input type="text" id="note" value="${esc(e.note)}" /></label>
+    ${editorBlock(e.body)}
+  </div>`;
+  wireEditor(v);
+  $("#save").onclick = async () => {
+    const s = isNew ? $("#slug").value.trim() : slug;
+    try {
+      await api("education/" + encodeURIComponent(s), { method: "PUT", body: { title: $("#title").value, note: $("#note").value, order: $("#order").value, body: $("#body").value } });
+      dirty = false; $("#unsaved").hidden = true; toast("已保存。点「发布」后上线");
+      if (isNew) location.hash = "education/" + s;
+    } catch (err) { toast(err.message, true); }
+  };
+  if (!isNew) $("#del").onclick = () => confirmInline($("#del"), async () => {
+    await api("education/" + encodeURIComponent(slug), { method: "DELETE" });
+    dirty = false; toast("已移到回收站（admin/trash）"); location.hash = "education";
+  });
+}
+
 // ---------- 正文编辑器（左写右看，可上传/粘贴/拖入图片） ----------
 function editorBlock(body) {
   return `<div class="row" style="margin:6px 0 8px"><span class="muted">正文（Markdown：## 小标题，**加粗**，> 引用，- 列表）</span><span class="spacer"></span>
@@ -333,7 +377,6 @@ const SCHEMA = {
   channels: { title: "渠道（关于我页面）", fields: [["name", "平台"], ["handle", "账号名"], ["link", "链接（可空）"], ["qr", "二维码图片（可空）", "img"]] },
   products: { title: "产品", fields: [["slug", "网址名"], ["name", "名称"], ["status", "状态", ["服务中", "在做"]], ["summary", "一句话", "area"], ["detail", "详细介绍", "area"], ["why", "为什么做", "area"], ["link", "按钮链接（可空）"], ["linkLabel", "按钮文字（可空）"]] },
   ossTools: { title: "开源小工具", fields: [["name", "名称（也是网址名）"], ["summary", "一句话", "area"], ["link", "GitHub 链接"]] },
-  education: { title: "创新教育", fields: [["name", "栏目"], ["note", "一句话"]] },
 };
 async function siteEditor(v) {
   const site = await api("site");
@@ -359,7 +402,7 @@ async function siteEditor(v) {
   v.querySelectorAll("[data-add]").forEach(b => (b.onclick = () => { const k = b.dataset.add; drawRows(k, [...readRows(k), {}]); dirty = true; }));
   v.addEventListener("input", () => (dirty = true));
   $("#save").onclick = async () => {
-    const body = { profile: {}, channels: readRows("channels"), products: readRows("products"), ossTools: readRows("ossTools"), education: readRows("education") };
+    const body = { profile: {}, channels: readRows("channels"), products: readRows("products"), ossTools: readRows("ossTools") };
     v.querySelectorAll("[data-p]").forEach(el => (body.profile[el.dataset.p] = el.value.trim()));
     body.profile.about = body.profile.about.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
     try { await api("site", { method: "PUT", body }); dirty = false; $("#unsaved").hidden = true; toast("已保存。点「发布」后上线"); } catch (err) { toast(err.message, true); }

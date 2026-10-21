@@ -37,13 +37,7 @@ export interface OssTool {
   link: string;
 }
 
-export interface EducationItem {
-  name: string;
-  note: string;
-}
-
 export const PROFILE: Profile = site.profile;
 export const CHANNELS: Channel[] = site.channels;
 export const PRODUCTS: Product[] = site.products as Product[];
 export const OSS_TOOLS: OssTool[] = site.ossTools;
-export const EDUCATION: EducationItem[] = site.education;

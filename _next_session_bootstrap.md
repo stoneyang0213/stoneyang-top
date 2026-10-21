@@ -5,7 +5,8 @@
 - 栏目：文章 · 周刊 · 产品 · 创新教育 · 关于我。文章/周刊都两层（列表 → 站内详情），详情底部 Read More 接下一篇，不外链公众号。
 - 内容 SSOT：`src/content/posts/*.md`、`src/content/weekly/<期号>.md`、`src/data/site.json`、`public/uploads/`。
 - 后台：`admin/`（零依赖 Node），`npm run admin:password` 设密码 → `npm run admin` → http://127.0.0.1:4400/admin。说明见 `admin/README.md`。测试脚本思路：28 项接口测试全过。
-- 离线看样：`previews/stoneyang-site-preview.html`（`node scripts/build-preview.mjs` 重新生成）。
+- 离线看样：`previews/网站样板/index.html`（多文件、相对路径、不靠脚本；`node scripts/build-preview.mjs`）+ `previews/后台样板.html`（后台界面+页面内模拟数据；`node scripts/build-admin-demo.mjs`）+ `previews/样板截图/`。示例内容只在 `src/content-mock/` 和 `mock-assets/`，正式构建不带。
+- 创新教育已改为内容集合 `src/content/education/*.md`（列表→详情），后台有对应栏目；四栏目正式内容目前只有「在挖」一句。
 - 旧公司版页面加了 `_` 前缀留存（`_index-company.astro`、`products/_index.astro`）。
 
 ## 下一步（等 stoneyang 点头再做，属对外操作）

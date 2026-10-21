@@ -1,0 +1,31 @@
+---
+import Studio from "@/layouts/Studio.astro";
+import { PROFILE } from "@/data/works";
+import { EDUCATION, type EduItem } from "@/utils/education";
+
+export function getStaticPaths() {
+  return EDUCATION.map((e, i) => ({ params: { slug: e.slug }, props: { item: e, next: EDUCATION[(i + 1) % EDUCATION.length] } }));
+}
+
+const { item, next } = Astro.props as { item: EduItem; next: EduItem };
+const { Content } = item;
+---
+
+<Studio title={`${item.title} · 创新教育 · ${PROFILE.short}`} description={item.note} active="education">
+  <article class="hentry page">
+    <h1 class="entry-title">{item.title}</h1>
+    <div class="page-info">创新教育 · {item.note}</div>
+    <div class="entry-content prose"><Content /></div>
+  </article>
+  {
+    next.slug !== item.slug && (
+      <a class="read-more" href={`/education/${next.slug}`}>
+        <div class="read-more-header"><div class="read-more-btn">Read More</div></div>
+        <div class="read-more-content">
+          <h3>{next.title}</h3>
+          <p>{next.note}</p>
+        </div>
+      </a>
+    )
+  }
+</Studio>

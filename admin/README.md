@@ -9,13 +9,19 @@ npm run admin:password   # 设置账号和密码（密码只存加盐哈希，�
 npm run admin            # 启动，打开 http://127.0.0.1:4400/admin
 ```
 
+## 离线看样
+
+- `node scripts/build-preview.mjs` → `previews/网站样板/index.html`（带 `src/content-mock/` 的示例内容，只进样板）
+- `node scripts/build-admin-demo.mjs` → `previews/后台样板.html`（后台界面 + 页面内模拟数据，随便登录）
+
 ## 内容存在哪
 
 | 后台里的 | 文件 |
 | --- | --- |
 | 文章 | `src/content/posts/<网址名>.md` |
 | 周刊 | `src/content/weekly/<期号>.md` |
-| 站点信息（标语、关于我、渠道、产品、开源小工具、创新教育） | `src/data/site.json` |
+| 创新教育 | `src/content/education/<网址名>.md` |
+| 站点信息（标语、关于我、渠道、产品、开源小工具） | `src/data/site.json` |
 | 上传的图片 | `public/uploads/年/月/` |
 | 删掉的文章 / 周刊 | `admin/trash/`（可以找回） |
 
