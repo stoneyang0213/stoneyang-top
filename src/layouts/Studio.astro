@@ -10,10 +10,12 @@ interface Props {
   active?: NavKey;
   banner?: boolean;
   wide?: boolean;
+  /** 横幅上的字，默认用首页标语 */
+  tagline?: string;
   post?: boolean;
 }
 
-const { title, description, active = "home", banner = false, wide = false, post = false } = Astro.props;
+const { title, description, active = "home", banner = false, wide = false, post = false, tagline = PROFILE.tagline } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
@@ -173,6 +175,7 @@ const jsonLd = {
         .hentry { margin: 0 0 30px; border-radius: 8px; padding: 24px 44px; }
         .entry-title { font-size: 26px; }
         body:not(.has-banner) #main { margin-top: 94px; }
+        body.wide.has-banner #main { margin-top: 34px; }
       }
       @media only screen and (min-width: 62.5em) {
         #main { width: auto; max-width: 900px; margin: 34px auto 0; }
@@ -197,7 +200,7 @@ const jsonLd = {
         {NAV.map(n => <li class:list={{ on: active === n.key }}><a href={n.href}>{n.label}</a></li>)}
       </ul>
     </div>
-    {banner && <div class="entry-header"><p>{PROFILE.tagline}</p></div>}
+    {banner && <div class="entry-header"><p>{tagline}</p></div>}
     <main id="main">
       <slot />
     </main>

@@ -389,7 +389,8 @@ async function siteEditor(v) {
         <label class="f"><span>站名（左上角）</span><input type="text" data-p="name" value="${esc(pf.name)}" /></label>
         <label class="f"><span>短名</span><input type="text" data-p="short" value="${esc(pf.short)}" /></label>
       </div>
-      <label class="f"><span>横幅标语</span><input type="text" data-p="tagline" value="${esc(pf.tagline)}" /></label>
+      <label class="f"><span>文章页横幅标语</span><input type="text" data-p="tagline" value="${esc(pf.tagline)}" /></label>
+      <label class="f"><span>周刊页横幅标语</span><input type="text" data-p="weeklyTagline" value="${esc(pf.weeklyTagline || "")}" /></label>
       <label class="f"><span>一句话介绍（搜索结果和分享卡片用）</span><textarea data-p="oneLiner" rows="2">${esc(pf.oneLiner)}</textarea></label>
       <label class="f"><span>关于我（每段之间空一行）</span><textarea data-p="about" rows="8">${esc((pf.about || []).join("\n\n"))}</textarea></label>
       <div class="grid2">

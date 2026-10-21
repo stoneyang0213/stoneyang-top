@@ -5,6 +5,8 @@ export interface Profile {
   name: string;
   short: string;
   tagline: string;
+  /** 周刊页横幅上的那句话 */
+  weeklyTagline: string;
   oneLiner: string;
   site: string;
   icp: string;

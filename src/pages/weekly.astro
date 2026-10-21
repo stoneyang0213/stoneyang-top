@@ -4,7 +4,7 @@ import { PROFILE } from "@/data/works";
 import { ISSUES } from "@/utils/weekly";
 ---
 
-<Studio title={`周刊 · ${PROFILE.short}`} description="每周的所见所闻、思考、有趣的事和在读的书。" active="weekly" wide>
+<Studio title={`周刊 · ${PROFILE.short}`} description="每周的所见所闻、思考、有趣的事和在读的书。" active="weekly" wide banner tagline={PROFILE.weeklyTagline}>
   <div class="feed">
     {
       ISSUES.map(w => (
