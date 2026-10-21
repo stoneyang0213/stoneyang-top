@@ -1,4 +1,5 @@
-import { PROFILE, CHANNELS, ARTICLES, PRODUCTS, OSS_TOOLS } from "@/data/works";
+import { PROFILE, CHANNELS, PRODUCTS, OSS_TOOLS } from "@/data/works";
+import { POSTS } from "@/utils/posts";
 
 // 给 AI 读的版本：/index.md 与 /llms.txt 共用。
 export function agentMarkdown(): string {
@@ -29,7 +30,7 @@ ${OSS_TOOLS.map(t => `- [${t.name}](${t.link})：${t.summary}`).join("\n")}
 
 ## 文章
 
-${ARTICLES.map(a => `- [${a.title}](${a.link})（${a.date}）：${a.summary}`).join("\n")}
+${POSTS.map(a => `- [${a.title}](${PROFILE.site}/posts/${a.slug})（${a.date}）：${a.summary}`).join("\n")}
 
 ## 渠道
 

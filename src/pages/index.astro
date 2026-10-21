@@ -1,39 +1,19 @@
 ---
 import Studio from "@/layouts/Studio.astro";
-import { PROFILE, ARTICLES, WEEKLY } from "@/data/works";
-
-const articles = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
-const latestWeekly = WEEKLY.at(-1);
+import { PROFILE } from "@/data/works";
+import { POSTS } from "@/utils/posts";
 ---
 
-<Studio title={`${PROFILE.short} · 文章`} description={PROFILE.oneLiner} active="home" banner>
-  <p class="intro">{PROFILE.oneLiner}</p>
-
-  <div class="line">
-    <div class="line-head"><h2>文章</h2><p>一次性写完整的经历、项目和思考</p></div>
-    {
-      articles.map(a => (
-        <a class="entry" href={a.link} target="_blank" rel="noopener">
-          <h3>{a.title}</h3>
-          <p>
-            <span class="meta">{a.date}</span>
-            {a.tags.map(t => <span class="tag soft">{t}</span>)}
-          </p>
-          <p class="det">{a.summary}</p>
-        </a>
-      ))
-    }
-  </div>
-
+<Studio title={PROFILE.name} description={PROFILE.oneLiner} active="home" banner>
   {
-    latestWeekly && (
-      <div class="line">
-        <div class="line-head"><h2>最新一期周刊</h2></div>
-        <a class="entry" href={latestWeekly.link}>
-          <h3>第 {latestWeekly.no} 期 · {latestWeekly.title}</h3>
-          <p><span class="meta">{latestWeekly.date}</span></p>
-        </a>
-      </div>
-    )
+    POSTS.map(p => (
+      <a class="hentry" href={`/posts/${p.slug}`}>
+        <h2 class="entry-title">{p.title}</h2>
+        <div class="entry-content">
+          <span class="date">【{p.date}】</span>
+          {p.summary}
+        </div>
+      </a>
+    ))
   }
 </Studio>

@@ -6,25 +6,22 @@ const issues = [...WEEKLY].reverse();
 ---
 
 <Studio title={`周刊 · ${PROFILE.short}`} description="每周的所见所闻、思考、有趣的事和在读的书。" active="weekly">
-  <div class="page-head">
-    <h1>周刊</h1>
-    <p>每周一期：这周看到的、想到的、觉得有趣的，还有在读的书。</p>
-  </div>
-
   {
     issues.length ? (
-      <div class="line">
-        {issues.map(w => (
-          <a class="entry" href={w.link}>
-            <h3>第 {w.no} 期 · {w.title}</h3>
-            <p><span class="meta">{w.date}</span></p>
-          </a>
-        ))}
-      </div>
+      issues.map(w => (
+        <a class="hentry" href={w.link}>
+          <h2 class="entry-title">第 {w.no} 期 · {w.title}</h2>
+          <div class="entry-content"><span class="date">【{w.date}】</span></div>
+        </a>
+      ))
     ) : (
-      <div class="empty">
-        <b>第 1 期在准备。</b>每期四块：所见所闻、本周在想、有趣的事、在读的书。
-      </div>
+      <article class="hentry page">
+        <h1 class="entry-title">周刊</h1>
+        <div class="entry-content prose">
+          <p>每周一期：这周看到的、想到的、觉得有趣的，还有在读的书。</p>
+          <p>第 1 期在准备。</p>
+        </div>
+      </article>
     )
   }
 </Studio>

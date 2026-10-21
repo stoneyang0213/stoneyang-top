@@ -1,0 +1,40 @@
+---
+import Studio from "@/layouts/Studio.astro";
+import { PROFILE, PRODUCTS, OSS_TOOLS } from "@/data/works";
+
+export function getStaticPaths() {
+  return [
+    ...PRODUCTS.map(p => ({
+      params: { slug: p.slug },
+      props: { name: p.name, meta: p.status, paras: [p.summary, p.detail], why: p.why, link: p.link, linkLabel: p.linkLabel },
+    })),
+    ...OSS_TOOLS.map(t => ({
+      params: { slug: t.name },
+      props: { name: t.name, meta: "开源", paras: [t.summary], link: t.link, linkLabel: "去 GitHub 看代码" },
+    })),
+  ];
+}
+
+const { name, meta, paras, why, link, linkLabel } = Astro.props as {
+  name: string; meta: string; paras: string[]; why?: string; link?: string; linkLabel?: string;
+};
+const external = link?.startsWith("http");
+---
+
+<Studio title={`${name} · ${PROFILE.short}`} description={paras[0]} active="products">
+  <article class="hentry page">
+    <h1 class="entry-title">{name}</h1>
+    <div class="page-info">{meta}</div>
+    <div class="entry-content prose">
+      {paras.map(t => <p>{t}</p>)}
+      {why && <blockquote>为什么做：{why}</blockquote>}
+    </div>
+    {
+      link && (
+        <div class="source-note">
+          <a href={link} {...(external ? { target: "_blank", rel: "noopener" } : {})}>{linkLabel} →</a>
+        </div>
+      )
+    }
+  </article>
+</Studio>

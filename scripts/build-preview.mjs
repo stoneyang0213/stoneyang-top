@@ -1,32 +1,35 @@
-// 把 dist 里的五个栏目页合成一个可双击打开的单文件 HTML，方便离线看样。
+// 把 dist 里所有页面合成一个可双击打开的单文件 HTML，方便离线看样。
 import fs from "node:fs";
+import path from "node:path";
 
-const pages = [
-  ["home", "dist/index.html", "/"],
-  ["weekly", "dist/weekly/index.html", "/weekly"],
-  ["products", "dist/products/index.html", "/products"],
-  ["education", "dist/education/index.html", "/education"],
-  ["about", "dist/about/index.html", "/about"],
-];
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
+  e.isDirectory() ? (e.name === "_astro" || e.name === "pagefind" ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
+const files = walk("dist").filter(f => f.endsWith("index.html") && !/search/.test(f));
+const route = f => "/" + path.relative("dist", path.dirname(f)).split(path.sep).join("/");
+const norm = r => (r === "/." || r === "/" ? "/" : decodeURI(r).replace(/\/$/, ""));
+
 const home = fs.readFileSync("dist/index.html", "utf8");
-const cssHref = home.match(/<link rel="stylesheet" href="(\/_astro\/[^"]+\.css)"/)[1];
-const css = fs.readFileSync("dist" + cssHref, "utf8");
-const head = home.match(/<head>([\s\S]*?)<\/head>/)[1]
-  .replace(/<link rel="stylesheet" href="\/_astro[^>]*>/, `<style>${css}</style>`);
+const cssHref = home.match(/<link rel="stylesheet" href="(\/_astro\/[^"]+\.css)"/);
+const css = cssHref ? fs.readFileSync("dist" + cssHref[1], "utf8") : "";
+const head = home.match(/<head>([\s\S]*?)<\/head>/)[1].replace(/<link rel="stylesheet" href="\/_astro[^>]*>/, `<style>${css}</style>`);
 
-const sections = pages.map(([key, file]) => {
-  const html = fs.readFileSync(file, "utf8");
-  const body = html.match(/<body>([\s\S]*?)<\/body>/)[1];
-  return `<section data-page="${key}"${key === "home" ? "" : " hidden"}>${body}</section>`;
+const sections = files.map(f => {
+  const r = norm(route(f));
+  const html = fs.readFileSync(f, "utf8");
+  const bodyTag = html.match(/<body([^>]*)>/)[1];
+  const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1];
+  const cls = (bodyTag.match(/class="([^"]*)"/) || [, ""])[1];
+  return `<section data-route="${r}" data-cls="${cls}"${r === "/" ? "" : " hidden"}>${body}</section>`;
 }).join("\n");
 
-let out = `<!doctype html><html lang="zh-CN"><head>${head}<style>[hidden]{display:none!important}</style></head><body>${sections}
+let out = `<!doctype html><html lang="zh-CN"><head>${head}<style>[hidden]{display:none!important}</style></head><body class="has-banner">${sections}
 <script>
-const map = ${JSON.stringify(Object.fromEntries(pages.map(([k, , href]) => [href, k])))};
-function show(key){document.querySelectorAll("section[data-page]").forEach(s=>s.hidden=s.dataset.page!==key);scrollTo(0,0);}
-document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const h=a.getAttribute("href").replace(/#.*$/,"").replace(/\/$/,"")||"/";if(map[h]){e.preventDefault();show(map[h]);}});
+function show(r){let hit=false;document.querySelectorAll("section[data-route]").forEach(s=>{const on=s.dataset.route===r;s.hidden=!on;if(on){hit=true;document.body.className=s.dataset.cls;}});if(hit)scrollTo(0,0);return hit;}
+document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const h=a.getAttribute("href")||"";if(!h.startsWith("/"))return;const r=decodeURI(h.replace(/#.*$/,"")).replace(/[/]$/,"")||"/";if(show(r))e.preventDefault();});
 </script></body></html>`;
-// 本地图片改为内嵌，双击打开也能显示
-out = out.replace(/src="\/(qr-[^"]+)"/g, (_, f) => `src="data:image/png;base64,${fs.readFileSync("public/" + f).toString("base64")}"`);
+out = out.replace(/src="\/([^"]+\.(png|jpg))"/g, (m, f, ext) => {
+  const p = "public/" + f;
+  return fs.existsSync(p) ? `src="data:image/${ext === "jpg" ? "jpeg" : "png"};base64,${fs.readFileSync(p).toString("base64")}"` : m;
+});
 fs.writeFileSync("previews/stoneyang-site-preview.html", out);
-console.log("ok", (out.length / 1024).toFixed(0) + "KB");
+console.log("ok", files.length, "pages", (out.length / 1024).toFixed(0) + "KB");

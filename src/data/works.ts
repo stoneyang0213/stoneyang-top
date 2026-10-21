@@ -4,7 +4,7 @@
 export const PROFILE = {
   name: "stoneyang@opc",
   short: "stoneyang",
-  tagline: ["不诱于誉，不恐于诽，", "率道而行，端然正己。"],
+  tagline: "不诱于誉，不恐于诽，率道而行，端然正己。",
   oneLiner: "AI 时代的一线实践者。读进来、想清楚、说出去、做成工具——在阅读、内容、教育和产品之间来回走。",
   site: "https://stoneyang.top",
   icp: "粤ICP备2026059126号",
@@ -15,25 +15,6 @@ export const CHANNELS = [
   { name: "视频号", handle: "平行字节1.0" },
   { name: "X", handle: "@stoneyang145712", link: "https://x.com/stoneyang145712" },
   { name: "GitHub", handle: "stoneyang0213", link: "https://github.com/stoneyang0213" },
-];
-
-export interface Article {
-  title: string;
-  date: string;
-  summary: string;
-  link: string;
-  tags: string[];
-}
-
-// 首页文章流。stoneyang 会再挑几篇公众号文章补进来。
-export const ARTICLES: Article[] = [
-  {
-    title: "接过阿德勒 50 年前的叹息：AI 时代的阅读答案",
-    date: "2026-04-16",
-    summary: "7 天、14 本讲阅读方法的书、一条 AI 阅读流水线，回头看阿德勒那本《如何阅读一本书》。",
-    link: "https://mp.weixin.qq.com/s/recEDI1YO3pjjmInT5iE_w",
-    tags: ["阅读"],
-  },
 ];
 
 export interface WeeklyIssue {
@@ -90,7 +71,7 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const OSS_TOOLS = [
+export const OSS_TOOLS: { name: string; summary: string; link: string }[] = [
   { name: "demo-video-maker", summary: "一份 config.json，出一条带旁白、背景乐和音效的产品演示视频。", link: "https://github.com/stoneyang0213/demo-video-maker" },
   { name: "survey-to-report", summary: "调研做完整，报告里每个结论都能点开看到受访者原话。", link: "https://github.com/stoneyang0213/survey-to-report" },
   { name: "repo-publish-guard", summary: "开源之前，先查有没有把密钥和个人信息一起交出去。", link: "https://github.com/stoneyang0213/repo-publish-guard" },

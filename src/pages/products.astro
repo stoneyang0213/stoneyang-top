@@ -4,37 +4,23 @@ import { PROFILE, PRODUCTS, OSS_TOOLS } from "@/data/works";
 ---
 
 <Studio title={`产品 · ${PROFILE.short}`} description="内容 Agent、阅读 Agent、GEO。" active="products">
-  <div class="page-head">
-    <h1>产品</h1>
-    <p>一个在服务客户，两个正在做。写清楚在做什么，也写清楚为什么做。</p>
-  </div>
-
-  <div class="line">
-    {
-      PRODUCTS.map(p => (
-        <div class="entry" id={p.slug}>
-          <h3>
-            {p.name}
-            <span class:list={["tag", { soft: p.status === "在做" }]}>{p.status}</span>
-          </h3>
-          <p>{p.summary}</p>
-          <p class="det">{p.detail}</p>
-          <p class="why">为什么做：{p.why}</p>
-          {p.link && <a class="go" href={p.link}>{p.linkLabel} →</a>}
+  {
+    PRODUCTS.map(p => (
+      <a class="hentry" href={`/products/${p.slug}`}>
+        <h2 class="entry-title">{p.name}</h2>
+        <div class="entry-content">
+          <span class="date">【{p.status}】</span>
+          {p.summary}
         </div>
-      ))
-    }
-  </div>
-
-  <div class="line">
-    <div class="line-head"><h2>开源小工具</h2><p>做产品路上顺手做的，拿去就能用</p></div>
-    {
-      OSS_TOOLS.map(t => (
-        <a class="entry" href={t.link} target="_blank" rel="noopener">
-          <h3>{t.name}</h3>
-          <p class="det">{t.summary}</p>
-        </a>
-      ))
-    }
-  </div>
+      </a>
+    ))
+  }
+  <article class="hentry">
+    <h2 class="entry-title">开源小工具</h2>
+    <div class="entry-content prose">
+      <ul>
+        {OSS_TOOLS.map(t => <li><a href={`/products/${t.name}`}>{t.name}</a>：{t.summary}</li>)}
+      </ul>
+    </div>
+  </article>
 </Studio>

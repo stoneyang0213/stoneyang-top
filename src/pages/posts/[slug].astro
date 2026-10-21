@@ -1,0 +1,29 @@
+---
+import Studio from "@/layouts/Studio.astro";
+import { PROFILE } from "@/data/works";
+import { POSTS, type Post } from "@/utils/posts";
+
+export function getStaticPaths() {
+  return POSTS.map(p => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = post;
+---
+
+<Studio title={`${post.title} · ${PROFILE.short}`} description={post.summary} active="home">
+  <article class="hentry page">
+    <h1 class="entry-title">{post.title}</h1>
+    <div class="page-info">{post.date}</div>
+    <div class="entry-content prose">
+      <Content />
+    </div>
+    {
+      post.source && (
+        <div class="source-note">
+          首发于{post.sourceName}，<a href={post.source} target="_blank" rel="noopener">去原文看留言 →</a>
+        </div>
+      )
+    }
+  </article>
+</Studio>
