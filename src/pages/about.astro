@@ -8,9 +8,7 @@ const qr = CHANNELS.find(c => c.qr);
   <article class="hentry page">
     <div class="entry-content prose">
       <h2 style="margin-top:0">关于我</h2>
-      <p>我是 stoneyang，一个人做事，底色是创业者。在产品经理、写代码、做内容三顶帽子之间来回切。</p>
-      <p>做的事情看起来很杂，其实一直是一件：AI 越来越快的时代，替普通人把把脉、开个方子。以前做 AI 教育，后来写公众号、做口播，现在做产品，载体换了几次，这一点没换过。</p>
-      <p>做事的方式是先出 60 分，再磨到吐，让作品替自己说话。</p>
+      {PROFILE.about.map(para => <p>{para}</p>)}
 
       <h2 id="channels">关注我</h2>
       <ul>

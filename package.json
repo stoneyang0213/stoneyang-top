@@ -10,7 +10,9 @@
     "astro": "astro",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "admin": "node admin/server.mjs",
+    "admin:password": "node admin/set-password.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.14",
@@ -20,6 +22,7 @@
     "astro": "^5.16.6",
     "dayjs": "^1.11.19",
     "lodash.kebabcase": "^4.1.1",
+    "remark-breaks": "^4.0.0",
     "remark-collapse": "^0.1.2",
     "remark-toc": "^9.0.0",
     "satori": "^0.18.3",

@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>后台 · stoneyang@opc</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css" />
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f4ed; color: rgba(36, 41, 47, 0.9); font-family: "LXGW WenKai Screen", "STKaiti", "KaiTi", -apple-system, "PingFang SC", sans-serif; font-size: 15px; line-height: 1.7; letter-spacing: 0.4px; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  [hidden] { display: none !important; }
+
+  header { position: sticky; top: 0; z-index: 5; height: 56px; background: #fff; box-shadow: 0 6px 12px rgba(0,0,0,.08); display: flex; align-items: center; gap: 6px; padding: 0 20px; }
+  header .brand { font-weight: 800; font-size: 20px; margin-right: auto; color: #24292f; }
+  header nav button { border: 0; background: none; padding: 6px 12px; font-weight: 700; color: rgba(36,41,47,.6); cursor: pointer; border-radius: 6px; }
+  header nav button.on, header nav button:hover { color: #15141a; background: #f5f4ed; }
+  main { max-width: 1180px; margin: 24px auto 60px; padding: 0 20px; }
+  .card { background: #fff; border-radius: 8px; padding: 24px 28px; margin-bottom: 20px; }
+  h2 { font-size: 22px; margin: 0 0 16px; color: #24292f; }
+  h3 { font-size: 17px; margin: 22px 0 10px; color: #24292f; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 8px; border: 2px solid #24292f; background: #24292f; color: #fff; cursor: pointer; font-size: 14px; }
+  .btn:hover { background: #fff; color: #24292f; }
+  .btn.ghost { background: #fff; color: #24292f; }
+  .btn.ghost:hover { background: #24292f; color: #fff; }
+  .btn.danger { border-color: #b42318; background: #fff; color: #b42318; }
+  .btn.danger:hover { background: #b42318; color: #fff; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+
+  table.list { width: 100%; border-collapse: collapse; }
+  table.list td, table.list th { text-align: left; padding: 10px 8px; border-bottom: 1px solid #f0eee6; vertical-align: top; }
+  table.list th { font-size: 13px; color: rgba(36,41,47,.55); font-weight: 400; }
+  table.list tr.item { cursor: pointer; }
+  table.list tr.item:hover td { background: #faf9f4; }
+  .muted { color: rgba(36,41,47,.55); font-size: 13px; }
+
+  label.f { display: block; margin-bottom: 12px; }
+  label.f > span { display: block; font-size: 13px; color: rgba(36,41,47,.6); margin-bottom: 4px; }
+  input[type=text], input[type=date], input[type=number], input[type=password], select, textarea { width: 100%; border: 1px solid #e5e2d8; border-radius: 6px; padding: 8px 10px; background: #fff; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #24292f; outline-offset: -1px; }
+  textarea { resize: vertical; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .grid3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0 16px; }
+
+  .editor { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .editor textarea { min-height: 560px; font-family: ui-monospace, Consolas, "Microsoft YaHei Mono", monospace; font-size: 14px; line-height: 1.6; }
+  .preview { min-height: 560px; max-height: 80vh; overflow: auto; border: 1px solid #f0eee6; border-radius: 6px; padding: 16px 20px; font-size: 16px; }
+  .preview img { max-width: 100%; border-radius: 6px; }
+  .preview blockquote { margin: 12px 0; padding: 2px 14px; border-left: 3px solid #e5e2d8; color: rgba(36,41,47,.75); }
+  .preview pre { overflow: auto; background: #f7f6f1; padding: 10px 12px; border-radius: 6px; font-size: 13px; }
+  .drop { outline: 2px dashed #24292f; outline-offset: -6px; }
+
+  .cover-box { display: flex; gap: 14px; align-items: flex-start; }
+  .cover-box img { width: 240px; aspect-ratio: 5/3; object-fit: cover; border-radius: 8px; background: #26201a; }
+
+  .rows .r { border: 1px solid #f0eee6; border-radius: 8px; padding: 14px 16px 4px; margin-bottom: 10px; position: relative; }
+  .rows .r .x { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: #b42318; cursor: pointer; font-size: 13px; }
+
+  .toast { position: fixed; right: 20px; bottom: 20px; background: #24292f; color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 50; max-width: 420px; }
+  .toast.err { background: #b42318; }
+  pre.log { white-space: pre-wrap; background: #f7f6f1; border-radius: 6px; padding: 12px; font-size: 12px; max-height: 360px; overflow: auto; }
+
+  #login { max-width: 360px; margin: 14vh auto; }
+  @media (max-width: 860px) { .editor, .grid2, .grid3 { grid-template-columns: 1fr; } .editor textarea, .preview { min-height: 320px; } header nav button { padding: 6px 8px; } }
+</style>
+</head>
+<body>
+  <section id="login" class="card" hidden>
+    <h2>登录后台</h2>
+    <form id="login-form">
+      <label class="f"><span>账号</span><input type="text" id="lg-user" autocomplete="username" required /></label>
+      <label class="f"><span>密码</span><input type="password" id="lg-pass" autocomplete="current-password" required /></label>
+      <button class="btn" type="submit">登录</button>
+      <p class="muted" id="lg-msg"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <span class="brand">stoneyang@opc 后台</span>
+      <nav>
+        <button data-tab="posts">文章</button>
+        <button data-tab="weekly">周刊</button>
+        <button data-tab="site">站点信息</button>
+        <button data-tab="publish">发布</button>
+        <button id="logout">退出</button>
+      </nav>
+    </header>
+    <main id="view"></main>
+  </div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+let dirty = false;
+
+async function api(path, opts = {}) {
+  const r = await fetch("/admin/api/" + path, {
+    method: opts.method || "GET",
+    headers: { "Content-Type": "application/json", "X-Admin": "1" },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+    credentials: "same-origin",
+  });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "login") { showLogin(); throw new Error("请先登录"); }
+  if (!r.ok) throw new Error(data.error || "出错了");
+  return data;
+}
+function toast(msg, err = false) {
+  const t = document.createElement("div");
+  t.className = "toast" + (err ? " err" : "");
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), err ? 5000 : 2200);
+}
+const previewSrc = html => html.replace(/(src=")\/(?!\/)/g, "$1/admin/api/static/");
+if (window.marked) marked.setOptions({ breaks: true });
+const md = text => previewSrc(window.marked ? marked.parse(text || "") : `<pre>${esc(text)}</pre>`);
+
+// ---------- 登录 ----------
+function showLogin() { $("#app").hidden = true; $("#login").hidden = false; $("#lg-user").focus(); }
+$("#login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("#lg-msg").textContent = "";
+  try {
+    await api("login", { method: "POST", body: { user: $("#lg-user").value, pass: $("#lg-pass").value } });
+    $("#lg-pass").value = "";
+    start();
+  } catch (err) { $("#lg-msg").textContent = err.message; }
+});
+$("#logout").onclick = async () => { await api("logout", { method: "POST" }).catch(() => {}); showLogin(); };
+
+// ---------- 路由 ----------
+document.querySelectorAll("header nav button[data-tab]").forEach(b => (b.onclick = () => go(b.dataset.tab)));
+function go(hash) { location.hash = hash; }
+let current = location.hash;
+addEventListener("hashchange", () => {
+  if (dirty) {
+    history.replaceState(null, "", current || "#");
+    const bar = $("#unsaved");
+    if (bar) bar.hidden = false;
+    return;
+  }
+  current = location.hash;
+  render();
+});
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+async function render() {
+  const [tab, id] = (location.hash.slice(1) || "posts").split("/");
+  document.querySelectorAll("header nav button[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const v = $("#view");
+  v.innerHTML = '<div class="card muted">加载中…</div>';
+  try {
+    if (tab === "posts") id !== undefined ? await postEditor(v, id) : await postList(v);
+    else if (tab === "weekly") id !== undefined ? await weeklyEditor(v, id) : await weeklyList(v);
+    else if (tab === "site") await siteEditor(v);
+    else if (tab === "publish") publishView(v);
+  } catch (err) { v.innerHTML = `<div class="card">${esc(err.message)}</div>`; }
+}
+
+// ---------- 文章 ----------
+async function postList(v) {
+  const list = await api("posts");
+  v.innerHTML = `<div class="card">
+    <div class="row"><h2 style="margin:0">文章</h2><span class="spacer"></span><a class="btn" href="#posts/">新建文章</a></div>
+    <table class="list" style="margin-top:12px"><tr><th>标题</th><th style="width:120px">日期</th></tr>
+    ${list.map(p => `<tr class="item" data-go="#posts/${esc(p.slug)}"><td>${esc(p.title)}<div class="muted">${esc(p.summary).slice(0, 80)}</div></td><td>${esc(p.date)}</td></tr>`).join("") || '<tr><td class="muted">还没有文章</td></tr>'}
+    </table></div>`;
+  v.querySelectorAll("[data-go]").forEach(tr => (tr.onclick = () => (location.hash = tr.dataset.go.slice(1))));
+}
+
+async function postEditor(v, slug) {
+  const isNew = !slug;
+  const p = isNew ? { slug: "", title: "", date: today(), summary: "", body: "" } : await api("posts/" + encodeURIComponent(slug));
+  v.innerHTML = `<div class="card">
+    <div class="row"><h2 style="margin:0">${isNew ? "新建文章" : "编辑文章"}</h2><span class="spacer"></span>
+      ${isNew ? "" : '<button class="btn danger" id="del">删除</button>'}
+      <a class="btn ghost" href="#posts">返回列表</a><button class="btn" id="save">保存</button></div>
+    <p class="muted" id="unsaved" hidden>有改动还没保存。先点「保存」，或<a href="#" id="discard">放弃改动</a>。</p>
+    <div class="grid3" style="margin-top:16px">
+      <label class="f"><span>标题</span><input type="text" id="title" value="${esc(p.title)}" /></label>
+      <label class="f"><span>日期</span><input type="date" id="date" value="${esc(p.date)}" /></label>
+      <label class="f"><span>网址名（小写字母、数字、横线）</span><input type="text" id="slug" value="${esc(p.slug)}" ${isNew ? "" : "disabled"} placeholder="例如 my-first-post" /></label>
+    </div>
+    <label class="f"><span>摘要（首页卡片上那两三行）</span><textarea id="summary" rows="3">${esc(p.summary)}</textarea></label>
+    ${editorBlock(p.body)}
+  </div>`;
+  wireEditor(v);
+  $("#save").onclick = async () => {
+    const s = isNew ? $("#slug").value.trim() : slug;
+    try {
+      await api("posts/" + encodeURIComponent(s), { method: "PUT", body: { title: $("#title").value, date: $("#date").value, summary: $("#summary").value, body: $("#body").value } });
+      dirty = false; toast("已保存。点「发布」后上线");
+      if (isNew) location.hash = "posts/" + s;
+      $("#unsaved").hidden = true;
+    } catch (err) { toast(err.message, true); }
+  };
+  if (!isNew) $("#del").onclick = () => confirmInline($("#del"), async () => {
+    await api("posts/" + encodeURIComponent(slug), { method: "DELETE" });
+    dirty = false; toast("已移到回收站（admin/trash）"); location.hash = "posts";
+  });
+}
+
+// ---------- 周刊 ----------
+async function weeklyList(v) {
+  const list = await api("weekly");
+  const nextNo = (list[0]?.no || 0) + 1;
+  v.innerHTML = `<div class="card">
+    <div class="row"><h2 style="margin:0">周刊</h2><span class="spacer"></span><a class="btn" href="#weekly/new-${nextNo}">新建第 ${nextNo} 期</a></div>
+    <table class="list" style="margin-top:12px"><tr><th style="width:90px">期号</th><th>标题</th><th style="width:120px">日期</th></tr>
+    ${list.map(w => `<tr class="item" data-go="weekly/${w.no}"><td>第 ${w.no} 期</td><td>${esc(w.title)}<div class="muted">${esc(w.summary)}</div></td><td>${esc(w.date)}</td></tr>`).join("") || '<tr><td colspan="3" class="muted">还没有周刊</td></tr>'}
+    </table></div>`;
+  v.querySelectorAll("[data-go]").forEach(tr => (tr.onclick = () => (location.hash = tr.dataset.go)));
+}
+
+async function weeklyEditor(v, id) {
+  const isNew = id.startsWith("new-");
+  const no = Number(isNew ? id.slice(4) : id);
+  const w = isNew ? { no, title: "", date: today(), cover: "", caption: "", summary: "", body: "> **记录每周看到的、想到的、觉得有趣的，还有在读的书。**\n\n## 所见所闻\n\n**标题**\n链接\n说一两句。\n\n## 本周在想\n\n\n## 在读的书\n\n" } : await api("weekly/" + no);
+  v.innerHTML = `<div class="card">
+    <div class="row"><h2 style="margin:0">${isNew ? "新建" : "编辑"}第 ${no} 期</h2><span class="spacer"></span>
+      ${isNew ? "" : '<button class="btn danger" id="del">删除</button>'}
+      <a class="btn ghost" href="#weekly">返回列表</a><button class="btn" id="save">保存</button></div>
+    <p class="muted" id="unsaved" hidden>有改动还没保存。先点「保存」，或<a href="#" id="discard">放弃改动</a>。</p>
+    <div class="grid3" style="margin-top:16px">
+      <label class="f"><span>标题（四个字左右最好看，比如「径山双溪」）</span><input type="text" id="title" value="${esc(w.title)}" /></label>
+      <label class="f"><span>日期</span><input type="date" id="date" value="${esc(w.date)}" /></label>
+      <label class="f"><span>期号</span><input type="number" value="${no}" disabled /></label>
+    </div>
+    <div class="cover-box">
+      <img id="cover-img" src="${esc((w.cover || "").replace(/^\//, "/admin/api/static/"))}" alt="" ${w.cover ? "" : 'style="visibility:hidden"'} />
+      <div style="flex:1">
+        <label class="f"><span>封面图（列表卡片上那张，横图最好，比例 5:3）</span>
+          <input type="text" id="cover" value="${esc(w.cover)}" placeholder="上传后自动填好" /></label>
+        <button class="btn ghost" id="cover-up" type="button">上传封面</button>
+        <input type="file" id="cover-file" accept="image/*" hidden />
+      </div>
+    </div>
+    <label class="f" style="margin-top:12px"><span>封面图下的一行小字</span><input type="text" id="caption" value="${esc(w.caption)}" /></label>
+    <label class="f"><span>摘要（列表卡片上的两行）</span><textarea id="summary" rows="2">${esc(w.summary)}</textarea></label>
+    ${editorBlock(w.body)}
+  </div>`;
+  wireEditor(v);
+  $("#cover-up").onclick = () => $("#cover-file").click();
+  $("#cover-file").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const url = await upload(f); $("#cover").value = url; setCover(url); dirty = true; } catch (err) { toast(err.message, true); }
+  };
+  $("#cover").oninput = e => setCover(e.target.value);
+  function setCover(url) { const img = $("#cover-img"); img.src = url ? url.replace(/^\//, "/admin/api/static/") : ""; img.style.visibility = url ? "visible" : "hidden"; }
+  $("#save").onclick = async () => {
+    try {
+      await api("weekly/" + no, { method: "PUT", body: { title: $("#title").value, date: $("#date").value, cover: $("#cover").value, caption: $("#caption").value, summary: $("#summary").value, body: $("#body").value } });
+      dirty = false; toast("已保存。点「发布」后上线");
+      if (isNew) location.hash = "weekly/" + no;
+      $("#unsaved").hidden = true;
+    } catch (err) { toast(err.message, true); }
+  };
+  if (!isNew) $("#del").onclick = () => confirmInline($("#del"), async () => {
+    await api("weekly/" + no, { method: "DELETE" });
+    dirty = false; toast("已移到回收站（admin/trash）"); location.hash = "weekly";
+  });
+}
+
+// ---------- 正文编辑器（左写右看，可上传/粘贴/拖入图片） ----------
+function editorBlock(body) {
+  return `<div class="row" style="margin:6px 0 8px"><span class="muted">正文（Markdown：## 小标题，**加粗**，> 引用，- 列表）</span><span class="spacer"></span>
+    <button class="btn ghost" id="img-up" type="button">插入图片</button><input type="file" id="img-file" accept="image/*" multiple hidden /></div>
+    <div class="editor"><textarea id="body" spellcheck="false">${esc(body)}</textarea><div class="preview" id="preview"></div></div>
+    <p class="muted">图片也可以直接粘贴或拖进左边的输入框。</p>`;
+}
+function wireEditor(v) {
+  const ta = $("#body"), pv = $("#preview");
+  const draw = () => (pv.innerHTML = md(ta.value));
+  draw();
+  ta.addEventListener("input", () => { dirty = true; draw(); });
+  v.querySelectorAll("input, textarea").forEach(el => el.addEventListener("input", () => (dirty = true)));
+  $("#img-up").onclick = () => $("#img-file").click();
+  $("#img-file").onchange = e => insertImages([...e.target.files]);
+  ta.addEventListener("paste", e => {
+    const files = [...e.clipboardData.files].filter(f => f.type.startsWith("image/"));
+    if (files.length) { e.preventDefault(); insertImages(files); }
+  });
+  ta.addEventListener("dragover", e => { e.preventDefault(); ta.classList.add("drop"); });
+  ta.addEventListener("dragleave", () => ta.classList.remove("drop"));
+  ta.addEventListener("drop", e => {
+    e.preventDefault(); ta.classList.remove("drop");
+    const files = [...e.dataTransfer.files].filter(f => f.type.startsWith("image/"));
+    if (files.length) insertImages(files);
+  });
+  async function insertImages(files) {
+    for (const f of files) {
+      try {
+        toast("上传中…");
+        const url = await upload(f);
+        const at = ta.selectionStart;
+        const snippet = `\n![](${url})\n`;
+        ta.value = ta.value.slice(0, at) + snippet + ta.value.slice(ta.selectionEnd);
+        ta.selectionStart = ta.selectionEnd = at + snippet.length;
+        dirty = true; draw();
+      } catch (err) { toast(err.message, true); }
+    }
+  }
+  const d = $("#discard");
+  if (d) d.onclick = e => { e.preventDefault(); dirty = false; $("#unsaved").hidden = true; };
+}
+async function upload(file) {
+  const name = file.name && /\.\w+$/.test(file.name) ? file.name : "paste." + (file.type.split("/")[1] || "png");
+  const data = await new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+  return (await api("upload", { method: "POST", body: { name, data } })).url;
+}
+function confirmInline(btn, action) {
+  if (btn.dataset.armed) { action().catch(err => toast(err.message, true)); return; }
+  btn.dataset.armed = "1"; btn.textContent = "再点一次确认删除";
+  setTimeout(() => { delete btn.dataset.armed; btn.textContent = "删除"; }, 4000);
+}
+
+// ---------- 站点信息 ----------
+const SCHEMA = {
+  channels: { title: "渠道（关于我页面）", fields: [["name", "平台"], ["handle", "账号名"], ["link", "链接（可空）"], ["qr", "二维码图片（可空）", "img"]] },
+  products: { title: "产品", fields: [["slug", "网址名"], ["name", "名称"], ["status", "状态", ["服务中", "在做"]], ["summary", "一句话", "area"], ["detail", "详细介绍", "area"], ["why", "为什么做", "area"], ["link", "按钮链接（可空）"], ["linkLabel", "按钮文字（可空）"]] },
+  ossTools: { title: "开源小工具", fields: [["name", "名称（也是网址名）"], ["summary", "一句话", "area"], ["link", "GitHub 链接"]] },
+  education: { title: "创新教育", fields: [["name", "栏目"], ["note", "一句话"]] },
+};
+async function siteEditor(v) {
+  const site = await api("site");
+  const pf = site.profile;
+  v.innerHTML = `<div class="card">
+      <div class="row"><h2 style="margin:0">站点信息</h2><span class="spacer"></span><button class="btn" id="save">保存</button></div>
+      <p class="muted" id="unsaved" hidden>有改动还没保存。先点「保存」，或<a href="#" id="discard">放弃改动</a>。</p>
+      <h3>基本信息</h3>
+      <div class="grid2">
+        <label class="f"><span>站名（左上角）</span><input type="text" data-p="name" value="${esc(pf.name)}" /></label>
+        <label class="f"><span>短名</span><input type="text" data-p="short" value="${esc(pf.short)}" /></label>
+      </div>
+      <label class="f"><span>横幅标语</span><input type="text" data-p="tagline" value="${esc(pf.tagline)}" /></label>
+      <label class="f"><span>一句话介绍（搜索结果和分享卡片用）</span><textarea data-p="oneLiner" rows="2">${esc(pf.oneLiner)}</textarea></label>
+      <label class="f"><span>关于我（每段之间空一行）</span><textarea data-p="about" rows="8">${esc((pf.about || []).join("\n\n"))}</textarea></label>
+      <div class="grid2">
+        <label class="f"><span>网址</span><input type="text" data-p="site" value="${esc(pf.site)}" /></label>
+        <label class="f"><span>备案号</span><input type="text" data-p="icp" value="${esc(pf.icp)}" /></label>
+      </div>
+    </div>
+    ${Object.entries(SCHEMA).map(([k, s]) => `<div class="card"><div class="row"><h2 style="margin:0">${s.title}</h2><span class="spacer"></span><button class="btn ghost" data-add="${k}">添加一项</button></div><div class="rows" id="rows-${k}" style="margin-top:14px"></div></div>`).join("")}`;
+  for (const k of Object.keys(SCHEMA)) drawRows(k, site[k]);
+  v.querySelectorAll("[data-add]").forEach(b => (b.onclick = () => { const k = b.dataset.add; drawRows(k, [...readRows(k), {}]); dirty = true; }));
+  v.addEventListener("input", () => (dirty = true));
+  $("#save").onclick = async () => {
+    const body = { profile: {}, channels: readRows("channels"), products: readRows("products"), ossTools: readRows("ossTools"), education: readRows("education") };
+    v.querySelectorAll("[data-p]").forEach(el => (body.profile[el.dataset.p] = el.value.trim()));
+    body.profile.about = body.profile.about.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+    try { await api("site", { method: "PUT", body }); dirty = false; $("#unsaved").hidden = true; toast("已保存。点「发布」后上线"); } catch (err) { toast(err.message, true); }
+  };
+  $("#discard").onclick = e => { e.preventDefault(); dirty = false; $("#unsaved").hidden = true; };
+}
+function drawRows(k, items) {
+  const box = $("#rows-" + k);
+  box.innerHTML = items.map((it, i) => `<div class="r" data-i="${i}"><button class="x" type="button">删掉这项</button><div class="grid2">${SCHEMA[k].fields.map(([f, label, kind]) => {
+    const val = esc(it[f]);
+    if (Array.isArray(kind)) return `<label class="f"><span>${label}</span><select data-f="${f}">${kind.map(o => `<option ${it[f] === o ? "selected" : ""}>${o}</option>`).join("")}</select></label>`;
+    if (kind === "area") return `<label class="f" style="grid-column:1/-1"><span>${label}</span><textarea data-f="${f}" rows="3">${val}</textarea></label>`;
+    if (kind === "img") return `<label class="f"><span>${label}</span><div class="row"><input type="text" data-f="${f}" value="${val}" style="flex:1" /><button class="btn ghost" type="button" data-up>上传</button></div></label>`;
+    return `<label class="f"><span>${label}</span><input type="text" data-f="${f}" value="${val}" /></label>`;
+  }).join("")}</div></div>`).join("") || '<p class="muted">还没有内容</p>';
+  box.querySelectorAll(".x").forEach(b => (b.onclick = () => { const rows = readRows(k); rows.splice(Number(b.closest(".r").dataset.i), 1); drawRows(k, rows); dirty = true; }));
+  box.querySelectorAll("[data-up]").forEach(b => (b.onclick = () => {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = async () => { try { b.previousElementSibling.value = await upload(inp.files[0]); dirty = true; } catch (err) { toast(err.message, true); } };
+    inp.click();
+  }));
+}
+function readRows(k) {
+  return [...$("#rows-" + k).querySelectorAll(".r")].map(r => {
+    const o = {};
+    r.querySelectorAll("[data-f]").forEach(el => { const val = el.value.trim(); if (val) o[el.dataset.f] = val; });
+    return o;
+  });
+}
+
+// ---------- 发布 ----------
+function publishView(v) {
+  v.innerHTML = `<div class="card"><h2>发布</h2>
+    <p>保存过的改动，点下面的按钮才会出现在网站上。整站重新生成大约需要十几秒。</p>
+    <button class="btn" id="go">发布到网站</button>
+    <div id="out" style="margin-top:16px"></div></div>`;
+  $("#go").onclick = async () => {
+    const b = $("#go"); b.disabled = true; b.textContent = "正在生成…";
+    try {
+      const r = await api("publish", { method: "POST" });
+      $("#out").innerHTML = r.ok
+        ? `<p>完成，用了 ${r.seconds} 秒。${esc(r.copied)}</p>`
+        : `<p style="color:#b42318">「${esc(r.step)}」这一步失败了，下面是日志，把它发给 Claude 就能查：</p><pre class="log">${esc(r.log)}</pre>`;
+    } catch (err) { toast(err.message, true); }
+    b.disabled = false; b.textContent = "发布到网站";
+  };
+}
+
+// ---------- 启动 ----------
+async function start() {
+  const me = await api("me").catch(() => ({}));
+  if (!me.loggedIn) return showLogin();
+  $("#login").hidden = true; $("#app").hidden = false;
+  render();
+}
+start();
+</script>
+</body>
+</html>

@@ -33,3 +33,8 @@ preview-vue/
 # git worktree workspace(独立 working tree,不入主仓)
 .worktrees/
 .gstack/
+
+# 后台：账号密码哈希、回收站、配置备份不进 git
+admin/.env
+admin/trash/
+admin/site.json.bak
