@@ -1,0 +1,161 @@
+---
+// 临时原型：同一条工具内容的三种详情页排法，?variant=A|B|C 切换；不接正式内容。
+import Studio from "../../layouts/Studio.astro";
+
+if (import.meta.env.PROD) return Astro.redirect("/education/");
+
+const source = "https://openai.com/index/chatgpt-study-mode/";
+---
+
+<Studio title="创新教育条目 · 三版原型" description="同一条内容的三种阅读方式，仅供比较。" active="education" pageClass="edu-prototype">
+  <div class="proto-head">
+    <a href="/education/">← 创新教育</a>
+    <span>临时原型 · 不会发布</span>
+  </div>
+
+  <p class="proto-warning">以下沿用旧条目作版式演示，功能、年龄及研究结论均未重新核实；「我的备注」没有 stoneyang 原话，因此只显示占位说明。</p>
+
+  <section class="variant variant-a" data-variant="A" aria-label="A 文章式阅读">
+    <div class="a-meta">工具 <span>／</span> OpenAI <span>／</span> 原文待复核</div>
+    <h1>用 AI 学习时，先要提示，还是先要答案？</h1>
+    <p class="a-deck">拿一道孩子已经尝试过的题，比较两种对话方式。看他是否还能自己解释思路。</p>
+    <div class="a-layout">
+      <article class="a-story">
+        <h2>先看结论</h2>
+        <p>学习模式尝试用提示和追问支持思考。它能改变一次对话的方式，不能单凭产品介绍证明孩子学得更好。</p>
+        <h2>它能帮什么忙</h2>
+        <p>孩子已经试过却卡在某一步时，家长可以陪他把问题说清楚，再向工具要下一步提示。</p>
+        <h2>可以怎么试</h2>
+        <ol><li>先让孩子说出自己卡在哪里。</li><li>向工具要提示，观察它是否直接给出答案。</li><li>关掉工具，让孩子用自己的话复述思路。</li></ol>
+        <h2>证据与边界</h2>
+        <p>官方介绍说明功能设计；旧条目引用的独立实验没有直接评估这个产品功能。年龄、地区和入口待重新核实。</p>
+        <div class="a-note"><span>我的备注</span><p>待 stoneyang 提供针对原文的原话。这里不生成观点。</p></div>
+        <a class="a-source" href={source} target="_blank" rel="noopener noreferrer">查看 OpenAI 原文 ↗</a>
+      </article>
+      <aside class="a-aside"><strong>读这条前先知道</strong><p>类型：工具</p><p>适用：家长陪孩子试用</p><p>效果：尚不能由产品介绍证实</p><p>核对：待复核</p></aside>
+    </div>
+  </section>
+
+  <section class="variant variant-b" data-variant="B" hidden aria-label="B 决策式阅读">
+    <div class="b-hero"><span>工具 / 家庭试用指南</span><h1>学习模式，适合现在给孩子用吗？</h1><p>先判断场景，再决定要不要打开。</p></div>
+    <div class="b-path">
+      <div class="b-step"><span>01</span><div><h2>孩子已经自己试过了吗？</h2><p>若还没动笔，先让他描述问题。工具适合在“卡住后求提示”的场景里试，不适合作为代答入口。</p></div></div>
+      <div class="b-step"><span>02</span><div><h2>能有人陪着看一次吗？</h2><p>家长陪着用同一道题，留意工具是在追问，还是直接给答案。年龄与可用地区仍待官方页面复核。</p></div></div>
+      <div class="b-step"><span>03</span><div><h2>关掉之后，孩子还能讲清吗？</h2><p>让孩子离开工具复述解题思路。这是家庭观察方法，不是产品效果的科学验证。</p></div></div>
+    </div>
+    <div class="b-bottom"><div><h2>判断依据</h2><p>产品功能来自官方介绍；旧条目中的研究不能直接证明该功能有效。<a href={source} target="_blank" rel="noopener noreferrer">查看原文 ↗</a></p></div><div><h2>我的备注</h2><p>待 stoneyang 提供原话；此处只是版式占位。</p></div></div>
+  </section>
+
+  <section class="variant variant-c" data-variant="C" hidden aria-label="C 资料式阅读">
+    <div class="c-top"><span class="c-label">创新教育 / 工具档案</span><h1>ChatGPT 学习模式</h1><p>看清它声称能做什么、我们能核实什么，再决定是否试用。</p></div>
+    <div class="c-layout">
+      <main class="c-main">
+        <div class="c-block"><span>01 / 一句话</span><h2>用提示与追问支持学习</h2><p>这是官方介绍的功能方向。能否帮助某个孩子学习，需要在具体使用中观察。</p></div>
+        <div class="c-block"><span>02 / 家长怎么用</span><h2>从一次陪同试用开始</h2><p>选一道孩子已尝试的题，让他先说卡点，再向工具要提示；结束后让他不用工具说明思路。</p></div>
+        <div class="c-block"><span>03 / 边界</span><h2>产品描述 ≠ 效果证据</h2><p>旧条目引用的实验不是对这个模式的直接验证。年龄、地区、价格及入口待重新核对。</p></div>
+        <div class="c-note"><span>我的备注 / 待原话</span><p>此处未来放 stoneyang 基于本人原话整理的判断。当前不生成内容。</p></div>
+      </main>
+      <aside class="c-rail"><h2>来源记录</h2><dl><dt>主原文</dt><dd>OpenAI<br />Introducing study mode in ChatGPT</dd><dt>来源性质</dt><dd>产品官方介绍</dd><dt>原文日期</dt><dd>待复核</dd><dt>本站核对</dt><dd>待复核</dd></dl><a href={source} target="_blank" rel="noopener noreferrer">打开主原文 ↗</a></aside>
+    </div>
+  </section>
+
+  {import.meta.env.DEV && <nav class="proto-switcher" aria-label="原型切换"><button type="button" data-shift="-1" aria-label="上一版">←</button><span id="proto-state" aria-live="polite">A · 文章式阅读</span><button type="button" data-shift="1" aria-label="下一版">→</button></nav>}
+</Studio>
+
+<script>
+  const variants = ["A", "B", "C"];
+  const labels = { A: "文章式阅读", B: "决策式阅读", C: "资料式阅读" };
+  function show(key: string) {
+    const variant = variants.includes(key) ? key : "A";
+    document.querySelectorAll<HTMLElement>(".variant").forEach(el => { el.hidden = el.dataset.variant !== variant; });
+    const state = document.getElementById("proto-state");
+    if (state) state.textContent = `${variant} · ${labels[variant as keyof typeof labels]}`;
+    const url = new URL(location.href);
+    url.searchParams.set("variant", variant);
+    history.replaceState(null, "", url);
+  }
+  function shift(direction: number) {
+    const current = new URL(location.href).searchParams.get("variant") || "A";
+    show(variants[(variants.indexOf(current) + direction + variants.length) % variants.length]);
+  }
+  document.querySelectorAll<HTMLButtonElement>("[data-shift]").forEach(button => button.addEventListener("click", () => shift(Number(button.dataset.shift))));
+  document.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const target = event.target as HTMLElement;
+    if (target.closest("input, textarea, [contenteditable]")) return;
+    shift(event.key === "ArrowRight" ? 1 : -1);
+  });
+  addEventListener("popstate", () => show(new URL(location.href).searchParams.get("variant") || "A"));
+  show(new URL(location.href).searchParams.get("variant") || "A");
+</script>
+
+<style is:global>
+  body.edu-prototype #main { max-width: 1040px; padding-bottom: 110px; }
+  body.edu-prototype .proto-head { display:flex; justify-content:space-between; gap:16px; padding:20px 15px 0; color:#716b61; font-size:13px; }
+  body.edu-prototype .proto-head a { text-decoration:underline; text-underline-offset:3px; }
+  body.edu-prototype .proto-warning { margin:18px 15px 28px; padding:11px 16px; background:#fff9e9; border-left:3px solid #ad8b48; font-size:13px; color:#625849; }
+  body.edu-prototype .variant { margin:0 15px; min-height:70vh; }
+  body.edu-prototype .variant[hidden] { display:none; }
+  body.edu-prototype h1, body.edu-prototype h2, body.edu-prototype p { margin-top:0; }
+  body.edu-prototype .variant a { text-decoration:underline; text-underline-offset:4px; }
+  body.edu-prototype .variant-a { background:#fff; padding:50px clamp(22px,6vw,70px) 70px; }
+  body.edu-prototype .a-meta { color:#9b8063; font-size:13px; letter-spacing:.12em; margin-bottom:20px; }
+  body.edu-prototype .a-meta span { margin:0 8px; color:#c4b9a6; }
+  body.edu-prototype .variant-a h1 { max-width:740px; font-size:clamp(29px,4vw,47px); line-height:1.28; letter-spacing:-.03em; margin-bottom:20px; }
+  body.edu-prototype .a-deck { max-width:690px; color:#606a70; font-size:19px; line-height:1.8; padding-bottom:30px; border-bottom:1px solid #e5e2d8; }
+  body.edu-prototype .a-layout { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:60px; padding-top:32px; }
+  body.edu-prototype .a-story { max-width:650px; font-size:17px; line-height:1.95; }
+  body.edu-prototype .a-story h2 { font-size:21px; margin:28px 0 8px; }
+  body.edu-prototype .a-story h2:first-child { margin-top:0; }
+  body.edu-prototype .a-story ol { padding-left:24px; }
+  body.edu-prototype .a-story li { margin:8px 0; }
+  body.edu-prototype .a-aside { align-self:start; position:sticky; top:85px; border-top:3px solid #24292f; padding-top:14px; color:#697077; font-size:14px; }
+  body.edu-prototype .a-aside strong { color:#24292f; }
+  body.edu-prototype .a-aside p { padding:10px 0; margin:0; border-bottom:1px solid #e9e6dd; }
+  body.edu-prototype .a-note { background:#f6f4ef; padding:22px 24px; margin:38px 0 25px; }
+  body.edu-prototype .a-note span { font-weight:700; }
+  body.edu-prototype .a-note p { color:#6a6e70; margin:8px 0 0; }
+  body.edu-prototype .a-source { color:#756247; font-size:15px; }
+  body.edu-prototype .variant-b { background:#eeeae0; padding-bottom:45px; }
+  body.edu-prototype .b-hero { background:#282d31; color:#fff; padding:50px clamp(25px,6vw,70px); }
+  body.edu-prototype .b-hero span { color:#cbbda5; font-size:13px; letter-spacing:.12em; }
+  body.edu-prototype .b-hero h1 { max-width:700px; font-size:clamp(30px,4.3vw,48px); line-height:1.25; margin:18px 0 10px; }
+  body.edu-prototype .b-hero p { color:#cdd1d1; font-size:18px; margin:0; }
+  body.edu-prototype .b-path { padding:30px clamp(20px,6vw,70px) 0; }
+  body.edu-prototype .b-step { display:grid; grid-template-columns:65px 1fr; gap:20px; background:#fff; padding:28px 34px; margin-bottom:14px; border-radius:5px; }
+  body.edu-prototype .b-step > span { font-size:28px; font-weight:700; color:#a68a60; }
+  body.edu-prototype .b-step h2 { font-size:21px; margin:0 0 8px; }
+  body.edu-prototype .b-step p { color:#545e63; font-size:16px; line-height:1.8; margin:0; }
+  body.edu-prototype .b-bottom { display:grid; grid-template-columns:1fr 1fr; gap:15px; padding:12px clamp(20px,6vw,70px); }
+  body.edu-prototype .b-bottom > div { padding:24px; border-top:2px solid #9e998f; }
+  body.edu-prototype .b-bottom h2 { font-size:17px; }
+  body.edu-prototype .b-bottom p { color:#566166; line-height:1.8; }
+  body.edu-prototype .variant-c { background:#fff; padding:42px clamp(20px,5vw,58px) 70px; }
+  body.edu-prototype .c-label { font-size:13px; color:#84785e; letter-spacing:.1em; }
+  body.edu-prototype .c-top { border-bottom:1px solid #d9d7d0; padding-bottom:28px; }
+  body.edu-prototype .c-top h1 { font-size:clamp(30px,4vw,44px); margin:15px 0 8px; }
+  body.edu-prototype .c-top p { color:#657077; font-size:17px; margin:0; }
+  body.edu-prototype .c-layout { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:38px; padding-top:35px; }
+  body.edu-prototype .c-block { border-bottom:1px solid #e7e5de; padding:0 0 26px; margin-bottom:28px; }
+  body.edu-prototype .c-block > span, body.edu-prototype .c-note span { color:#9b8668; font-size:12px; letter-spacing:.1em; }
+  body.edu-prototype .c-block h2 { font-size:20px; margin:10px 0; }
+  body.edu-prototype .c-block p { color:#4e5a62; line-height:1.85; font-size:16px; }
+  body.edu-prototype .c-note { border-left:4px solid #c0aa83; padding:10px 22px; background:#fbf9f3; }
+  body.edu-prototype .c-note p { margin:8px 0; color:#606a70; }
+  body.edu-prototype .c-rail { background:#f5f4ef; align-self:start; padding:25px; font-size:14px; }
+  body.edu-prototype .c-rail h2 { font-size:18px; margin-bottom:20px; }
+  body.edu-prototype .c-rail dt { color:#8a857c; margin-top:16px; }
+  body.edu-prototype .c-rail dd { margin:4px 0 0; line-height:1.65; }
+  body.edu-prototype .c-rail a { display:inline-block; margin-top:28px; font-weight:700; }
+  body.edu-prototype .proto-switcher { position:fixed; z-index:100; bottom:18px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; padding:8px; color:#fff; background:#20262a; border-radius:99px; box-shadow:0 8px 30px #0004; white-space:nowrap; }
+  body.edu-prototype .proto-switcher button { border:0; border-radius:50%; width:38px; height:38px; background:#3b454c; color:#fff; font-size:20px; cursor:pointer; }
+  body.edu-prototype .proto-switcher button:hover { background:#64737b; }
+  body.edu-prototype .proto-switcher span { min-width:125px; text-align:center; font-size:13px; }
+  @media(max-width:720px) {
+    body.edu-prototype .a-layout, body.edu-prototype .c-layout, body.edu-prototype .b-bottom { grid-template-columns:1fr; gap:12px; }
+    body.edu-prototype .a-aside { position:static; order:-1; }
+    body.edu-prototype .b-step { grid-template-columns:40px 1fr; padding:22px 20px; gap:12px; }
+    body.edu-prototype .b-step > span { font-size:21px; }
+    body.edu-prototype .proto-head { flex-wrap:wrap; }
+  }
+</style>

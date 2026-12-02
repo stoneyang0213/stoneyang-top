@@ -13,9 +13,11 @@ interface Props {
   /** 横幅上的字，默认用首页标语 */
   tagline?: string;
   post?: boolean;
+  /** 额外挂到 body 的类名，给个别页面放宽版心用 */
+  pageClass?: string;
 }
 
-const { title, description, active = "home", banner = false, wide = false, post = false, tagline = PROFILE.tagline } = Astro.props;
+const { title, description, active = "home", banner = false, wide = false, post = false, tagline = PROFILE.tagline, pageClass } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
@@ -73,7 +75,7 @@ const jsonLd = {
       .header-menu ul { max-width: 900px; height: 100%; margin: 0 auto; padding: 0; list-style: none; display: flex; align-items: center; }
       .header-menu li { padding: 0 10px; }
       .header-menu li.title { padding-left: 0; margin-right: auto; }
-      .header-menu .title a { font-size: 24px; font-weight: 800; color: #24292f; letter-spacing: 0; }
+      .header-menu .title a { font-size: 26px; font-weight: 900; color: #24292f; letter-spacing: 0; }
       .header-menu a { font-size: 15px; font-weight: bold; color: rgba(36, 41, 47, 0.75); }
       .header-menu a:hover, .header-menu li.on a { color: #15141a; }
 
@@ -193,7 +195,7 @@ const jsonLd = {
       }
     </style>
   </head>
-  <body class:list={{ "has-banner": banner, wide, "has-post-toc": post }}>
+  <body class:list={[{ "has-banner": banner, wide, "has-post-toc": post }, pageClass]}>
     <div class="header-menu">
       <ul>
         <li class="title"><a href="/">{PROFILE.name}</a></li>

@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-12-01（收工）| 创新教育栏目定型 + 4 套 Skills + 13 篇深度图文升级 ✅
+
+### 成果概览
+- 云端 Hermes 捞取 41 条教育线索，经 3 路并行调研沉淀图文深度解读与配图规范。
+- 改造「创新教育」列表与详情页并经 `1280×900` 与 `390×844` 浏览器视觉验收（清除原对比临时页）。
+- 沉淀 4 套项目级 Skills 体系，并将全部 13 篇条目（`ideas` 5 / `methods` 2 / `tools` 4 / `tutorials` 2）升级为免翻原文深度解读，配齐 14 张经人工逐张核对零错字的配图。
+
+### 关键变更文件
+- 前端与样式：`src/utils/education.ts`、`src/pages/education.astro`、`src/pages/education/[slug].astro`、`src/styles/education-detail.css`
+- 项目级 Skills：`.agents/skills/`（`opinion-lead`、`education-rewrite`、`article-visuals`、`baoyu-article-illustrator`、`baoyu-infographic`）
+- 规范与资产：`docs/adr/0001-my-note-must-come-from-stoneyang.md`、`public/uploads/education/`、`docs/visual-prompts/`
+
+### 验证结果
+- `npx astro check`：0 errors / 0 warnings。
+- `npx astro build`：生成 32 页静态站点通过。
+
+### 踩坑与教训
+- Astro 动态路由 `[slug].astro` 内联 `<style is:global>` 易被 Vite HMR 缓存，需抽离为独立样式文件 `import`（`src/styles/education-detail.css`）。
+- Windows 沙箱下运行 Astro 构建/检查需设置 `$env:ASTRO_TELEMETRY_DISABLED='1'`。
+- VPS 调用 Hermes 运行在 `root` 下，非交互调用须用 `sudo hermes chat --oneshot --yolo`；`lark-cli base` 默认 bot 身份报 `not_configured`。
+
+### 下阶段入口
+- 暂不上线，转入「飞书多维表格 → Hermes → 官网发布」自动化工作流设计。
+- 下次开工先拍板 4 个边界问题（详见 `_next_session_bootstrap.md`）。
+
+---
+
 ## 2026-09-06(收尾)| 真相:那不是"核查通知",是 lawyerzhong.cn 新增备案的**驳回原因** · 已重新提交 ✅
 
 ### 关键澄清(我前面理解错了一整轮)

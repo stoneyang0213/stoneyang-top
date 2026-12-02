@@ -1,3 +1,30 @@
+# 下次开工指针（2026-12-01 收工更新，以本节为准；下方 10-21 及 09-06 为历史存档）
+
+## 一句话状态
+`feat/works-site` 分支已完成「创新教育」栏目版式定型、4 套内容/配图 Skills 沉淀与全部 13 篇深度图文升级（通过 `astro check` 0 错误与 `astro build` 32 页静态构建），**未 push、未部署**。
+
+## 当前已完成资产
+- **内容目录**：从扁平结构升级为 `src/content/education/{ideas,methods,tools,tutorials}/*.md`（`ideas` 5 篇、`methods` 2 篇、`tools` 4 篇、`tutorials` 2 篇，共 13 篇全部 `published`）；14 张高清杂志社论风配图存于 `public/uploads/education/<slug>/*.jpg`，Prompt 留存于 `docs/visual-prompts/<slug>/*.md`。
+- **前端定型**：`src/utils/education.ts`（`PROD` 自动过滤 `draft`）、`src/pages/education.astro`（四类目卡片 + 前端搜索）、`src/pages/education/[slug].astro` + 独立样式 `src/styles/education-detail.css`（置顶无框 `stoneyang 先说几句` + 唯一淡米纸速览卡 + `640px` 阅读尺 + `740px` 对称破格图/双栏对比卡 + 右侧悬浮目录 + 文末独立白卡式「关联阅读」）。
+- **项目级 Skills（`.agents/skills/`）**：`opinion-lead`、`education-rewrite`（含四类模板）、`article-visuals`，及配图工具 `baoyu-article-illustrator`、`baoyu-infographic`。
+- **纪律与特批**：`docs/adr/0001-my-note-must-come-from-stoneyang.md` 已记录首轮 8 篇冷启动特批清单，后续新条目恢复“无 stoneyang 原话不发布”。
+- **待定小杂项**：`src/pages/education/prototype.astro` 与 `standards.astro` 尚在工作区，后续决定留存或清理。
+
+## 下次开工第一件事（飞书多维表格 → Hermes → 官网发布流水线）
+- **开工先拍板 4 个边界再写规格与代码**：
+  1. 新建独立飞书「创新教育内容库」多维表格，还是复用现有收藏/二脑表？
+  2. 本地旧 `admin/` 里的老扁平教育接口（`src/content/education/*.md`）是否直接退役，避免双 SSOT 打架？
+  3. 自动生图/出文后是全自动发线上，还是留一道“人眼看图无错字再放行”的闸口？
+  4. VPS 上 `lark-cli` 走用户态授权（`--as user`），还是单配独立飞书机器人应用？
+- **VPS 现状基线**：腾讯云 `ubuntu@124.220.226.22` 已有 `/root/src/edu-news-radar/`（M0 骨架，`sources.yaml` 为空）；Hermes 运行在 `root` 下，非交互调用须用 `sudo hermes chat --oneshot --yolo`；`sudo lark-cli base` 默认 bot 身份报 `not_configured`。
+
+## 别踩的坑（2026-12-01 沉淀）
+- Astro 动态路由 `[slug].astro` 内联 `<style is:global>` 易被 Vite HMR 缓存旧样式，样式必须独立文件 `import`（见 `src/styles/education-detail.css`）。
+- Windows 沙箱执行 `astro check` / `astro build` 需设置 `$env:ASTRO_TELEMETRY_DISABLED='1'`。
+- 不要替 stoneyang 自动 `git commit`；对外部署、VPS 切流和写入飞书正式表前必须先获确认。
+
+---
+
 # 下次开工指针（2026-10-21 收工更新，以本节为准；下方旧内容是 09-06 公司官网版，已被取代）
 
 ## 一句话：站点已改成个人站 stoneyang@opc（照抄 tw93 结构）+ 自带后台，全在分支 feat/works-site，**未部署、未 push**

@@ -1,16 +1,452 @@
 ---
-import Studio from "@/layouts/Studio.astro";
-import { PROFILE } from "@/data/works";
-import { EDUCATION } from "@/utils/education";
+import Studio from "../layouts/Studio.astro";
+import {
+  ALL_EDUCATION_ENTRIES,
+  EDUCATION_GROUPS,
+} from "../utils/education";
+
+const PLACEHOLDERS = [
+  "OECD 或斯坦福怎么看学校用 AI？",
+  "有没有不直接给答案的 AI 工具？",
+  "家长不懂技术能带孩子学的 AI 课？",
+];
+
+const hasDrafts = ALL_EDUCATION_ENTRIES.some((e) => e.isDraft);
 ---
 
-<Studio title={`创新教育 · ${PROFILE.short}`} description="关于未来教育的信息、工程、课程和方法。" active="education">
+<Studio
+  title="创新教育"
+  description="把全球创新教育的一手报告、方法、工具与教程转写成给家长看的条目，写清证据与边界，每条附 stoneyang 本人备注。"
+  active="education"
+  pageClass="edu-handbook"
+>
+  <header class="edu-header">
+    <span class="edu-eyebrow">创新教育 · 给家长看</span>
+    <h1 class="edu-h1">把全球创新教育的一手资料，转成家长能直接判断的条目</h1>
+    <p class="edu-lead">
+      按理念、方法、工具、教程四类整理，写清原文出处、证据边界，不排名、不打分。
+    </p>
+    {
+      hasDrafts && (
+        <p class="edu-draft-banner">
+          当前为本地预览模式：已展示带「草稿」标记的未发布条目（正式构建时会自动隐藏）。
+        </p>
+      )
+    }
+  </header>
+
+  <form class="edu-search" id="edu-search-form" role="search" action="/education/">
+    <input
+      id="edu-search-input"
+      type="search"
+      placeholder={PLACEHOLDERS[0]}
+      aria-label="搜索理念、方法、工具或教程"
+      autocomplete="off"
+    />
+    <button type="submit" class="edu-search-btn">搜索</button>
+    <span class="edu-search-count" id="edu-search-count" hidden></span>
+  </form>
+
   {
-    EDUCATION.map(e => (
-      <a class="hentry" href={`/education/${e.slug}`}>
-        <h2 class="entry-title">{e.title}</h2>
-        <div class="entry-content">{e.note}</div>
-      </a>
+    EDUCATION_GROUPS.map((group) => (
+      <section class="edu-module-block" data-module={group.key}>
+        <div class="edu-module-head">
+          <h2 class="edu-module">{group.label}</h2>
+          <span class="edu-module-q">{group.question}</span>
+        </div>
+
+        {group.entries.length > 0 ? (
+          <div class="edu-grid">
+            {group.entries.map((entry) => (
+              <a
+                class="edu-card"
+                href={`/education/${entry.slug}/`}
+                data-search={`${entry.title} ${entry.summary} ${entry.categoryLabel} ${entry.sourceAuthor} ${entry.sourceTitle}`.toLowerCase()}
+              >
+                <div class="edu-card-meta">
+                  <span class="edu-cat-tag">{entry.categoryLabel}</span>
+                  {entry.isDraft && <span class="edu-draft-tag">草稿</span>}
+                </div>
+                <h3 class="edu-card-title">{entry.title}</h3>
+                <p class="edu-card-summary">{entry.summary}</p>
+                <p class="edu-card-foot">
+                  {entry.sourceAuthor}
+                  {entry.sourceDate ? ` · ${entry.sourceDate}` : ""}
+                </p>
+                <span class="edu-card-more">看详情 →</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="edu-empty">该类目正在核对原文与备注，暂未公开发布条目。</p>
+        )}
+      </section>
     ))
   }
+
+  <p class="edu-no-result" id="edu-no-result" hidden>
+    没有搜到匹配的条目。这里的每一条都需核对原文并附本人备注才放行——没找到不代表没有，可能还在核对。<a
+      href="mailto:hi@stoneyang.top"
+    >告诉我要找什么</a>
+  </p>
+
+  <p class="edu-standards-link">
+    四类共用一套收录闸：能点开原文 · 一手信源为主 · 证据与边界并列 · 不排名不打分。<a
+      href="/education/standards/"
+    >看收录标准</a>
+  </p>
 </Studio>
+
+<script
+  is:inline
+  define:vars={{ total: ALL_EDUCATION_ENTRIES.length, placeholders: PLACEHOLDERS }}
+>
+  const input = document.getElementById("edu-search-input");
+  const form = document.getElementById("edu-search-form");
+  const cards = Array.from(document.querySelectorAll(".edu-card"));
+  const blocks = Array.from(document.querySelectorAll(".edu-module-block"));
+  const noResult = document.getElementById("edu-no-result");
+  const count = document.getElementById("edu-search-count");
+
+  let phIdx = 0;
+  setInterval(() => {
+    if (document.activeElement === input) return;
+    phIdx = (phIdx + 1) % placeholders.length;
+    input.placeholder = placeholders[phIdx];
+  }, 3200);
+
+  function filter() {
+    const q = (input.value || "").trim().toLowerCase();
+    let hit = 0;
+    cards.forEach((card) => {
+      const ok = !q || card.dataset.search.includes(q);
+      card.classList.toggle("edu-hidden", !ok);
+      if (ok) hit += 1;
+    });
+    blocks.forEach((block) => {
+      const visible = block.querySelectorAll(".edu-card:not(.edu-hidden)").length;
+      block.classList.toggle("edu-hidden", Boolean(q) && visible === 0);
+    });
+    noResult.hidden = !(q && hit === 0);
+    if (q) {
+      count.hidden = false;
+      count.textContent = hit + " / " + total + " 条";
+    } else {
+      count.hidden = true;
+    }
+  }
+
+  input.addEventListener("input", filter);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    filter();
+  });
+</script>
+
+<style is:global>
+  body.edu-handbook {
+    --edu-paper: #f5f4ed;
+    --edu-ink: #24292f;
+    --edu-muted: #626a74;
+    --edu-line: #e5e2d8;
+  }
+
+  body.edu-handbook #main {
+    max-width: 900px;
+    padding-bottom: 24px;
+  }
+
+  body.edu-handbook .edu-header {
+    margin: 8px 0 26px;
+  }
+
+  body.edu-handbook .edu-eyebrow {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: #8a8377;
+    margin: 0 0 8px;
+  }
+
+  body.edu-handbook .edu-h1 {
+    font-size: 28px;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    color: var(--edu-ink);
+    margin: 0 0 10px;
+    font-weight: 800;
+  }
+
+  body.edu-handbook .edu-lead {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #4a5260;
+    margin: 0;
+    max-width: 46em;
+  }
+
+  body.edu-handbook .edu-draft-banner {
+    margin: 14px 0 0;
+    padding: 9px 14px;
+    background: #fff9e9;
+    border-left: 3px solid #ad8b48;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #625849;
+  }
+
+  body.edu-handbook .edu-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 5px 6px 5px 18px;
+    margin: 0 0 40px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  body.edu-handbook .edu-search input {
+    flex: 1 1 auto;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 2.4;
+    color: var(--edu-ink);
+    letter-spacing: 0.03em;
+  }
+
+  body.edu-handbook .edu-search input::placeholder {
+    color: #a39b8d;
+  }
+
+  body.edu-handbook .edu-search-btn {
+    flex: none;
+    appearance: none;
+    border: 1px solid #24292f;
+    background: #fff;
+    color: #24292f;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0 18px;
+    height: 40px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+
+  body.edu-handbook .edu-search-btn:hover {
+    background: #24292f;
+    color: #fff;
+  }
+
+  body.edu-handbook .edu-search-btn:active {
+    transform: scale(0.98);
+  }
+
+  body.edu-handbook .edu-search-count {
+    flex: none;
+    font-size: 13px;
+    color: #8a8377;
+  }
+
+  body.edu-handbook .edu-module-block {
+    margin: 0 0 44px;
+  }
+
+  body.edu-handbook .edu-module-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--edu-line);
+  }
+
+  body.edu-handbook .edu-module {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--edu-ink);
+    margin: 0;
+  }
+
+  body.edu-handbook .edu-module-q {
+    font-size: 13px;
+    color: #8a8377;
+    letter-spacing: 0.04em;
+  }
+
+  body.edu-handbook .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+  }
+
+  body.edu-handbook .edu-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 22px 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  body.edu-handbook .edu-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  body.edu-handbook .edu-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  body.edu-handbook .edu-cat-tag {
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 1px 8px;
+    border-radius: 3px;
+    color: #6b6355;
+    background: #f2efe6;
+    letter-spacing: 0.04em;
+  }
+
+  body.edu-handbook .edu-draft-tag {
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 1px 7px;
+    border-radius: 3px;
+    color: #8a6a1f;
+    background: #f8f2e3;
+    letter-spacing: 0.04em;
+  }
+
+  body.edu-handbook .edu-card-title {
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 700;
+    color: var(--edu-ink);
+    margin: 0 0 8px;
+  }
+
+  body.edu-handbook .edu-card-summary {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--edu-muted);
+    margin: 0 0 16px;
+    flex: 1 1 auto;
+  }
+
+  body.edu-handbook .edu-card-foot {
+    font-size: 12px;
+    color: #9a9284;
+    margin: 0 0 8px;
+    padding-top: 10px;
+    border-top: 1px solid #f0ede4;
+    letter-spacing: 0.03em;
+  }
+
+  body.edu-handbook .edu-card-more {
+    font-size: 13px;
+    color: #8a8377;
+    letter-spacing: 0.04em;
+  }
+
+  body.edu-handbook .edu-card:hover .edu-card-more {
+    color: var(--edu-ink);
+  }
+
+  body.edu-handbook .edu-empty {
+    font-size: 14px;
+    color: #8a8377;
+    margin: 0;
+    padding: 14px 18px;
+    background: #faf9f4;
+    border-radius: 6px;
+  }
+
+  body.edu-handbook .edu-hidden {
+    display: none !important;
+  }
+
+  body.edu-handbook .edu-no-result {
+    font-size: 14px;
+    line-height: 2;
+    color: #8a8377;
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 0 0 36px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  body.edu-handbook .edu-no-result a {
+    color: var(--edu-muted);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+    margin-left: 6px;
+  }
+
+  body.edu-handbook .edu-standards-link {
+    font-size: 13px;
+    line-height: 2;
+    color: #8a8377;
+    border-top: 1px solid var(--edu-line);
+    padding-top: 16px;
+    margin: 0 0 24px;
+  }
+
+  body.edu-handbook .edu-standards-link a {
+    color: var(--edu-muted);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 46em) {
+    body.edu-handbook #main {
+      max-width: none;
+    }
+    body.edu-handbook .edu-h1 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+    body.edu-handbook .edu-lead {
+      font-size: 14px;
+    }
+    body.edu-handbook .edu-search {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 12px 12px 12px 16px;
+    }
+    body.edu-handbook .edu-search input {
+      line-height: 2.2;
+    }
+    body.edu-handbook .edu-search-btn {
+      width: 100%;
+      height: 42px;
+    }
+    body.edu-handbook .edu-search-count {
+      text-align: right;
+    }
+    body.edu-handbook .edu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,31 +1,180 @@
 ---
-import Studio from "@/layouts/Studio.astro";
-import { PROFILE } from "@/data/works";
-import { EDUCATION, type EduItem } from "@/utils/education";
+import Studio from "../../layouts/Studio.astro";
+import "../../styles/education-detail.css";
+import { ALL_EDUCATION_ENTRIES } from "../../utils/education";
 
 export function getStaticPaths() {
-  return EDUCATION.map((e, i) => ({ params: { slug: e.slug }, props: { item: e, next: EDUCATION[(i + 1) % EDUCATION.length] } }));
+  return ALL_EDUCATION_ENTRIES.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
 }
 
-const { item, next } = Astro.props as { item: EduItem; next: EduItem };
-const { Content } = item;
+const { entry } = Astro.props;
+const { Content } = entry;
+const toc = entry.headings.filter((h) => h.depth === 2);
 ---
 
-<Studio title={`${item.title} · 创新教育 · ${PROFILE.short}`} description={item.note} active="education">
-  <article class="hentry page">
-    <h1 class="entry-title">{item.title}</h1>
-    <div class="page-info">创新教育 · {item.note}</div>
-    <div class="entry-content prose"><Content /></div>
-  </article>
-  {
-    next.slug !== item.slug && (
-      <a class="read-more" href={`/education/${next.slug}`}>
-        <div class="read-more-header"><div class="read-more-btn">Read More</div></div>
-        <div class="read-more-content">
-          <h3>{next.title}</h3>
-          <p>{next.note}</p>
+<Studio
+  title={entry.title}
+  description={entry.summary}
+  active="education"
+  post={toc.length > 0}
+  pageClass="edu-detail"
+>
+  <div class="post-shell">
+    <article class="hentry page edu-article">
+      <header class="edu-doc-header">
+        <div class="edu-doc-kicker">
+          <span>创新教育</span>
+          <span>/</span>
+          <span>{entry.categoryLabel}</span>
+          {entry.isDraft && <span class="edu-draft-pill">草稿预览</span>}
         </div>
-      </a>
-    )
-  }
+
+        <h1 class="edu-doc-title">{entry.title}</h1>
+        <p class="edu-doc-summary">{entry.summary}</p>
+
+        <div class="edu-source-line">
+          <span>{entry.sourceAuthor}</span>
+          {entry.sourceDate && <span>原文 {entry.sourceDate}</span>}
+          {entry.checkedAt && <span>核对 {entry.checkedAt}</span>}
+          {
+            entry.sourceUrl && (
+              <a
+                class="edu-source-origin"
+                href={entry.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                查看一手原文 ↗
+              </a>
+            )
+          }
+        </div>
+      </header>
+
+      {
+        entry.openingOpinion ? (
+          <aside class="edu-editorial-note" aria-label="stoneyang 导读">
+            <div class="edu-editorial-kicker">stoneyang 先说几句</div>
+            <p>{entry.openingOpinion}</p>
+          </aside>
+        ) : (
+          entry.isDraft && (
+            <aside
+              class="edu-editorial-note is-pending"
+              aria-label="开篇观点待补充"
+            >
+              <div class="edu-editorial-kicker">stoneyang 先说几句（待补充）</div>
+              <p>
+                此处预留给你快速读完原文后的一段判断；可用 <code>opinion-lead</code> 从口述原话整理置顶。
+              </p>
+            </aside>
+          )
+        )
+      }
+
+      <div class="entry-content prose edu-prose">
+        <Content />
+      </div>
+    </article>
+
+    {
+      toc.length > 0 && (
+        <aside class="post-toc" aria-label="目录">
+          <div class="post-toc-inner">
+            <div class="post-toc-title">本文脉络</div>
+            {toc.map((h) => (
+              <a class="post-toc-link" href={`#${h.slug}`}>
+                {h.text}
+              </a>
+            ))}
+          </div>
+        </aside>
+      )
+    }
+  </div>
+
+  <section
+    class="edu-related-shell"
+    id="edu-related-shell"
+    aria-label="关联阅读"
+    hidden
+  >
+    <div class="edu-related-head">
+      <span class="edu-related-eyebrow">关联阅读</span>
+      <span class="edu-related-sub">顺着这个主题，下一步可以对照着读</span>
+    </div>
+    <div class="edu-related-body" id="edu-related-body"></div>
+  </section>
+
+  <nav class="edu-footer-nav" aria-label="返回">
+    <a href="/education/">← 回到创新教育全部条目</a>
+  </nav>
 </Studio>
+
+<script is:inline>
+  (() => {
+    const prose = document.querySelector(".edu-prose");
+    const relatedShell = document.getElementById("edu-related-shell");
+    const relatedBody = document.getElementById("edu-related-body");
+    if (prose && relatedShell && relatedBody) {
+      const headings = Array.from(prose.querySelectorAll("h2"));
+      const targetH2 = headings.find(
+        (h) => h.textContent && h.textContent.trim().startsWith("关联阅读")
+      );
+      if (targetH2) {
+        const nodes = [];
+        let cur = targetH2.nextElementSibling;
+        while (cur) {
+          nodes.push(cur);
+          cur = cur.nextElementSibling;
+        }
+        targetH2.remove();
+        nodes.forEach((n) => relatedBody.appendChild(n));
+        relatedBody.querySelectorAll("li").forEach((li) => {
+          const strong = li.querySelector("strong");
+          if (
+            strong &&
+            strong.nextSibling &&
+            strong.nextSibling.nodeType === 3
+          ) {
+            strong.nextSibling.textContent =
+              strong.nextSibling.textContent.replace(/^\s*：\s*/, "");
+          }
+        });
+        relatedShell.hidden = false;
+
+        const tocLinks = document.querySelectorAll(".post-toc-link");
+        tocLinks.forEach((a) => {
+          if (a.textContent && a.textContent.trim().startsWith("关联阅读")) {
+            a.remove();
+          }
+        });
+      }
+    }
+
+    const links = Array.from(document.querySelectorAll(".post-toc-link"));
+    if (!links.length) return;
+    const heads = links
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter(Boolean);
+    const mark = () => {
+      let activeHead = heads[0];
+      for (const h of heads) {
+        if (h.getBoundingClientRect().top < 140) activeHead = h;
+      }
+      links.forEach((a) =>
+        a.classList.toggle(
+          "on",
+          Boolean(
+            activeHead && decodeURIComponent(a.hash.slice(1)) === activeHead.id
+          )
+        )
+      );
+    };
+    addEventListener("scroll", mark, { passive: true });
+    mark();
+  })();
+</script>

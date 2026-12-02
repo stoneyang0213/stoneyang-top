@@ -1,0 +1,77 @@
+---
+import Studio from "../../layouts/Studio.astro";
+import { STANDARDS } from "../../data/education";
+---
+
+<Studio title="收录标准" description="创新教育三个模块共用的收录标准：能点开原文、一手信源为主、反方并列、不排名不打分。" pageClass="edu-standards">
+  <article class="hentry page">
+    <h1 class="entry-title">{STANDARDS.heading}</h1>
+    <div class="page-info">创新教育 · 三个模块共用</div>
+    <div class="entry-content prose">
+      <p>{STANDARDS.lead}</p>
+      <ul class="edu-gates">
+        {
+          STANDARDS.items.map((item) => (
+            <li>
+              <strong>{item.t}</strong>
+              <span>{item.d}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>{STANDARDS.notDoing.heading}</h2>
+      <ul>
+        {STANDARDS.notDoing.items.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <p>发现写错了，或想推荐内容：<a href="mailto:hi@stoneyang.top">hi@stoneyang.top</a></p>
+    </div>
+    <p class="edu-back"><a href="/education/">← 回到创新教育</a></p>
+  </article>
+</Studio>
+
+<style is:global>
+  body.edu-standards .edu-gates {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+  }
+  body.edu-standards .edu-gates li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0ede4;
+    line-height: 1.85;
+  }
+  body.edu-standards .edu-gates li:first-child {
+    border-top: 1px solid #f0ede4;
+  }
+  body.edu-standards .edu-gates strong {
+    display: inline-block;
+    min-width: 8em;
+    font-size: 16px;
+    color: #24292f;
+  }
+  body.edu-standards .edu-gates span {
+    font-size: 15px;
+    color: #4a5260;
+  }
+
+  body.edu-standards .edu-back {
+    margin: 30px 0 0;
+    font-size: 14px;
+  }
+  body.edu-standards .edu-back a {
+    color: #6b6355;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 46em) {
+    body.edu-standards .edu-gates strong {
+      display: block;
+      min-width: 0;
+      margin-bottom: 2px;
+    }
+  }
+</style>

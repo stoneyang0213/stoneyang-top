@@ -1,0 +1,418 @@
+/* 创新教育详情页专属杂志阅读排版（保留整站米纸风与楷体） */
+
+body.edu-detail .edu-article {
+  padding-top: 38px;
+  padding-bottom: 56px;
+}
+
+/* 1. 头部：杂志式去框排版，靠字阶、留白与细线建立秩序 */
+body.edu-detail .edu-doc-header {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e7e3d8;
+}
+
+body.edu-detail .edu-doc-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  color: #8a8377;
+  margin: 0 0 14px;
+}
+
+body.edu-detail .edu-draft-pill {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 3px;
+  color: #8a6a1f;
+  background: #f8f2e3;
+}
+
+body.edu-detail .edu-doc-title {
+  font-size: clamp(24px, 3vw, 31px);
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+  font-weight: 800;
+  color: #1f242a;
+  margin: 0 0 14px;
+}
+
+body.edu-detail .edu-doc-summary {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: #555e6a;
+  margin: 0 0 18px;
+}
+
+body.edu-detail .edu-source-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: #7c7568;
+}
+
+body.edu-detail .edu-source-line > span + span::before {
+  content: "·";
+  margin-right: 14px;
+  color: #c7c0b3;
+}
+
+body.edu-detail .edu-source-origin {
+  margin-left: auto;
+  color: #24292f;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(36, 41, 47, 0.35);
+  padding-bottom: 1px;
+}
+
+body.edu-detail .edu-source-origin:hover {
+  border-bottom-color: #24292f;
+}
+
+/* 2. stoneyang 导读：卷首语风格，无框、无粗边框 */
+body.edu-detail .edu-editorial-note {
+  max-width: 640px;
+  margin: 0 auto 30px;
+  padding: 4px 0 24px;
+  border-bottom: 1px solid #ece8dc;
+}
+
+body.edu-detail .edu-editorial-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #8a8377;
+  margin: 0 0 8px;
+}
+
+body.edu-detail .edu-editorial-note p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #1f242a;
+}
+
+body.edu-detail .edu-editorial-note.is-pending p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #8a8377;
+}
+
+body.edu-detail .edu-editorial-note.is-pending code {
+  font-size: 0.9em;
+  padding: 0.08em 0.38em;
+  background: #f5f3ec;
+  border-radius: 3px;
+  color: #5d5649;
+}
+
+/* 3. 正文杂志排版：文字收束在 640px 黄金行宽，图表与对比卡适度舒展 */
+body.edu-detail .edu-prose > h2,
+body.edu-detail .edu-prose > h3,
+body.edu-detail .edu-prose > p,
+body.edu-detail .edu-prose > ul,
+body.edu-detail .edu-prose > ol,
+body.edu-detail .edu-prose > blockquote,
+body.edu-detail .edu-prose > .edu-spec-card {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.edu-detail .edu-prose p,
+body.edu-detail .edu-prose li {
+  font-size: 17px;
+  line-height: 1.9;
+  color: rgba(31, 36, 42, 0.92);
+}
+
+body.edu-detail .edu-prose p {
+  margin: 0 auto 18px;
+}
+
+body.edu-detail .edu-prose h2 {
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 800;
+  color: #1f242a;
+  margin: 46px auto 16px;
+  padding-top: 18px;
+  border-top: 1px solid #f0ede4;
+}
+
+body.edu-detail .edu-prose h3 {
+  font-size: 18.5px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #24292f;
+  margin: 30px auto 10px;
+}
+
+body.edu-detail .edu-prose ul,
+body.edu-detail .edu-prose ol {
+  padding-left: 22px;
+  margin: 0 auto 22px;
+}
+
+body.edu-detail .edu-prose li {
+  margin-bottom: 10px;
+}
+
+body.edu-detail .edu-prose a {
+  color: #1f242a;
+  border-bottom: 1px solid rgba(36, 41, 47, 0.35);
+  padding-bottom: 1px;
+}
+
+body.edu-detail .edu-prose a:hover {
+  border-bottom-color: #1f242a;
+}
+
+body.edu-detail .edu-prose blockquote {
+  margin: 26px auto;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid #d5cfc0;
+  color: #555e6a;
+  font-size: 16px;
+}
+
+body.edu-detail .edu-prose blockquote p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* 4. 速览卡：开头唯一极淡米纸底块，去掉生硬边框 */
+body.edu-detail .edu-spec-card {
+  background: #f8f6ef;
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 0 auto 32px;
+}
+
+body.edu-detail .edu-spec-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7c7568;
+  margin: 0 0 12px;
+}
+
+body.edu-detail .edu-prose .edu-spec-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+body.edu-detail .edu-spec-card li {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #363d46;
+  margin: 6px 0;
+}
+
+/* 5. 配图与双栏对比卡：适度微破格（740px），形成呼吸感 */
+body.edu-detail .article-figure {
+  max-width: 740px;
+  margin: 32px auto 36px;
+  padding: 0;
+}
+
+body.edu-detail .article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+body.edu-detail .article-figure figcaption {
+  max-width: 640px;
+  margin: 10px auto 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #7c7568;
+}
+
+body.edu-detail .article-figure figcaption a {
+  color: #4a453c;
+  border-bottom: 1px solid rgba(74, 69, 60, 0.35);
+}
+
+body.edu-detail .edu-compare {
+  max-width: 740px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px auto 34px;
+}
+
+body.edu-detail .edu-compare-col {
+  background: #fbfaf6;
+  border: 1px solid #ebe7dc;
+  border-radius: 6px;
+  padding: 18px 20px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+body.edu-detail .edu-compare-col.is-bad {
+  border-top: 2.5px solid #a83a30;
+  background: #fdfaf9;
+}
+
+body.edu-detail .edu-compare-col.is-good {
+  border-top: 2.5px solid #3d6a4f;
+  background: #f9fcf9;
+}
+
+body.edu-detail .edu-compare-head {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #24292f;
+}
+
+body.edu-detail .edu-compare-col p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 10px;
+}
+
+body.edu-detail .edu-compare-note {
+  margin: 14px 0 0 !important;
+  padding-top: 10px;
+  border-top: 1px dashed #e5e2d8;
+  font-size: 13.5px !important;
+  color: #6b6355 !important;
+}
+
+/* 6. 独立「关联阅读」延伸板块：借鉴 Gemini UI，直接在米纸底上排成独立白卡序列 */
+body.edu-detail .edu-related-shell {
+  margin: 40px 0 32px;
+  padding-top: 26px;
+  border-top: 2px solid #24292f;
+}
+
+body.edu-detail .edu-related-head {
+  margin: 0 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+body.edu-detail .edu-related-eyebrow {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #1f242a;
+}
+
+body.edu-detail .edu-related-sub {
+  font-size: 13.5px;
+  color: #7c7568;
+}
+
+body.edu-detail .edu-related-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+body.edu-detail .edu-related-body li {
+  background: #fff;
+  border: 1px solid #e7e3d8;
+  border-radius: 6px;
+  padding: 20px 24px;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: #4a5260;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.edu-detail .edu-related-body li:hover {
+  border-color: #c9c2b3;
+  transform: translateY(-1px);
+}
+
+body.edu-detail .edu-related-body strong {
+  display: block;
+  color: #3d6a4f;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+}
+
+body.edu-detail .edu-related-body a {
+  color: #1f242a;
+  font-weight: 700;
+  font-size: 16.5px;
+  border-bottom: 1px solid rgba(31, 36, 42, 0.35);
+  padding-bottom: 1px;
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.edu-detail .edu-related-body a:hover {
+  color: #3d6a4f;
+  border-bottom-color: #3d6a4f;
+}
+
+body.edu-detail .edu-footer-nav {
+  margin: 8px 0 36px;
+  text-align: center;
+  font-size: 14px;
+}
+
+body.edu-detail .edu-footer-nav a {
+  color: #6b6355;
+  border-bottom: 1px dotted #b6afa1;
+  padding-bottom: 2px;
+}
+
+body.edu-detail .edu-footer-nav a:hover {
+  color: #1f242a;
+  border-bottom-style: solid;
+}
+
+@media (max-width: 46em) {
+  body.edu-detail .edu-article {
+    padding-top: 24px;
+    padding-bottom: 36px;
+  }
+  body.edu-detail .edu-source-origin {
+    margin-left: 0;
+  }
+  body.edu-detail .edu-spec-card {
+    padding: 16px 18px;
+  }
+  body.edu-detail .edu-compare {
+    grid-template-columns: 1fr;
+  }
+  body.edu-detail .edu-related-shell {
+    margin: 28px 15px 24px;
+    padding-top: 20px;
+  }
+  body.edu-detail .edu-related-body li {
+    padding: 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.edu-detail .edu-related-body li,
+  body.edu-detail .edu-related-body a {
+    transition: none;
+  }
+}
