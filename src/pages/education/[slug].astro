@@ -102,11 +102,13 @@ const toc = entry.headings.filter((h) => h.depth === 2);
     aria-label="关联阅读"
     hidden
   >
-    <div class="edu-related-head">
-      <span class="edu-related-eyebrow">关联阅读</span>
-      <span class="edu-related-sub">顺着这个主题，下一步可以对照着读</span>
+    <div class="edu-related-inner">
+      <div class="edu-related-head">
+        <h2 class="edu-related-eyebrow">关联阅读</h2>
+        <span class="edu-related-sub">顺着这个主题，下一步可以对照着读</span>
+      </div>
+      <div class="edu-related-body" id="edu-related-body"></div>
     </div>
-    <div class="edu-related-body" id="edu-related-body"></div>
   </section>
 
   <nav class="edu-footer-nav" aria-label="返回">
@@ -133,16 +135,80 @@ const toc = entry.headings.filter((h) => h.depth === 2);
         }
         targetH2.remove();
         nodes.forEach((n) => relatedBody.appendChild(n));
-        relatedBody.querySelectorAll("li").forEach((li) => {
-          const strong = li.querySelector("strong");
-          if (
-            strong &&
-            strong.nextSibling &&
-            strong.nextSibling.nodeType === 3
-          ) {
-            strong.nextSibling.textContent =
-              strong.nextSibling.textContent.replace(/^\s*：\s*/, "");
+
+        const appendMetaAwareText = (container, text) => {
+          const metaMatch = text.match(/^(.*?)(\s*（[^）]*核对）\s*)$/);
+          if (metaMatch) {
+            if (metaMatch[1]) {
+              container.appendChild(document.createTextNode(metaMatch[1]));
+            }
+            const meta = document.createElement("span");
+            meta.className = "edu-related-meta";
+            meta.textContent = metaMatch[2].trim();
+            container.appendChild(meta);
+            return;
           }
+          container.appendChild(document.createTextNode(text));
+        };
+
+        relatedBody.querySelectorAll("li").forEach((li) => {
+          const rawChildren = Array.from(li.childNodes);
+          const strong = rawChildren.find(
+            (n) => n.nodeType === 1 && n.tagName === "STRONG"
+          );
+
+          const titleWrap = document.createElement("div");
+          titleWrap.className = "edu-related-title";
+
+          const descWrap = document.createElement("p");
+          descWrap.className = "edu-related-desc";
+
+          let kickerEl = null;
+          let passedStrong = !strong;
+          let inDesc = false;
+
+          for (const node of rawChildren) {
+            if (strong && node === strong) {
+              kickerEl = document.createElement("div");
+              kickerEl.className = "edu-related-kicker";
+              kickerEl.textContent = strong.textContent
+                ? strong.textContent.trim()
+                : "";
+              passedStrong = true;
+              continue;
+            }
+            if (!passedStrong) continue;
+
+            if (node.nodeType === 3) {
+              let text = node.textContent || "";
+              if (titleWrap.childNodes.length === 0 && !inDesc) {
+                text = text.replace(/^\s*：\s*/, "");
+              }
+              if (!text) continue;
+
+              if (!inDesc) {
+                const dashMatch = text.match(/^([\s\S]*?)\s*[—–]\s*([\s\S]*)$/);
+                if (dashMatch) {
+                  const before = dashMatch[1].trimEnd();
+                  const after = dashMatch[2].trimStart();
+                  if (before) appendMetaAwareText(titleWrap, before);
+                  inDesc = true;
+                  if (after) descWrap.appendChild(document.createTextNode(after));
+                  continue;
+                }
+                appendMetaAwareText(titleWrap, text);
+              } else {
+                descWrap.appendChild(document.createTextNode(text));
+              }
+            } else {
+              (inDesc ? descWrap : titleWrap).appendChild(node.cloneNode(true));
+            }
+          }
+
+          li.textContent = "";
+          if (kickerEl && kickerEl.textContent) li.appendChild(kickerEl);
+          if (titleWrap.childNodes.length > 0) li.appendChild(titleWrap);
+          if (descWrap.childNodes.length > 0) li.appendChild(descWrap);
         });
         relatedShell.hidden = false;
 
